@@ -1167,71 +1167,72 @@
      "deroule": [
       {
        "temps": "10 min",
-       "etape": "Rappel des prérequis",
+       "etape": "Rappel - Quiz Wayground S2 et calculs flash",
        "eleves": [
-        "Répondre au quiz Wayground S2 (8 questions)",
+        "Répondre au quiz Wayground S2 (projeté)",
         "Faire 3 calculs flash : 3 500 mm en m ; 4,20 m × 3,50 m ; arrondir 40,271 m²"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Lancement défi",
+       "etape": "Lancement - Numérique ou graphique ? (en groupe)",
        "eleves": [
-        "Comparer 2 réponses à la même demande : un tableau de valeurs et une capture annotée",
-        "Répondre : « Laquelle est la plus utile pour l'économiste ? Pour le conducteur de travaux ? »",
-        "Justifier son choix à l'oral"
+        "Répartir les rôles : pilote, lecteur des plans, secrétaire, porte-parole",
+        "Choisir la forme de réponse adaptée à l'économiste et au conducteur de travaux",
+        "Justifier le choix du groupe en 30 s"
        ]
       },
       {
-       "temps": "15 min",
-       "etape": "Mission - Compter",
+       "temps": "10 min",
+       "etape": "Cours - Graphique ou numérique ?",
        "eleves": [
-        "Compter les portes, fenêtres et pièces par niveau",
-        "Vérifier le comptage dans l'arborescence « par type d'objet »",
-        "Saisir les résultats dans l'activité en ligne"
+        "Lire le cours en ligne : unités, arrondis, forme de réponse"
+       ]
+      },
+      {
+       "temps": "10 min",
+       "etape": "Mission ★ - Compter les objets",
+       "eleves": [
+        "Compter portes, fenêtres, pièces ou poteaux par niveau (Arborescence › Par type d'objet)",
+        "Vérifier chaque comptage, indiquer la source",
+        "Faire valider par le professeur (code) pour passer au niveau ★★"
        ]
       },
       {
        "temps": "20 min",
-       "etape": "Mission - Relever des quantités",
+       "etape": "Mission ★★ - Relever et totaliser",
        "eleves": [
-        "Relever : surface de chaque pièce, surface de la dalle du RDC, longueur et surface des murs extérieurs",
-        "Saisir les valeurs avec leur unité",
-        "Additionner pour obtenir un total"
+        "Changer de rôles",
+        "Relever les surfaces de plusieurs pièces et calculer leur total",
+        "Relever une longueur de murs de façade ou compter des menuiseries à chiffrer",
+        "Faire valider par le professeur pour passer au niveau ★★★"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Mission - Vérifier : plan ou maquette ?",
+       "etape": "Mission ★★★ - Calculer et vérifier",
        "eleves": [
-        "Comparer la surface d'une pièce : plan PDF / maquette",
-        "Expliquer l'écart : brut / net, arrondi, plan pas à jour"
+        "Changer de rôles",
+        "Calculer le volume de béton de la dalle du RDC (surface × épaisseur) et le comparer à la maquette",
+        "Repérer une erreur d'unité ; appliquer la check-list « avant de répondre, je vérifie »"
        ]
       },
       {
        "temps": "15 min",
-       "etape": "Mission - Choisir la forme de réponse",
+       "etape": "Mission - Transmettre (documents à rendre)",
        "eleves": [
-        "Traiter 2 tickets : un à réponse numérique (tableau), un à réponse graphique (capture annotée)",
-        "Réaliser la capture (bouton 📷 de la visionneuse) et l'annoter : titre, étiquette, légende",
-        "Justifier en une phrase le choix de la forme"
+        "Produire le tableau de quantités pour l'économiste : quantité, unité, source",
+        "Produire la capture annotée des portes du RDC pour le conducteur de travaux : titre, étiquettes, légende",
+        "Expliquer le choix de chaque forme de réponse"
        ]
       },
       {
-       "temps": "10 min",
-       "etape": "Correction - Tickets",
+       "temps": "15 min",
+       "etape": "Relecture croisée et présentation",
        "eleves": [
-        "Corriger valeurs, unités et formes de réponse",
-        "Présenter une capture annotée de son groupe"
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Transfert - Tickets bonus sur une autre maquette",
-       "eleves": [
-        "Changer de maquette (rotation)",
-        "Traiter les 4 tickets bonus : portes et fenêtres par niveau, pièces, longueur des murs de façade, capture de la plus grande pièce",
-        "Appliquer la check-list « avant de répondre, je vérifie »"
+        "Relire le tableau et la capture d'un autre groupe avec la grille (5 critères)",
+        "Corriger son propre travail après la relecture",
+        "Le porte-parole présente en 1 min 30 le résultat principal et sa vérification"
        ]
       },
       {

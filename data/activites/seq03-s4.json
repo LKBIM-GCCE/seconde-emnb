@@ -6,7 +6,7 @@
  "intro": "Vous êtes assistant(e) à la cellule BIM Desk de l'agence Atelier Équerre. Le client, l'économiste et le conducteur de travaux vous envoient des questions (tickets) sur le projet des futurs bureaux. Vous devez y répondre seul(e), à partir de la maquette numérique IFC et des plans PDF.",
  "grille": [
   {
-   "code": "C2.2.1",
+   "code": "CC2.2.1",
    "nom": "Identifier les données nécessaires à l'activité",
    "criteres": [
     {
@@ -27,7 +27,7 @@
    ]
   },
   {
-   "code": "C2.2.3",
+   "code": "CC2.2.3",
    "nom": "Choisir les données numériques ou graphiques",
    "criteres": [
     {

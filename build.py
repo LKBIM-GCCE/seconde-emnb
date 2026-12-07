@@ -90,34 +90,65 @@ def page(titre, contenu, prof=0, fil=None, extra_tete="", extra_pied="", classe=
 
 # ---------- pages ----------
 
-# Familles de compétences (vademecum 2de EMNB) et explications « en clair » pour les élèves
+# Compétences communes (CC) de la 2de famille EMNB — vademecum : 4 familles, 14 groupes, 32 compétences.
+# Explications « en clair » pour les élèves.
 FAMILLES = {
-    "C1": ("S'informer, communiquer", "fam1", "Chercher l'information, savoir qui fait quoi, transmettre au bon interlocuteur."),
-    "C2": ("Analyser", "fam2", "Comprendre un dossier ou une maquette, repérer les données utiles, faire des choix."),
-    "C3": ("Produire", "fam3", "Mesurer, dessiner, modéliser, calculer : fabriquer un document du métier."),
-    "C4": ("Contrôler", "fam4", "Classer, vérifier, s'assurer que le dossier est juste et à jour."),
+    "CC1": ("S'informer, communiquer", "fam1", "Chercher l'information, savoir qui fait quoi, transmettre au bon interlocuteur."),
+    "CC2": ("Analyser", "fam2", "Comprendre un dossier ou une maquette, repérer les données utiles, faire des choix."),
+    "CC3": ("Produire", "fam3", "Mesurer, dessiner, modéliser, calculer : fabriquer un document du métier."),
+    "CC4": ("Contrôler", "fam4", "Classer, vérifier, s'assurer que le dossier est juste et à jour."),
 }
 EN_CLAIR = {
-    "C1.1.1": ("Je sais dire quel est mon rôle dans l'équipe et à qui je rends compte.", "SEQ01 : situer l'assistant d'études parmi les acteurs du projet."),
-    "C1.1.3": ("Je sais qui fait quoi sur un projet : maître d'ouvrage, architecte, économiste, bureau d'études, entreprises.", "SEQ01 : relier chaque acteur à sa mission et à sa phase."),
-    "C1.2.1": ("Je sais trouver une information, dire d'où elle vient et si elle est fiable.", "SEQ03 : noter la source de chaque réponse (maquette ou plan)."),
-    "C1.3.2": ("Je sais choisir le bon moyen pour transmettre une information.", "SEQ03 : envoyer un fichier IFC plutôt qu'un fichier Revit."),
-    "C2.1.1": ("Je sais m'y retrouver dans un dossier de plans ou dans une maquette.", "SEQ02 : identifier les pièces du dossier de la Villa Camacho."),
-    "C2.1.2": ("Je sais repérer les ouvrages et les travaux concernés par une demande.", "SEQ02 : repérer murs, cloisons, ouvertures sur les plans de niveaux."),
-    "C2.2.1": ("Je sais de quelles données j'ai besoin pour répondre à une demande.", "SEQ03 : la méthode du ticket (demande → donnée → recherche → source)."),
-    "C2.2.2": ("Je sais classer des critères pour faire un choix, du plus important au moins important.", "SEQ03 : précision, rapidité, lisibilité pour choisir la forme de réponse."),
-    "C2.2.3": ("Je sais choisir entre une réponse en chiffres (tableau) et une réponse en image (capture, plan).", "SEQ03 : tableau pour l'économiste, capture annotée pour le conducteur de travaux."),
-    "C3.2.1": ("Je sais mesurer, utiliser une échelle et vérifier mes mesures.", "SEQ02 : lire une cote et retrouver une dimension réelle avec l'échelle."),
-    "C4.1.1": ("Je sais classer et nommer les documents d'un dossier.", "SEQ02 : ranger les plans du dossier dans le bon ordre."),
+    "CC1.1.1": ("Je sais dire quel est mon rôle dans l'équipe et à qui je rends compte.", "SEQ01 : situer l'assistant d'études parmi les acteurs du projet."),
+    "CC1.1.3": ("Je sais qui fait quoi sur un projet : maître d'ouvrage, architecte, économiste, bureau d'études, entreprises.", "SEQ01 : relier chaque acteur à sa mission et à sa phase."),
+    "CC1.2.1": ("Je sais trouver une information, dire d'où elle vient et si elle est fiable.", "SEQ03 : noter la source de chaque réponse (maquette ou plan)."),
+    "CC1.3.2": ("Je sais choisir le bon moyen pour transmettre une information.", "SEQ03 : envoyer un fichier IFC plutôt qu'un fichier Revit."),
+    "CC2.1.1": ("Je sais m'y retrouver dans un dossier de plans ou dans une maquette.", "SEQ02 : identifier les pièces du dossier de la Villa Camacho."),
+    "CC2.1.2": ("Je sais repérer les ouvrages et les travaux concernés par une demande.", "SEQ02 : repérer murs, cloisons, ouvertures sur les plans de niveaux."),
+    "CC2.2.1": ("Je sais de quelles données j'ai besoin pour répondre à une demande.", "SEQ03 : la méthode du ticket (demande → donnée → recherche → source)."),
+    "CC2.2.2": ("Je sais classer des critères pour faire un choix, du plus important au moins important.", "SEQ03 : précision, rapidité, lisibilité pour choisir la forme de réponse."),
+    "CC2.2.3": ("Je sais choisir entre une réponse en chiffres (tableau) et une réponse en image (capture, plan).", "SEQ03 : tableau pour l'économiste, capture annotée pour le conducteur de travaux."),
+    "CC3.2.1": ("Je sais mesurer, utiliser une échelle et vérifier mes mesures.", "SEQ02 : lire une cote et retrouver une dimension réelle avec l'échelle."),
+    "CC4.1.1": ("Je sais classer et nommer les documents d'un dossier.", "SEQ02 : ranger les plans du dossier dans le bon ordre."),
+    "CC1.1.2": ("Je sais mettre mon travail au service de l'équipe et aider les autres.", ""),
+    "CC1.3.1": ("Je sais expliquer ce que j'ai fait, à l'oral ou à l'écrit, avec les mots du métier.", ""),
+    "CC2.1.3": ("Je sais repérer les contraintes d'un projet : règles, terrain, budget, accessibilité.", ""),
+    "CC3.1.1": ("Je sais repérer ce qu'il faut relever sur place : une pièce, un mur, un ouvrage.", ""),
+    "CC3.1.2": ("Je sais faire un croquis à main levée propre et coté.", ""),
+    "CC3.2.2": ("Je sais enregistrer mes mesures dans un carnet, un tableur ou un logiciel.", ""),
+    "CC3.2.3": ("Je sais reporter sur le terrain des points ou des ouvrages (implantation).", ""),
+    "CC3.3.1": ("Je sais vérifier que mes mesures ou mes données sont cohérentes.", ""),
+    "CC3.3.2": ("Je sais traiter des mesures pour obtenir un résultat exploitable.", ""),
+    "CC3.3.3": ("Je sais contrôler qu'un résultat est juste (ordre de grandeur, unité).", ""),
+    "CC3.4.1": ("Je sais rédiger une notice ou remplir un formulaire (CCTP, notice, CERFA).", ""),
+    "CC3.5.1": ("Je sais dessiner un détail technique à main levée.", ""),
+    "CC3.5.2": ("Je sais modéliser tout ou partie d'un bâtiment dans un logiciel BIM.", ""),
+    "CC3.5.3": ("Je sais produire un document de présentation du projet : perspective, plan, image.", ""),
+    "CC3.6.1": ("Je sais compter et mesurer les ouvrages pour faire un avant-métré.", ""),
+    "CC3.6.2": ("Je sais estimer le coût d'un ouvrage.", ""),
+    "CC3.6.3": ("Je sais faire les calculs du métier : surfaces, volumes, pourcentages.", ""),
+    "CC3.7.1": ("Je sais lister le matériel et les matériaux nécessaires.", ""),
+    "CC4.1.2": ("Je sais vérifier qu'un dossier est à jour (bon indice, bonne version).", ""),
+    "CC4.2.1": ("Je sais préparer mon intervention et vérifier que j'ai les bons documents et outils.", ""),
+    "CC4.2.2": ("Je sais respecter les procédures qualité du début à la fin d'un projet.", ""),
+}
+GROUPES = {
+    "CC1.1": "Participer à un travail collectif", "CC1.2": "Collecter et gérer les informations", "CC1.3": "Communiquer oralement et par écrit",
+    "CC2.1": "Analyser un dossier", "CC2.2": "Proposer des choix techniques, numériques et graphiques",
+    "CC3.1": "Effectuer un relevé d'ouvrage", "CC3.2": "Effectuer des mesures, lever et implanter", "CC3.3": "Exploiter des mesures ou données de terrain",
+    "CC3.4": "Élaborer un document écrit", "CC3.5": "Traduire graphiquement une solution technique ou architecturale",
+    "CC3.6": "Effectuer des estimations, des calculs", "CC3.7": "Prévoir les moyens adaptés aux besoins",
+    "CC4.1": "Ordonnancer et actualiser un dossier", "CC4.2": "Vérifier les matériels et la conformité des ouvrages",
 }
 NIVEAUX = [("NA", "Non acquis", "Je n'y arrive pas encore : on reprend ensemble.", "na"),
            ("ECA", "En cours d'acquisition", "J'y arrive avec de l'aide ou je fais encore des erreurs.", "eca"),
-           ("A", "Acquis", "Je le fais seul(e), de façon juste et fiable.", "a")]
+           ("A", "Acquis", "Je le fais seul(e), de façon juste et fiable.", "a"),
+           ("M", "Maîtrisé", "Je le fais seul(e), rapidement, et je sais l'expliquer aux autres.", "m")]
 
 
 def puce_fam(code):
-    nom, cls, _ = FAMILLES[code[:2]]
-    return f'<span class="fam {cls}">{e(code[:2])} · {e(nom)}</span>'
+    nom, cls, _ = FAMILLES[code[:3]]
+    return f'<span class="fam {cls}">{e(code[:3])} · {e(nom)}</span>'
 
 
 def accueil():
@@ -180,7 +211,7 @@ def accueil():
 </section>
 <section class="comp-minute">
   <h2 class="titre-section">Les compétences en 1 minute {cote("ce qu'on évalue")}</h2>
-  <p class="chapo">Une compétence, c'est un savoir-faire du métier que vous montrez en situation. Elles sont rangées en 4 familles :</p>
+  <p class="chapo">Une compétence, c'est un savoir-faire du métier que vous montrez en situation. Les 32 compétences communes (CC) de la Seconde sont rangées en 4 familles :</p>
   <ul class="familles">{fam_html}</ul>
   <a class="btn-lien" href="competences.html">Comprendre les compétences →</a>
 </section>
@@ -273,25 +304,28 @@ def page_seance(s, i):
 def page_competences():
     seqs = [s for s in DATA["sequences"] if s["statut"] == "en_ligne"]
     tete = "".join(f"<th>{e(s['numero'])}</th>" for s in seqs)
-    lignes, fam_prec = "", None
+    lignes, fam_prec, grp_prec = "", None, None
     for code, lib in COMP.items():
-        if code[:2] != fam_prec:
-            fam_prec = code[:2]
+        if code[:3] != fam_prec:
+            fam_prec = code[:3]
             nom, cls, _ = FAMILLES[fam_prec]
             lignes += f'<tr class="ligne-fam {cls}"><th colspan="{len(seqs) + 1}" scope="rowgroup">{e(fam_prec)} · {e(nom)}</th></tr>'
+        if code[:5] != grp_prec:
+            grp_prec = code[:5]
+            lignes += f'<tr class="ligne-grp"><th colspan="{len(seqs) + 1}" scope="rowgroup">{e(grp_prec)} · {e(GROUPES.get(grp_prec, ""))}</th></tr>'
         cases = ""
         for s in seqs:
             liens = [f'<a href="{s["id"]}/{x["id"]}.html">S{k}</a>' for k, x in enumerate(s["seances"], 1) if code in x["competences"]]
             cases += f'<td>{" ".join(liens)}</td>'
         clair, ex = EN_CLAIR.get(code, ("", ""))
         lignes += (f"<tr><th scope='row'><b>{e(code)}</b><small>{e(lib)}</small>"
-                   + (f"<span class='clair'>{e(clair)}</span><span class='exemple'>Exemple — {e(ex)}</span>" if clair else "")
+                   + (f"<span class='clair'>{e(clair)}</span>" if clair else "") + (f"<span class='exemple'>Exemple — {e(ex)}</span>" if ex else "")
                    + f"</th>{cases}</tr>")
     familles = "".join(f'<li class="{c}"><b>{k}</b><span>{e(n)}</span><small>{e(d)}</small></li>' for k, (n, c, d) in FAMILLES.items())
     niveaux = "".join(f'<li class="niv-{c}"><b>{e(a)}</b><span>{e(n)}</span><small>{e(d)}</small></li>' for a, n, d, c in NIVEAUX)
     return page("Compétences", f"""
 <section class="titre-seance"><h1>Les compétences de l'année</h1>
-<p class="chapo">Ce que vous apprenez à faire en Seconde EMNB, comme un professionnel des études du bâtiment.</p></section>
+<p class="chapo">Les 32 compétences communes (CC) de la Seconde EMNB : ce que vous apprenez à faire, comme un professionnel des études du bâtiment.</p></section>
 
 <section class="bloc comp-intro">
   <h2>C'est quoi une compétence ?</h2>
@@ -304,10 +338,12 @@ def page_competences():
 
 <section class="bloc">
   <h2>Comment lire un code de compétence ?</h2>
+  <p>En Seconde EMNB, on travaille les <b>32 compétences communes (CC)</b> du vademecum de la famille des métiers. Leur code commence toujours par <b>CC</b>.</p>
   <div class="decode">
-    <span class="d-code"><i class="d1">C2</i><i class="d2">.2</i><i class="d3">.3</i></span>
+    <span class="d-code"><i class="d0">CC</i><i class="d1">2</i><i class="d2">.2</i><i class="d3">.3</i></span>
     <ul>
-      <li><i class="d1">C2</i> la famille : <b>Analyser</b></li>
+      <li><i class="d0">CC</i> <b>Compétence commune</b> : elle est commune aux 3 bacs pro de la famille (TEB-EE, TEB-AA, TGT)</li>
+      <li><i class="d1">2</i> la famille : <b>Analyser</b></li>
       <li><i class="d2">.2</i> le groupe : <b>Proposer des choix techniques, numériques et graphiques</b></li>
       <li><i class="d3">.3</i> la compétence : <b>Choisir les données numériques ou graphiques</b></li>
     </ul>
@@ -328,7 +364,7 @@ def page_competences():
 
 <section class="bloc tableau">
   <h2>Où chaque compétence est travaillée</h2>
-  <p class="aide">Chaque case renvoie à la séance où la compétence est travaillée.</p>
+  <p class="aide">Les 32 compétences communes du vademecum. Chaque case renvoie à la séance où la compétence est travaillée ; une ligne vide = compétence travaillée plus tard dans l'année.</p>
   <table class="table-comp"><thead><tr><th>Compétence</th>{tete}</tr></thead><tbody>{lignes}</tbody></table>
 </section>""", fil=[("Accueil", "index.html"), ("Compétences", None)])
 

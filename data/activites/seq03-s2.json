@@ -458,7 +458,7 @@
      "items": [
       {
        "texte": "Nombre d'objets IfcSpace (pièces)",
-       "valeur": 18,
+       "valeur": 13,
        "tolerance": 0,
        "unite": "u"
       },
@@ -531,13 +531,13 @@
       {
        "q": "Comment sont nommées les pièces ?",
        "choix": [
-        "Ni sur le plan ni dans la maquette (toutes « Surface ») : je le signale",
+        "Ni sur le plan ni dans la maquette : je le signale",
         "Sur le plan seulement",
         "Dans la maquette seulement",
         "Sur le plan et dans la maquette"
        ],
-       "r": 0,
-       "explication": "Le plan RDC ne porte aucun nom de pièce et la maquette les appelle toutes « Surface »."
+       "r": 2,
+       "explication": "Le plan RDC ne porte aucun nom de pièce : c'est la maquette qui donne le nom de chaque pièce (Séjour, Cuisine, Chambre 1…)."
       },
       {
        "q": "Le cartouche indique « Nom du projet » et « Sans nom ». Que faites-vous ?",
@@ -1708,14 +1708,14 @@
     },
     {
      "type": "nombre",
-     "titre": "Ticket 8 — Économiste : « Quelle est la surface totale des pièces n° 11, 12 et 13 ? »",
+     "titre": "Ticket 8 — Économiste : « Quelle est la surface totale des chambres 3 et 4 et de la salle de bains ? »",
      "items": [
       {
-       "texte": "Surface totale des pièces 11, 12 et 13",
-       "valeur": 26.99,
+       "texte": "Surface totale Chambre 3 + Chambre 4 + Sdb",
+       "valeur": 26.8,
        "tolerance": 0.02,
        "unite": "m²",
-       "explication": "9,037 + 9,045 + 8,905 = 26,99 m² (cliquez chaque pièce : le N° de pièce est dans l'inspecteur)."
+       "explication": "8,832 + 8,967 + 9,002 = 26,80 m² (cliquez chaque pièce : son nom est dans l'inspecteur)."
       }
      ],
      "pour": [
@@ -1778,17 +1778,18 @@
      "pour": [
       "villa-goyrans"
      ],
-     "titre": "Ticket 5 — Repérer la donnée fausse (vigilance)",
+     "titre": "Ticket 5 — Choisir la bonne source (vigilance)",
      "questions": [
       {
-       "q": "Activez « Pièces » et cliquez sur une pièce : elles s'appellent toutes « Surface ». Le client vous demande la surface de la cuisine. Que faites-vous ?",
+       "q": "Le client vous demande la surface de la cuisine. Le plan RDC ne nomme pas les pièces. Que faites-vous ?",
        "choix": [
         "Je donne une surface au hasard",
-        "Je repère la cuisine sur le plan PDF, je retrouve son numéro dans la maquette, puis je signale que les pièces ne sont pas nommées",
+        "J'active « Pièces », je sélectionne la pièce « Cuisine » dans la maquette et je lis sa surface",
+        "Je mesure la cuisine à la règle sur l'écran",
         "Je réponds que la maison n'a pas de cuisine"
        ],
        "r": 1,
-       "explication": "Les pièces n'ont pas été nommées dans Revit : la maquette seule ne suffit pas."
+       "explication": "Le plan ne nomme pas les pièces, mais la maquette oui : Cuisine = 11,63 m² (Cotes › Surface)."
       }
      ]
     },

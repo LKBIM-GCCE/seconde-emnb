@@ -378,7 +378,7 @@
     },
     {
      "type": "nombre",
-     "titre": "Ticket de l'économiste : « Quelle est la surface totale de les pièces de jour ? »",
+     "titre": "Ticket de l'économiste : « Quelle est la surface totale des pièces de jour ? »",
      "items": [
       {
        "texte": "Surface du séjour",
@@ -428,29 +428,35 @@
     },
     {
      "type": "nombre",
-     "titre": "Ticket de l'économiste : « Quelle est la surface totale de les pièces n° 6, 7 et 8 ? »",
+     "titre": "Ticket de l'économiste : « Quelle est la surface totale des chambres 1 à 4 ? »",
      "items": [
       {
-       "texte": "Surface de la pièce n° 6",
-       "valeur": 18.01,
+       "texte": "Surface de la Chambre 1",
+       "valeur": 13.85,
        "tolerance": 0.01,
        "unite": "m²"
       },
       {
-       "texte": "Surface de la pièce n° 7",
-       "valeur": 18.79,
+       "texte": "Surface de la Chambre 2",
+       "valeur": 18.05,
        "tolerance": 0.01,
        "unite": "m²"
       },
       {
-       "texte": "Surface de la pièce n° 8",
-       "valeur": 13.89,
+       "texte": "Surface de la Chambre 3",
+       "valeur": 8.83,
        "tolerance": 0.01,
        "unite": "m²"
       },
       {
-       "texte": "TOTAL — les pièces n° 6, 7 et 8",
-       "valeur": 50.69,
+       "texte": "Surface de la Chambre 4",
+       "valeur": 8.97,
+       "tolerance": 0.01,
+       "unite": "m²"
+      },
+      {
+       "texte": "TOTAL — les chambres 1 à 4",
+       "valeur": 49.7,
        "tolerance": 0.03,
        "unite": "m²",
        "explication": "Additionnez les surfaces relevées, puis arrondissez à 2 décimales."
@@ -478,7 +484,7 @@
     },
     {
      "type": "nombre",
-     "titre": "Ticket de l'économiste : « Quelle est la surface totale de les 4 toilettes ? »",
+     "titre": "Ticket de l'économiste : « Quelle est la surface totale des 4 toilettes ? »",
      "items": [
       {
        "texte": "Surface Toil. 1F",
@@ -534,7 +540,7 @@
     },
     {
      "type": "nombre",
-     "titre": "Ticket de l'économiste : « Quelle est la surface totale de les bureaux 12 à 16 du R+1 ? »",
+     "titre": "Ticket de l'économiste : « Quelle est la surface totale des bureaux 12 à 16 du R+1 ? »",
      "items": [
       {
        "texte": "Surface du Bureau 12",
@@ -917,20 +923,20 @@
     },
     {
      "type": "nombre",
-     "titre": "Ticket de l'économiste : « Combien de m² de carrelage commander pour la pièce n° 10, avec 5 % de chutes ? »",
+     "titre": "Ticket de l'économiste : « Combien de m² de carrelage commander pour le séjour, avec 5 % de chutes ? »",
      "items": [
       {
-       "texte": "Surface de la pièce n° 10",
-       "valeur": 25.37,
+       "texte": "Surface du séjour",
+       "valeur": 70.46,
        "tolerance": 0.01,
        "unite": "m²"
       },
       {
        "texte": "Quantité à commander : surface × 1,05",
-       "valeur": 26.63,
+       "valeur": 73.98,
        "tolerance": 0.03,
        "unite": "m²",
-       "explication": "25,37 × 1,05 = 26,63 m². On commande toujours un peu plus pour les coupes."
+       "explication": "70,46 × 1,05 = 73,98 m². On commande toujours un peu plus pour les coupes."
       }
      ],
      "pour": [
@@ -1064,7 +1070,7 @@
      "lignes": [
       "Portes du RDC",
       "Fenêtres du RDC",
-      "Surface totale des pièces n° 2 à 17",
+      "Surface habitable : total des 13 pièces",
       "Surface brute de la toiture",
       "Volume de béton des fondations"
      ],
@@ -1075,7 +1081,7 @@
      "attendu": [
       "14 u",
       "16 u",
-      "174,73 m²",
+      "214,55 m²",
       "395,95 m² (10 éléments de toit)",
       "25,91 m³ (12 semelles filantes)"
      ]

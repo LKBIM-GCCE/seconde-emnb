@@ -123,7 +123,15 @@
       const t = $(".v-coupe").value / 1000;
       coupe.constant = t >= 0.999 ? 1e6 : bornes.min.y + (bornes.max.y - bornes.min.y) * t;
     }
+    let groupe = null;   // classe mise en couleur (arborescence par type d'objet)
+    function colorer(cls) {
+      objets.forEach(o => { if (o.userData.el.cls === groupe) o.material = o.userData.mat; });
+      groupe = groupe === cls ? null : cls;
+      if (groupe) objets.forEach(o => { if (o.userData.el.cls === groupe) o.material = surbrillance; });
+      root.querySelectorAll(".v-colorer").forEach(x => x.setAttribute("aria-pressed", x.dataset.cls === groupe));
+    }
     function choisir(id) {
+      if (groupe) colorer(groupe);
       if (sel) (parId[sel] || []).forEach(o => o.material = o.userData.mat);
       sel = id;
       if (sel) (parId[sel] || []).forEach(o => o.material = surbrillance);
@@ -178,7 +186,7 @@
         for (const [c, l] of Object.entries(parCls).sort((a, b) => nomCls(a[0]).localeCompare(nomCls(b[0]), "fr"))) {
           const parType = {};
           l.forEach(e => (parType[e.type || "(sans type)"] = parType[e.type || "(sans type)"] || []).push(e));
-          h += `<details class="v-niv"><summary><b>${esc(nomCls(c))}</b> <span class="v-mono">${c}</span> <span class="v-nb">${l.length}</span></summary>`;
+          h += `<details class="v-niv"><summary><b>${esc(nomCls(c))}</b> <span class="v-mono">${c}</span> <span class="v-nb">${l.length}</span> <button type="button" class="v-colorer" data-cls="${c}" aria-pressed="${groupe === c}" title="Mettre en couleur tous les objets de cette classe">🎨</button></summary>`;
           for (const [ty, lt] of Object.entries(parType).sort()) {
             h += `<details class="v-cls"><summary>${esc(ty.replace(/^[^:]*:/, ""))} <span class="v-nb">${lt.length}</span></summary><ul>` +
               lt.map(e => ligne(e, true)).join("") + `</ul></details>`;
@@ -189,6 +197,7 @@
       z.innerHTML = h;
       z.querySelectorAll("button[data-id]").forEach(b => b.onclick = () => { choisir(b.dataset.id); onglet("insp"); });
       z.querySelectorAll(".v-modes button").forEach(b => b.onclick = () => { modeArbo = b.dataset.m; arbo(); });
+      z.querySelectorAll(".v-colorer").forEach(b => b.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); if (sel) choisir(null); colorer(b.dataset.cls); });
     }
     function onglet(o) {
       root.querySelectorAll(".v-onglets button").forEach(b => b.classList.toggle("on", b.dataset.o === o));

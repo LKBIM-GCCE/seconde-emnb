@@ -338,7 +338,7 @@
     t.append(tb);
     const min = p.min ?? p.lignes.length;
     return { el: h("div", { class: "table-scroll" }, t),
-      manque: () => p.lignes.filter((_, i) => (d.v[i] || []).filter(s => String(s || "").trim().length >= 2).length === nc).length < min ? `Complétez le tableau (${min} ligne${min > 1 ? "s" : ""} complète${min > 1 ? "s" : ""}).` : null,
+      manque: () => p.lignes.filter((_, i) => (d.v[i] || []).filter(s => String(s || "").trim().length >= 1).length === nc).length < min ? `Complétez le tableau (${min} ligne${min > 1 ? "s" : ""} complète${min > 1 ? "s" : ""}).` : null,
       score: () => [0, 0] };
   };
 
@@ -353,7 +353,7 @@
         const k = Math.min(1, 1100 / Math.max(im.width, im.height)), c = document.createElement("canvas");
         c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
         const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
-        d.v = c.toDataURL("image/jpeg", 0.72); apercu.innerHTML = ""; apercu.append(h("img", { src: d.v, alt: "Capture jointe" }));
+        d.v = c.toDataURL("image/jpeg", 0.72); if (BROU) BROU(); apercu.innerHTML = ""; apercu.append(h("img", { src: d.v, alt: "Capture jointe" }));
       }; im.src = r.result; };
       r.readAsDataURL(f);
     };
@@ -437,6 +437,7 @@
   }
 
   function ouvrir(i, defile = true) {
+    BROU = null;
     courant = i; majNav();
     const b = blocs[i];
     zone.innerHTML = "";
@@ -454,6 +455,9 @@
     zone.append(h("div", { class: "pied-bloc" }, h("button", { class: "btn", onclick: () => { etat.res[b.id] = { lu: true }; sauver(); ouvrir(courant + 1); } }, "J'ai lu le cours → " + court(suiv.titre))));
   }
 
+  // brouillon : les réponses en cours sont enregistrées à chaque saisie (pas de perte si la page est rechargée)
+  let BROU = null;
+  ["input", "change", "click"].forEach(ev => document.addEventListener(ev, () => { if (BROU) setTimeout(() => BROU && BROU(), 30); }, true));
   function exercice(b) {
     const res = etat.res[b.id], fini = !!res;
     CORR = fini && (etat.essais[b.id] || 0) >= 2;
@@ -474,6 +478,7 @@
       if (cols && p.type === "visionneuse") cols.gauche.append(sec); else (cols ? cols.droite : zone).append(sec);
       return o;
     });
+    BROU = fini ? null : () => { etat.brou = etat.brou || {}; etat.brou[b.id] = det; sauver(); };
     const pied = h("div", { class: "pied-bloc" });
     if (fini) {
       const notees = (res.detailParts || []).map((x, k) => x[1] ? `${b.parties[k].titre ? court(b.parties[k].titre) : "Partie " + (k + 1)} : ${x[0]}/${x[1]}` : null).filter(Boolean);

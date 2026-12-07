@@ -3,7 +3,7 @@
  "sequence": "seq03",
  "seance": "s3",
  "titre": "Répondre à l'économiste : tickets quantitatifs",
- "intro": "L'économiste de l'agence a besoin de quantités sur votre projet. En groupe, vous comptez, relevez et totalisez des quantités, vérifiez leur cohérence, puis transmettez vos résultats sous la bonne forme : un tableau de quantités et une capture annotée, relus par un autre groupe.",
+ "intro": "L'économiste de l'agence a besoin de quantités sur votre projet. En groupe, vous comptez, relevez et totalisez des quantités, vérifiez leur cohérence, puis transmettez vos résultats sous la bonne forme : un tableau de quantités et une capture légendée, relus par un autre groupe.",
  "blocs": [
   {
    "id": "rappel",
@@ -11,7 +11,7 @@
    "titre": "Rappel — Quiz Wayground S2 et calculs flash",
    "duree": "10 min",
    "verbe": "Calculer",
-   "consigne": "Faites d'abord le quiz Wayground de la séance 2 projeté par votre professeur, puis les 3 calculs flash (sans calculatrice si possible).",
+   "consigne": "Faites d'abord le quiz Wayground de la séance 2 projeté par votre professeur, puis les 3 calculs flash, sans calculatrice.",
    "parties": [
     {
      "type": "nombre",
@@ -25,11 +25,11 @@
        "explication": "1 m = 1 000 mm : 3 500 ÷ 1 000 = 3,5 m."
       },
       {
-       "texte": "Surface d'une pièce de 4,20 m × 3,50 m",
-       "valeur": 14.7,
+       "texte": "Surface d'une pièce de 4 m × 3 m",
+       "valeur": 12,
        "tolerance": 0.001,
        "unite": "m²",
-       "explication": "4,20 × 3,50 = 14,70 m²."
+       "explication": "4 × 3 = 12 m²."
       },
       {
        "texte": "40,271 m² arrondi à 2 décimales",
@@ -86,7 +86,7 @@
        "q": "Le conducteur de travaux veut savoir où passe un mur porteur. Quelle réponse lui est la plus utile ?",
        "choix": [
         "Un tableau de valeurs",
-        "Une capture annotée de la maquette"
+        "Une capture légendée de la maquette"
        ],
        "r": 1,
        "explication": "Il doit voir et localiser."
@@ -122,7 +122,7 @@
    "id": "compter",
    "type": "exercice",
    "titre": "Mission ★ — Compter les objets",
-   "duree": "10 min",
+   "duree": "15 min",
    "verbe": "Compter",
    "consigne": "Comptez avec l'onglet Arborescence › « Par type d'objet », en choisissant le bon niveau. Vérifiez chaque comptage une deuxième fois avant de valider.",
    "parties": [
@@ -175,6 +175,19 @@
        "valeur": 12,
        "tolerance": 0,
        "unite": "u"
+      },
+      {
+       "texte": "Nombre de murs (IfcWall) au RDC",
+       "valeur": 33,
+       "tolerance": 0,
+       "unite": "u"
+      },
+      {
+       "texte": "Nombre de types de portes différents (Par type d'objet › IfcDoor)",
+       "valeur": 5,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "Chaque type de porte est une ligne sous IfcDoor dans l'arborescence par type d'objet."
       }
      ],
      "pour": [
@@ -202,6 +215,19 @@
        "valeur": 8,
        "tolerance": 0,
        "unite": "u"
+      },
+      {
+       "texte": "Nombre de murs (IfcWall) au RDC",
+       "valeur": 46,
+       "tolerance": 0,
+       "unite": "u"
+      },
+      {
+       "texte": "Nombre de types de portes différents (Par type d'objet › IfcDoor)",
+       "valeur": 7,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "Chaque type de porte est une ligne sous IfcDoor dans l'arborescence par type d'objet."
       }
      ],
      "pour": [
@@ -229,6 +255,19 @@
        "valeur": 22,
        "tolerance": 0,
        "unite": "u"
+      },
+      {
+       "texte": "Nombre de murs (IfcWall) au RDC",
+       "valeur": 56,
+       "tolerance": 0,
+       "unite": "u"
+      },
+      {
+       "texte": "Nombre de types de portes différents (Par type d'objet › IfcDoor)",
+       "valeur": 6,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "Chaque type de porte est une ligne sous IfcDoor dans l'arborescence par type d'objet."
       }
      ],
      "pour": [
@@ -256,6 +295,19 @@
        "valeur": 19,
        "tolerance": 0,
        "unite": "u"
+      },
+      {
+       "texte": "Nombre de murs (IfcWall) au RDC",
+       "valeur": 22,
+       "tolerance": 0,
+       "unite": "u"
+      },
+      {
+       "texte": "Nombre de types de portes différents (Par type d'objet › IfcDoor)",
+       "valeur": 1,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "Chaque type de porte est une ligne sous IfcDoor dans l'arborescence par type d'objet."
       }
      ],
      "pour": [
@@ -541,6 +593,70 @@
      "pour": [
       "siege-social"
      ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket de l'économiste : « Quel est le périmètre de la dalle du RDC ? »",
+     "items": [
+      {
+       "texte": "Périmètre de la dalle du RDC (Cotes › Périmètre)",
+       "valeur": 52.3,
+       "tolerance": 0.06,
+       "unite": "m",
+       "explication": "Sélectionnez la plus grande dalle du RDC : la longueur de son contour est dans Cotes › Périmètre."
+      }
+     ],
+     "pour": [
+      "villa-sabonnere"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket de l'économiste : « Quel est le périmètre de la dalle du RDC ? »",
+     "items": [
+      {
+       "texte": "Périmètre de la dalle du RDC (Cotes › Périmètre)",
+       "valeur": 127.07,
+       "tolerance": 0.06,
+       "unite": "m",
+       "explication": "Sélectionnez la plus grande dalle du RDC : la longueur de son contour est dans Cotes › Périmètre."
+      }
+     ],
+     "pour": [
+      "villa-goyrans"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket de l'économiste : « Quel est le périmètre de la dalle du RDC ? »",
+     "items": [
+      {
+       "texte": "Périmètre de la dalle du RDC (Cotes › Périmètre)",
+       "valeur": 84.78,
+       "tolerance": 0.06,
+       "unite": "m",
+       "explication": "Sélectionnez la plus grande dalle du RDC : la longueur de son contour est dans Cotes › Périmètre."
+      }
+     ],
+     "pour": [
+      "maison-quartier"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket de l'économiste : « Quel est le périmètre de la dalle du RDC ? »",
+     "items": [
+      {
+       "texte": "Périmètre de la dalle du RDC (Cotes › Périmètre)",
+       "valeur": 70.92,
+       "tolerance": 0.06,
+       "unite": "m",
+       "explication": "Sélectionnez la plus grande dalle du RDC : la longueur de son contour est dans Cotes › Périmètre."
+      }
+     ],
+     "pour": [
+      "siege-social"
+     ]
     }
    ]
   },
@@ -548,9 +664,9 @@
    "id": "verifier",
    "type": "exercice",
    "titre": "Mission ★★★ — Calculer et vérifier",
-   "duree": "10 min",
+   "duree": "15 min",
    "verbe": "Calculer",
-   "consigne": "Calculez un volume de béton de deux façons, comparez, puis contrôlez vos résultats avec la check-list.",
+   "consigne": "Calculez un volume de béton de deux façons et comparez, vérifiez la cohérence des valeurs, puis calculez une quantité à commander avec des chutes.",
    "parties": [
     {
      "type": "tampon",
@@ -778,25 +894,91 @@
      ]
     },
     {
-     "type": "retenir",
-     "titre": "Appliquer la check-list « avant de répondre, je vérifie »",
-     "cases": [
-      [
-       "Le bon niveau ?",
-       "oui / non + ce que j'ai vérifié"
-      ],
-      [
-       "Le bon objet (classe, type) ?",
-       ""
-      ],
-      [
-       "La bonne unité et l'arrondi ?",
-       ""
-      ],
-      [
-       "Un ordre de grandeur réaliste ?",
-       ""
-      ]
+     "type": "nombre",
+     "titre": "Ticket de l'économiste : « Combien de m² de carrelage commander pour le séjour, avec 5 % de chutes ? »",
+     "items": [
+      {
+       "texte": "Surface de le séjour",
+       "valeur": 40.27,
+       "tolerance": 0.01,
+       "unite": "m²"
+      },
+      {
+       "texte": "Quantité à commander : surface × 1,05",
+       "valeur": 42.28,
+       "tolerance": 0.03,
+       "unite": "m²",
+       "explication": "40,27 × 1,05 = 42,28 m². On commande toujours un peu plus pour les coupes."
+      }
+     ],
+     "pour": [
+      "villa-sabonnere"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket de l'économiste : « Combien de m² de carrelage commander pour la pièce n° 10, avec 5 % de chutes ? »",
+     "items": [
+      {
+       "texte": "Surface de la pièce n° 10",
+       "valeur": 25.37,
+       "tolerance": 0.01,
+       "unite": "m²"
+      },
+      {
+       "texte": "Quantité à commander : surface × 1,05",
+       "valeur": 26.63,
+       "tolerance": 0.03,
+       "unite": "m²",
+       "explication": "25,37 × 1,05 = 26,63 m². On commande toujours un peu plus pour les coupes."
+      }
+     ],
+     "pour": [
+      "villa-goyrans"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket de l'économiste : « Combien de m² de carrelage commander pour la salle polyvalente 2, avec 5 % de chutes ? »",
+     "items": [
+      {
+       "texte": "Surface de la salle polyvalente 2",
+       "valeur": 66.28,
+       "tolerance": 0.01,
+       "unite": "m²"
+      },
+      {
+       "texte": "Quantité à commander : surface × 1,05",
+       "valeur": 69.6,
+       "tolerance": 0.03,
+       "unite": "m²",
+       "explication": "66,28 × 1,05 = 69,6 m². On commande toujours un peu plus pour les coupes."
+      }
+     ],
+     "pour": [
+      "maison-quartier"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket de l'économiste : « Combien de m² de carrelage commander pour l'accueil, avec 5 % de chutes ? »",
+     "items": [
+      {
+       "texte": "Surface de l'accueil",
+       "valeur": 14.46,
+       "tolerance": 0.01,
+       "unite": "m²"
+      },
+      {
+       "texte": "Quantité à commander : surface × 1,05",
+       "valeur": 15.18,
+       "tolerance": 0.03,
+       "unite": "m²",
+       "explication": "14,46 × 1,05 = 15,18 m². On commande toujours un peu plus pour les coupes."
+      }
+     ],
+     "pour": [
+      "siege-social"
      ]
     }
    ]
@@ -804,11 +986,16 @@
   {
    "id": "transmettre",
    "type": "exercice",
-   "titre": "Mission — Transmettre : tableau et capture annotée (documents à rendre)",
-   "duree": "15 min",
+   "titre": "Mission ★★★★ — Transmettre : tableau et capture légendée (documents à rendre)",
+   "duree": "20 min",
    "verbe": "Produire",
-   "consigne": "Deux demandeurs, deux formes de réponse. Pour l'économiste : un tableau de quantités avec unités et sources. Pour le conducteur de travaux (« Montrez-moi où se trouvent les portes du RDC ») : une capture annotée (titre, étiquettes, légende).",
+   "consigne": "Vous transmettez vos résultats sous deux formes. Pour l'économiste, qui va chiffrer : un tableau de quantités, en reprenant vos résultats des missions ★ à ★★★. Pour le conducteur de travaux, qui demande « Où sont les portes du RDC ? » : une capture de la maquette avec sa légende.",
    "parties": [
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "texte": "Montrez vos résultats ★★★ à votre professeur : s'il les valide, il tape son code pour débloquer le niveau ★★★★."
+    },
     {
      "type": "projet",
      "choix": [
@@ -844,87 +1031,116 @@
       "Ouvrage",
       "Quantité",
       "Unité",
-      "Source (maquette ou plan, où ?)"
+      "Source (où l'avez-vous lue ?)"
      ],
      "lignes": [
       "Portes du RDC",
-      "Fenêtres (ou poteaux)",
-      "Surface totale relevée (mission ★★)",
-      "Surface de la dalle du RDC",
-      "Volume de béton de la dalle"
+      "Fenêtres du RDC",
+      "Surface totale des pièces de jour (★★)",
+      "Surface de la dalle du RDC (★★★)",
+      "Volume de béton de la dalle du RDC (★★★)"
      ],
-     "min": 5
+     "min": 5,
+     "pour": [
+      "villa-sabonnere"
+     ]
+    },
+    {
+     "type": "tableau",
+     "titre": "1. Produire le tableau de quantités pour l'économiste",
+     "colonnes": [
+      "Ouvrage",
+      "Quantité",
+      "Unité",
+      "Source (où l'avez-vous lue ?)"
+     ],
+     "lignes": [
+      "Portes du RDC",
+      "Fenêtres du RDC",
+      "Surface totale des pièces n° 6, 7 et 8 (★★)",
+      "Surface de la dalle du RDC (★★★)",
+      "Volume de béton de la dalle du RDC (★★★)"
+     ],
+     "min": 5,
+     "pour": [
+      "villa-goyrans"
+     ]
+    },
+    {
+     "type": "tableau",
+     "titre": "1. Produire le tableau de quantités pour l'économiste",
+     "colonnes": [
+      "Ouvrage",
+      "Quantité",
+      "Unité",
+      "Source (où l'avez-vous lue ?)"
+     ],
+     "lignes": [
+      "Portes du RDC",
+      "Poteaux",
+      "Surface totale des 4 toilettes (★★)",
+      "Surface de la dalle du RDC (★★★)",
+      "Volume de béton de la dalle du RDC (★★★)"
+     ],
+     "min": 5,
+     "pour": [
+      "maison-quartier"
+     ]
+    },
+    {
+     "type": "tableau",
+     "titre": "1. Produire le tableau de quantités pour l'économiste",
+     "colonnes": [
+      "Ouvrage",
+      "Quantité",
+      "Unité",
+      "Source (où l'avez-vous lue ?)"
+     ],
+     "lignes": [
+      "Portes du RDC",
+      "Fenêtres du R+1",
+      "Surface totale des bureaux 12 à 16 (★★)",
+      "Surface de la dalle du RDC (★★★)",
+      "Volume de béton de la dalle du RDC (★★★)"
+     ],
+     "min": 5,
+     "pour": [
+      "siege-social"
+     ]
     },
     {
      "type": "photo",
-     "titre": "2. Produire la capture annotée pour le conducteur de travaux",
-     "consigne": "Niveau RDC, coupe descendue, cliquez sur une porte puis « 📷 Capture ». Annotez : un titre, une étiquette sur 3 portes, une légende. Enregistrez l'image et joignez-la."
+     "titre": "2. Produire la capture pour le conducteur de travaux",
+     "consigne": "Dans la visionneuse : niveau RDC, descendez la coupe, ouvrez l'onglet Arborescence « Par type d'objet » et cliquez sur 🎨 à côté de « IfcDoor » pour mettre toutes les portes en couleur, puis cliquez sur « 📷 Capture ». Joignez l'image ici (pas besoin de logiciel de dessin : la légende s'écrit juste en dessous)."
+    },
+    {
+     "type": "retenir",
+     "titre": "3. Légender la capture",
+     "cases": [
+      [
+       "Titre de la capture",
+       "ex : Villa Sabonnère — portes du RDC"
+      ],
+      [
+       "Ce qu'on voit en couleur",
+       "ex : les 15 portes du RDC"
+      ],
+      [
+       "Repère pour s'orienter",
+       "ex : l'entrée est en bas à gauche, le séjour au centre"
+      ],
+      [
+       "Destinataire",
+       "ex : conducteur de travaux, pour la pose des portes"
+      ]
+     ]
     },
     {
      "type": "redaction",
-     "titre": "3. Expliquer votre choix",
-     "question": "Expliquez pourquoi le tableau convient à l'économiste et la capture annotée au conducteur de travaux.",
+     "titre": "4. Expliquer votre choix",
+     "question": "Expliquez pourquoi le tableau convient à l'économiste et la capture légendée au conducteur de travaux.",
      "min": 60,
-     "exemple": "L'économiste va chiffrer : il lui faut des quantités avec leurs unités. Le conducteur doit localiser les portes : une image annotée se comprend sans moi."
-    }
-   ]
-  },
-  {
-   "id": "coeval",
-   "type": "exercice",
-   "titre": "Relecture croisée et présentation",
-   "duree": "15 min",
-   "verbe": "Contrôler",
-   "consigne": "Échangez votre tableau et votre capture avec le groupe désigné par votre professeur. Relisez son travail avec la grille, rendez-lui vos remarques, puis chaque porte-parole présente en 1 min 30 son tableau et sa capture.",
-   "parties": [
-    {
-     "type": "tableau",
-     "titre": "1. Relire le travail d'un autre groupe",
-     "colonnes": [
-      "Critère",
-      "Oui / Non",
-      "Remarque pour le groupe"
-     ],
-     "lignes": [
-      "Chaque valeur a son unité",
-      "Les valeurs sont arrondies à 2 décimales",
-      "Chaque valeur a sa source",
-      "La capture a un titre, des étiquettes et une légende",
-      "La forme de réponse convient au demandeur"
-     ],
-     "min": 5
-    },
-    {
-     "type": "retenir",
-     "titre": "2. Corriger votre propre travail après la relecture",
-     "cases": [
-      [
-       "Remarque reçue",
-       "ce que l'autre groupe nous a signalé"
-      ],
-      [
-       "Ce que nous corrigeons",
-       ""
-      ]
-     ]
-    },
-    {
-     "type": "retenir",
-     "titre": "3. Préparer la présentation du porte-parole (1 min 30)",
-     "cases": [
-      [
-       "Notre résultat principal",
-       "la surface ou le volume, avec l'unité"
-      ],
-      [
-       "Comment nous l'avons vérifié",
-       ""
-      ],
-      [
-       "Pourquoi cette forme de réponse",
-       ""
-      ]
-     ]
+     "exemple": "L'économiste va chiffrer : il lui faut des quantités avec leurs unités. Le conducteur doit localiser les portes : une image légendée se comprend sans explication."
     }
    ]
   }

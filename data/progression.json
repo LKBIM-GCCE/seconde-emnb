@@ -1078,7 +1078,7 @@
        "eleves": [
         "Compléter la fiche : usage, toiture, pièces et portes (maquette) ; cotes, échelle, cartouche (plan PDF)",
         "Comparer une surface entre plan et maquette",
-        "Joindre une capture annotée et rédiger la présentation du projet en 3 phrases"
+        "Joindre une capture et rédiger la présentation du projet en 3 phrases"
        ]
       },
       {
@@ -1155,12 +1155,12 @@
       "CC2.2.2",
       "CC2.2.3"
      ],
-     "evaluation": "Formative (tableau de quantités + capture annotée)",
+     "evaluation": "Formative (tableau de quantités + capture légendée)",
      "objectifs": [
       "Compter des objets par classe et par niveau",
       "Relever des longueurs, surfaces et volumes dans la maquette",
       "Comparer une donnée de la maquette avec le plan",
-      "Choisir la forme de réponse : tableau ou capture annotée"
+      "Choisir la forme de réponse : tableau ou capture légendée"
      ],
      "ressources": [],
      "id": "s3",
@@ -1170,7 +1170,7 @@
        "etape": "Rappel - Quiz Wayground S2 et calculs flash",
        "eleves": [
         "Répondre au quiz Wayground S2 (projeté)",
-        "Faire 3 calculs flash : 3 500 mm en m ; 4,20 m × 3,50 m ; arrondir 40,271 m²"
+        "Faire 3 calculs flash sans calculatrice : 3 500 mm en m ; 4 m × 3 m ; arrondir 40,271 m²"
        ]
       },
       {
@@ -1190,11 +1190,11 @@
        ]
       },
       {
-       "temps": "10 min",
+       "temps": "15 min",
        "etape": "Mission ★ - Compter les objets",
        "eleves": [
         "Compter portes, fenêtres, pièces ou poteaux par niveau (Arborescence › Par type d'objet)",
-        "Vérifier chaque comptage, indiquer la source",
+        "Compter les murs du RDC et les types de portes différents",
         "Faire valider par le professeur (code) pour passer au niveau ★★"
        ]
       },
@@ -1204,35 +1204,27 @@
        "eleves": [
         "Changer de rôles",
         "Relever les surfaces de plusieurs pièces et calculer leur total",
-        "Relever une longueur de murs de façade ou compter des menuiseries à chiffrer",
+        "Relever une longueur de murs de façade (ou compter des menuiseries) et le périmètre de la dalle",
         "Faire valider par le professeur pour passer au niveau ★★★"
        ]
       },
       {
-       "temps": "10 min",
+       "temps": "15 min",
        "etape": "Mission ★★★ - Calculer et vérifier",
        "eleves": [
         "Changer de rôles",
         "Calculer le volume de béton de la dalle du RDC (surface × épaisseur) et le comparer à la maquette",
-        "Repérer une erreur d'unité ; appliquer la check-list « avant de répondre, je vérifie »"
+        "Repérer une erreur d'unité ; calculer une quantité de carrelage avec 5 % de chutes",
+        "Faire valider par le professeur pour passer au niveau ★★★★"
        ]
       },
       {
-       "temps": "15 min",
-       "etape": "Mission - Transmettre (documents à rendre)",
+       "temps": "20 min",
+       "etape": "Mission ★★★★ - Transmettre (documents à rendre)",
        "eleves": [
         "Produire le tableau de quantités pour l'économiste : quantité, unité, source",
-        "Produire la capture annotée des portes du RDC pour le conducteur de travaux : titre, étiquettes, légende",
+        "Joindre une capture des portes du RDC mises en couleur (🎨 dans l'arborescence) et écrire sa légende",
         "Expliquer le choix de chaque forme de réponse"
-       ]
-      },
-      {
-       "temps": "15 min",
-       "etape": "Relecture croisée et présentation",
-       "eleves": [
-        "Relire le tableau et la capture d'un autre groupe avec la grille (5 critères)",
-        "Corriger son propre travail après la relecture",
-        "Le porte-parole présente en 1 min 30 le résultat principal et sa vérification"
        ]
       },
       {

@@ -228,7 +228,7 @@
    "type": "exercice",
    "titre": "Mission — La fiche d'identité du projet (document à rendre)",
    "duree": "20 min",
-   "consigne": "Produisez la fiche d'identité de votre projet : certaines réponses sont dans la maquette, d'autres seulement dans le dossier de plans PDF. Joignez une capture annotée et rédigez la présentation du projet : cette fiche sera dans votre dossier de séance PDF et servira à l'oral.",
+   "consigne": "Produisez la fiche d'identité de votre projet : certaines réponses sont dans la maquette, d'autres seulement dans le dossier de plans PDF. Joignez une capture et rédigez la présentation du projet : cette fiche sera dans votre dossier de séance PDF et servira à l'oral.",
    "parties": [
     {
      "type": "projet",
@@ -856,8 +856,8 @@
     },
     {
      "type": "photo",
-     "titre": "5. Produire une capture annotée du projet",
-     "consigne": "Dans la visionneuse, montrez le bâtiment en coupe sur son niveau principal, puis cliquez sur « 📷 Capture ». Annotez l'image (Paint ou l'Outil Capture : nom du projet, 3 pièces, l'entrée), enregistrez-la et joignez-la ici."
+     "titre": "5. Joindre une capture du projet",
+     "consigne": "Dans la visionneuse, montrez le bâtiment en coupe sur son niveau principal, puis cliquez sur « 📷 Capture ». Enregistrez l'image et joignez-la ici (pas besoin de logiciel de dessin). Vous la présenterez à l'oral."
     },
     {
      "type": "redaction",
@@ -1883,7 +1883,7 @@
    "titre": "Oral — Présenter le projet au client",
    "duree": "10 min",
    "verbe": "Présenter",
-   "consigne": "Le porte-parole présente le projet en 2 minutes, à partir de la fiche d'identité et de la capture annotée. Le professeur (le client) pose une question ; tout le groupe peut répondre.",
+   "consigne": "Le porte-parole présente le projet en 2 minutes, à partir de la fiche d'identité et de la capture. Le professeur (le client) pose une question ; tout le groupe peut répondre.",
    "parties": [
     {
      "type": "texte",

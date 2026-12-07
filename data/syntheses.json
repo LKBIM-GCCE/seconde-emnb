@@ -410,15 +410,15 @@
     ]
    },
    {
-    "titre": "L'économiste veut chiffrer : quelle réponse ?",
+    "titre": "L'économiste veut chiffrer des quantités : quelle forme de réponse ?",
     "etiquettes": [
-     "Une réponse numérique"
+     "Un tableau de valeurs (réponse numérique)"
     ]
    },
    {
-    "titre": "Le chantier veut localiser : quelle réponse ?",
+    "titre": "Le conducteur de travaux veut savoir où sont les portes : quelle forme de réponse ?",
     "etiquettes": [
-     "Une réponse graphique (capture)"
+     "Une capture légendée (réponse graphique)"
     ]
    }
   ],

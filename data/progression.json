@@ -241,7 +241,7 @@
        "temps": "20 min",
        "etape": "Évaluer les acquis de la séance de manière formative",
        "eleves": [
-        "Répondre individuellement à 10 questions",
+        "Répondre individuellement à 12 questions",
         "(acteurs + phases).",
         "Self-correction à l'annonce des réponses."
        ]
@@ -816,7 +816,7 @@
      ]
     },
     {
-     "titre": "Analyser de l'évolution des plans : de l'Esquisse à l'APD",
+     "titre": "Analyser l'évolution des plans : de l'Esquisse à l'APD",
      "duree": "110 min",
      "competences": [
       "C2.1.1",
@@ -837,7 +837,7 @@
        "integrer": false
       },
       {
-       "nom": "TP 01 — Analysez de l'évolution des plans",
+       "nom": "TP 01 — Analyser l'évolution des plans",
        "type": "td",
        "fichier_source": "S02-LECTURE DE PLAN/S04-ANALYSE DE L'EVOLUTION DES PLANS/LKBIM-ANALYSE DE L'EVOLUTION DE PLAN-TP01.pdf",
        "lien": "",

@@ -3,12 +3,12 @@
  "sequence": "seq03",
  "seance": "s2",
  "titre": "Lire la maquette du projet",
- "intro": "L'agence confie un vrai projet à votre groupe. Vous allez prendre en main la maquette dans la visionneuse, remplir la fiche d'identité du projet, puis traiter les tickets du maître d'ouvrage et du conducteur de travaux.",
+ "intro": "L'agence confie un vrai projet à votre groupe. Vous répartissez les rôles, prenez en main la maquette, produisez la fiche d'identité du projet, traitez les tickets en 3 niveaux validés par votre professeur, écrivez des tickets pour un autre groupe, puis présentez votre projet au client.",
  "blocs": [
   {
    "id": "flash",
    "type": "exercice",
-   "titre": "Rappel — 3 questions flash",
+   "titre": "Rappel — Quiz Wayground S1 et questions flash",
    "duree": "10 min",
    "parties": [
     {
@@ -48,14 +48,15 @@
      ]
     }
    ],
-   "verbe": "Répondre"
+   "verbe": "Répondre",
+   "consigne": "Faites d'abord le quiz Wayground de la séance 1 projeté par votre professeur, puis répondez aux 3 questions flash."
   },
   {
    "id": "prise",
    "type": "exercice",
-   "titre": "Prise en main de la visionneuse",
-   "duree": "15 min",
-   "consigne": "Choisissez le projet de votre groupe. Faites tourner la maquette, choisissez un niveau, déplacez le curseur « Coupe » pour voir à l'intérieur, active « Pièces », cliquez sur des objets. Ouvrez l'onglet Arborescence.",
+   "titre": "Lancement — Rôles et prise en main de la visionneuse",
+   "duree": "10 min",
+   "consigne": "Choisissez le projet de votre groupe. Faites tourner la maquette, choisissez un niveau, déplacez le curseur « Coupe » pour voir à l'intérieur, activez « Pièces », cliquez sur des objets. Ouvrez l'onglet Arborescence.",
    "parties": [
     {
      "type": "projet",
@@ -80,6 +81,28 @@
        "nom": "Groupe 4 — Siège social de l'entreprise",
        "desc": "Immeuble de bureaux neuf sur deux niveaux, 24 pièces."
       }
+     ]
+    },
+    {
+     "type": "retenir",
+     "titre": "Répartir les rôles dans le groupe (on change de rôle à chaque niveau de tickets)",
+     "cases": [
+      [
+       "🖱 Pilote de la visionneuse",
+       "prénom"
+      ],
+      [
+       "📄 Lecteur des plans PDF",
+       "prénom"
+      ],
+      [
+       "✍ Secrétaire (saisit les réponses)",
+       "prénom"
+      ],
+      [
+       "🎤 Porte-parole (présente au client)",
+       "prénom"
+      ]
      ]
     },
     {
@@ -203,9 +226,9 @@
   {
    "id": "identite",
    "type": "exercice",
-   "titre": "Mission — La fiche d'identité du projet",
-   "duree": "25 min",
-   "consigne": "Complétez la fiche d'identité de votre projet : certaines réponses sont dans la maquette, d'autres seulement dans le dossier de plans PDF. Saisissez les valeurs que vous lisez : seul votre 1er essai compte.",
+   "titre": "Mission — La fiche d'identité du projet (document à rendre)",
+   "duree": "20 min",
+   "consigne": "Produisez la fiche d'identité de votre projet : certaines réponses sont dans la maquette, d'autres seulement dans le dossier de plans PDF. Joignez une capture annotée et rédigez la présentation du projet : cette fiche sera dans votre dossier de séance PDF et servira à l'oral.",
    "parties": [
     {
      "type": "projet",
@@ -830,6 +853,18 @@
      "pour": [
       "siege-social"
      ]
+    },
+    {
+     "type": "photo",
+     "titre": "5. Produire une capture annotée du projet",
+     "consigne": "Dans la visionneuse, montrez le bâtiment en coupe sur son niveau principal, puis cliquez sur « 📷 Capture ». Annotez l'image (Paint ou l'Outil Capture : nom du projet, 3 pièces, l'entrée), enregistrez-la et joignez-la ici."
+    },
+    {
+     "type": "redaction",
+     "titre": "6. Rédiger la présentation du projet (3 phrases)",
+     "question": "Présentez le projet au client : de quel bâtiment s'agit-il, comment est-il organisé (niveaux, pièces principales), et une particularité que vous avez remarquée.",
+     "min": 120,
+     "exemple": "C'est une maison individuelle de plain-pied de 12 pièces. Le séjour de 40 m² ouvre sur la cuisine, les 3 chambres sont regroupées côté nuit. Particularité : la maquette compte 11 fenêtres, toutes au RDC."
     }
    ],
    "verbe": "Compléter"
@@ -844,9 +879,9 @@
   {
    "id": "tickets",
    "type": "exercice",
-   "titre": "Mission — Les tickets « information »",
-   "duree": "20 min",
-   "consigne": "Pour chaque ticket : identifiez la donnée nécessaire, trouvez la réponse dans la maquette, puis indiquez votre source.",
+   "titre": "Tickets ★ — Trouver une information",
+   "duree": "10 min",
+   "consigne": "Niveau ★ : une information = un objet. Pour chaque ticket, trouvez la réponse dans la maquette, puis indiquez votre source. Le ticket 5 (vigilance) passe au niveau ★★★.",
    "parties": [
     {
      "type": "projet",
@@ -1002,25 +1037,6 @@
      ]
     },
     {
-     "type": "qcm",
-     "pour": [
-      "villa-sabonnere"
-     ],
-     "titre": "Ticket 5 — Repérer la donnée fausse (vigilance)",
-     "questions": [
-      {
-       "q": "Cliquez sur une cloison intérieure (plaque de plâtre). Sa propriété IsExternal (élément extérieur ?) vaut Oui. Que faites-vous ?",
-       "choix": [
-        "Je réponds au client que c'est un mur de façade",
-        "La donnée est fausse (mauvais réglage à l'export) : je vérifie sur le plan et je le signale",
-        "Je supprime la cloison"
-       ],
-       "r": 1,
-       "explication": "Une maquette peut contenir des erreurs : ici toutes les parois ont été exportées comme « extérieures »."
-      }
-     ]
-    },
-    {
      "type": "saisie",
      "pour": [
       "villa-goyrans"
@@ -1142,25 +1158,6 @@
        "tolerance": 0.005,
        "unite": "m",
        "explication": "Type : Sol:06-Dalle béton armée 200 — lu dans les Cotes (Épaisseur)."
-      }
-     ]
-    },
-    {
-     "type": "qcm",
-     "pour": [
-      "villa-goyrans"
-     ],
-     "titre": "Ticket 5 — Repérer la donnée fausse (vigilance)",
-     "questions": [
-      {
-       "q": "Activez « Pièces » et cliquez sur une pièce : elles s'appellent toutes « Surface ». Le client vous demande la surface de la cuisine. Que faites-vous ?",
-       "choix": [
-        "Je donne une surface au hasard",
-        "Je repère la cuisine sur le plan PDF, je retrouve son numéro dans la maquette, puis je signale que les pièces ne sont pas nommées",
-        "Je réponds que la maison n'a pas de cuisine"
-       ],
-       "r": 1,
-       "explication": "Les pièces n'ont pas été nommées dans Revit : la maquette seule ne suffit pas."
       }
      ]
     },
@@ -1291,25 +1288,6 @@
      ]
     },
     {
-     "type": "qcm",
-     "pour": [
-      "maison-quartier"
-     ],
-     "titre": "Ticket 5 — Repérer la donnée fausse (vigilance)",
-     "questions": [
-      {
-       "q": "Le MOA demande combien de fenêtres compte le bâtiment. L'arborescence n'affiche aucun IfcWindow. Pourquoi ?",
-       "choix": [
-        "Le bâtiment n'a aucune ouverture",
-        "Les vitrages ont été modélisés autrement (murs-rideaux : montants IfcMember + panneaux IfcPlate) : je vérifie sur le plan et je le signale",
-        "La maquette est vide"
-       ],
-       "r": 1,
-       "explication": "Une même chose peut être modélisée de plusieurs façons : il faut toujours regarder la maquette avant de compter."
-      }
-     ]
-    },
-    {
      "type": "saisie",
      "pour": [
       "siege-social"
@@ -1435,6 +1413,403 @@
        "explication": "Type : Sol:Plancher béton — lu dans les Cotes (Épaisseur)."
       }
      ]
+    }
+   ],
+   "verbe": "Identifier"
+  },
+  {
+   "id": "tickets2",
+   "type": "exercice",
+   "titre": "Tickets ★★ — Croiser plusieurs informations",
+   "duree": "10 min",
+   "verbe": "Relever",
+   "consigne": "Niveau ★★ : il faut combiner deux recherches (une pièce et sa surface, un type et son nombre). Changez de rôles avant de commencer.",
+   "parties": [
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "texte": "Montrez vos tickets ★ à votre professeur : s'il les valide, il tape son code pour débloquer le niveau ★★."
+    },
+    {
+     "type": "projet",
+     "choix": [
+      {
+       "id": "villa-sabonnere",
+       "nom": "Groupe 1 — Villa Sabonnère",
+       "desc": "Maison individuelle de plain-pied, 3 chambres."
+      },
+      {
+       "id": "villa-goyrans",
+       "nom": "Groupe 2 — Villa Goyrans",
+       "desc": "Grande maison individuelle sur terrain en pente, avec sous-sol."
+      },
+      {
+       "id": "maison-quartier",
+       "nom": "Groupe 3 — Maison de quartier",
+       "desc": "Équipement public : salles polyvalentes, cuisine, sanitaires."
+      },
+      {
+       "id": "siege-social",
+       "nom": "Groupe 4 — Siège social de l'entreprise",
+       "desc": "Immeuble de bureaux neuf sur deux niveaux, 24 pièces."
+      }
+     ]
+    },
+    {
+     "type": "visionneuse"
+    },
+    {
+     "type": "saisie",
+     "titre": "Ticket 6 — MOA : « Quelle est la plus grande chambre, et quelle est sa surface ? »",
+     "items": [
+      {
+       "texte": "Nom de la pièce",
+       "motscles": [
+        [
+         "chambre"
+        ],
+        [
+         "1"
+        ]
+       ],
+       "reponse": "CHAMBRE 1",
+       "aide": "nom lu dans la maquette"
+      }
+     ],
+     "pour": [
+      "villa-sabonnere"
+     ]
+    },
+    {
+     "type": "nombre",
+     "items": [
+      {
+       "texte": "Surface de cette chambre",
+       "valeur": 14.15,
+       "tolerance": 0.006,
+       "unite": "m²",
+       "explication": "CHAMBRE 1 : 14,154 m² (Cotes › Surface). Chambre 2 : 11,67 m² ; chambre 3 : 10,61 m²."
+      }
+     ],
+     "pour": [
+      "villa-sabonnere"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket 7 — Économiste : « Combien de fenêtres 1,20 × 1,35 m faut-il commander ? »",
+     "items": [
+      {
+       "texte": "Nombre de fenêtres 1,20 m × 1,35 m",
+       "valeur": 7,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "Arborescence › Par type d'objet › IfcWindow : le type « 2 Vantaux droits… 1.20m x 1.35m » compte 7 fenêtres."
+      }
+     ],
+     "pour": [
+      "villa-sabonnere"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket 6 — Économiste : « Combien de fenêtres coulissantes 0,80 × 1,80 m faut-il commander ? »",
+     "items": [
+      {
+       "texte": "Nombre de fenêtres 0,8 × 1,80",
+       "valeur": 5,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "Arborescence › Par type d'objet › IfcWindow : « 2 Vantaux coulissants - Droits:0.8 * 1.80 » = 5."
+      }
+     ],
+     "pour": [
+      "villa-goyrans"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket 7 — Conducteur de travaux : « Combien de portes intérieures simples 0,83 × 2,04 m en tout ? »",
+     "items": [
+      {
+       "texte": "Nombre de portes 0,83 m × 2,04 m",
+       "valeur": 9,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "Attention : deux types portent les mêmes dimensions (« Simple (T) :0.83m x 2.04m » : 6 et « … 2 » : 3), soit 9 portes."
+      }
+     ],
+     "pour": [
+      "villa-goyrans"
+     ]
+    },
+    {
+     "type": "saisie",
+     "titre": "Ticket 6 — MOA : « Quelle est la plus grande salle polyvalente, et quelle est sa surface ? »",
+     "items": [
+      {
+       "texte": "Nom de la salle",
+       "motscles": [
+        [
+         "polyvalente"
+        ],
+        [
+         "2"
+        ]
+       ],
+       "reponse": "Salle polyvalente 2",
+       "aide": "nom lu dans la maquette"
+      }
+     ],
+     "pour": [
+      "maison-quartier"
+     ]
+    },
+    {
+     "type": "nombre",
+     "items": [
+      {
+       "texte": "Surface de cette salle",
+       "valeur": 66.28,
+       "tolerance": 0.006,
+       "unite": "m²",
+       "explication": "Salle polyvalente 2 : 66,282 m². Salles 1 et 3 : 56,64 et 56,36 m² ; salle 4 : 27,13 m²."
+      }
+     ],
+     "pour": [
+      "maison-quartier"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket 7 — Économiste : « Combien de portes simples 0,93 × 2,04 m faut-il commander ? »",
+     "items": [
+      {
+       "texte": "Nombre de portes 0,93 m × 2,04 m",
+       "valeur": 17,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "Arborescence › Par type d'objet › IfcDoor : « Simple (R):0.93m x 2.04m » = 17."
+      }
+     ],
+     "pour": [
+      "maison-quartier"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket 6 — Économiste : « Combien de fenêtres 3 vantaux 180 × 115 cm pour tout le bâtiment ? »",
+     "items": [
+      {
+       "texte": "Nombre de fenêtres 180 × 115 cm (RDC + R+1)",
+       "valeur": 36,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "18 au RDC + 18 au R+1. La fenêtre 1 vantail 90 × 115 du R+1 n'est pas de ce type."
+      }
+     ],
+     "pour": [
+      "siege-social"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket 7 — MOA : « Combien de bureaux y a-t-il au rez-de-chaussée ? »",
+     "items": [
+      {
+       "texte": "Nombre de bureaux au RDC",
+       "valeur": 11,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "Niveau RDC + Pièces : Bureau 01 à Bureau 11 (l'Accueil n'est pas un bureau)."
+      }
+     ],
+     "pour": [
+      "siege-social"
+     ]
+    },
+    {
+     "type": "qcm",
+     "titre": "Indiquer vos sources",
+     "questions": [
+      {
+       "q": "Ticket 7 — Où avez-vous trouvé le nombre ?",
+       "choix": [
+        "La classe de l'objet",
+        "L'arborescence (le niveau)",
+        "Le nom du type",
+        "Les propriétés (Pset / Matériaux)",
+        "Les quantités (Qto / Cotes)",
+        "Le plan PDF"
+       ],
+       "r": 1,
+       "explication": "On compte les objets avec l'arborescence (par type d'objet), et le nom du type donne les dimensions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tickets3",
+   "type": "exercice",
+   "titre": "Tickets ★★★ — Calculer et vérifier",
+   "duree": "10 min",
+   "verbe": "Calculer",
+   "consigne": "Niveau ★★★ : relevez plusieurs valeurs, calculez, puis vérifiez la cohérence. Un ticket de vigilance vous demande de repérer une donnée fausse. Changez encore de rôles.",
+   "parties": [
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "texte": "Montrez vos tickets ★★ à votre professeur : s'il les valide, il tape son code pour débloquer le niveau ★★★."
+    },
+    {
+     "type": "projet",
+     "choix": [
+      {
+       "id": "villa-sabonnere",
+       "nom": "Groupe 1 — Villa Sabonnère",
+       "desc": "Maison individuelle de plain-pied, 3 chambres."
+      },
+      {
+       "id": "villa-goyrans",
+       "nom": "Groupe 2 — Villa Goyrans",
+       "desc": "Grande maison individuelle sur terrain en pente, avec sous-sol."
+      },
+      {
+       "id": "maison-quartier",
+       "nom": "Groupe 3 — Maison de quartier",
+       "desc": "Équipement public : salles polyvalentes, cuisine, sanitaires."
+      },
+      {
+       "id": "siege-social",
+       "nom": "Groupe 4 — Siège social de l'entreprise",
+       "desc": "Immeuble de bureaux neuf sur deux niveaux, 24 pièces."
+      }
+     ]
+    },
+    {
+     "type": "visionneuse"
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket 8 — Économiste : « Quelle est la surface totale des 3 chambres ? »",
+     "items": [
+      {
+       "texte": "Surface totale des 3 chambres",
+       "valeur": 36.43,
+       "tolerance": 0.02,
+       "unite": "m²",
+       "explication": "14,154 + 11,665 + 10,61 = 36,43 m²."
+      }
+     ],
+     "pour": [
+      "villa-sabonnere"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket 8 — Économiste : « Quelle est la surface totale des pièces n° 11, 12 et 13 ? »",
+     "items": [
+      {
+       "texte": "Surface totale des pièces 11, 12 et 13",
+       "valeur": 26.99,
+       "tolerance": 0.02,
+       "unite": "m²",
+       "explication": "9,037 + 9,045 + 8,905 = 26,99 m² (cliquez chaque pièce : le N° de pièce est dans l'inspecteur)."
+      }
+     ],
+     "pour": [
+      "villa-goyrans"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket 8 — Économiste : « Quelle est la surface totale des 4 salles polyvalentes ? »",
+     "items": [
+      {
+       "texte": "Surface totale des salles polyvalentes 1 à 4",
+       "valeur": 206.42,
+       "tolerance": 0.03,
+       "unite": "m²",
+       "explication": "56,644 + 66,282 + 56,359 + 27,134 = 206,42 m²."
+      }
+     ],
+     "pour": [
+      "maison-quartier"
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Ticket 8 — Économiste : « Quelle est la surface totale des bureaux du RDC ? »",
+     "items": [
+      {
+       "texte": "Surface totale des 11 bureaux du RDC",
+       "valeur": 164.65,
+       "tolerance": 0.03,
+       "unite": "m²",
+       "explication": "Somme des surfaces de Bureau 01 à Bureau 11 = 164,65 m² (sans l'Accueil)."
+      }
+     ],
+     "pour": [
+      "siege-social"
+     ]
+    },
+    {
+     "type": "qcm",
+     "pour": [
+      "villa-sabonnere"
+     ],
+     "titre": "Ticket 5 — Repérer la donnée fausse (vigilance)",
+     "questions": [
+      {
+       "q": "Cliquez sur une cloison intérieure (plaque de plâtre). Sa propriété IsExternal (élément extérieur ?) vaut Oui. Que faites-vous ?",
+       "choix": [
+        "Je réponds au client que c'est un mur de façade",
+        "La donnée est fausse (mauvais réglage à l'export) : je vérifie sur le plan et je le signale",
+        "Je supprime la cloison"
+       ],
+       "r": 1,
+       "explication": "Une maquette peut contenir des erreurs : ici toutes les parois ont été exportées comme « extérieures »."
+      }
+     ]
+    },
+    {
+     "type": "qcm",
+     "pour": [
+      "villa-goyrans"
+     ],
+     "titre": "Ticket 5 — Repérer la donnée fausse (vigilance)",
+     "questions": [
+      {
+       "q": "Activez « Pièces » et cliquez sur une pièce : elles s'appellent toutes « Surface ». Le client vous demande la surface de la cuisine. Que faites-vous ?",
+       "choix": [
+        "Je donne une surface au hasard",
+        "Je repère la cuisine sur le plan PDF, je retrouve son numéro dans la maquette, puis je signale que les pièces ne sont pas nommées",
+        "Je réponds que la maison n'a pas de cuisine"
+       ],
+       "r": 1,
+       "explication": "Les pièces n'ont pas été nommées dans Revit : la maquette seule ne suffit pas."
+      }
+     ]
+    },
+    {
+     "type": "qcm",
+     "pour": [
+      "maison-quartier"
+     ],
+     "titre": "Ticket 5 — Repérer la donnée fausse (vigilance)",
+     "questions": [
+      {
+       "q": "Le MOA demande combien de fenêtres compte le bâtiment. L'arborescence n'affiche aucun IfcWindow. Pourquoi ?",
+       "choix": [
+        "Le bâtiment n'a aucune ouverture",
+        "Les vitrages ont été modélisés autrement (murs-rideaux : montants IfcMember + panneaux IfcPlate) : je vérifie sur le plan et je le signale",
+        "La maquette est vide"
+       ],
+       "r": 1,
+       "explication": "Une même chose peut être modélisée de plusieurs façons : il faut toujours regarder la maquette avant de compter."
+      }
+     ]
     },
     {
      "type": "qcm",
@@ -1454,9 +1829,85 @@
        "explication": "Les pièces ont sans doute été mal découpées dans Revit : il faut lire la donnée, pas seulement la recopier."
       }
      ]
+    },
+    {
+     "type": "redaction",
+     "titre": "Expliquer votre calcul au client",
+     "question": "Expliquez en 2 phrases comment vous avez obtenu le résultat du ticket 8 (quelles pièces, où vous avez lu les surfaces, comment vous avez vérifié).",
+     "min": 60
     }
-   ],
-   "verbe": "Identifier"
+   ]
+  },
+  {
+   "id": "rotation",
+   "type": "exercice",
+   "titre": "Rotation inversée — Écrire des tickets pour un autre groupe",
+   "duree": "10 min",
+   "verbe": "Produire",
+   "consigne": "Votre groupe devient le client : écrivez 2 tickets sur VOTRE projet (une question, la réponse attendue, la source). Échangez avec le groupe désigné par votre professeur, répondez à ses tickets, puis le groupe auteur corrige.",
+   "parties": [
+    {
+     "type": "tableau",
+     "titre": "1. Écrire 2 tickets sur votre projet",
+     "colonnes": [
+      "Ticket",
+      "Question du client",
+      "Réponse attendue (valeur + unité)",
+      "Source (où la trouver)"
+     ],
+     "lignes": [
+      "Ticket A",
+      "Ticket B"
+     ]
+    },
+    {
+     "type": "tableau",
+     "titre": "2. Répondre aux 2 tickets reçus",
+     "colonnes": [
+      "Ticket reçu",
+      "Question reçue (recopiée)",
+      "Notre réponse",
+      "Notre source",
+      "Correction du groupe auteur (juste / à revoir)"
+     ],
+     "lignes": [
+      "Ticket A",
+      "Ticket B"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oral",
+   "type": "exercice",
+   "titre": "Oral — Présenter le projet au client",
+   "duree": "10 min",
+   "verbe": "Présenter",
+   "consigne": "Le porte-parole présente le projet en 2 minutes, à partir de la fiche d'identité et de la capture annotée. Le professeur (le client) pose une question ; tout le groupe peut répondre.",
+   "parties": [
+    {
+     "type": "texte",
+     "html": "<ol class='oral-plan'><li><b>Le projet</b> : usage, niveaux, nombre de pièces.</li><li><b>Une information trouvée dans la maquette</b>, avec sa source.</li><li><b>Une information trouvée sur le plan PDF</b>, avec sa source.</li><li><b>Une vigilance</b> : la donnée bizarre que vous avez repérée.</li></ol>"
+    },
+    {
+     "type": "retenir",
+     "titre": "Préparer les 3 phrases clés du porte-parole",
+     "cases": [
+      [
+       "Phrase 1 — le projet",
+       "C'est un… de … pièces sur … niveau(x)"
+      ],
+      [
+       "Phrase 2 — une information et sa source",
+       "Dans la maquette, on lit que…"
+      ],
+      [
+       "Phrase 3 — la vigilance",
+       "Attention : …"
+      ]
+     ]
+    }
+   ]
   }
  ],
  "plans": {

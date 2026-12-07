@@ -9,8 +9,8 @@
    "id": "lancement",
    "type": "exercice",
    "titre": "Lancement — Le fichier illisible",
-   "duree": "10 min",
-   "consigne": "Le gérant de l'agence vous écrit : « Le bureau d'études n'arrive pas à ouvrir notre maquette .rvt, il n'a pas Revit. Comment lui envoyer le projet ? » Donne votre avis avant de lire le cours.",
+   "duree": "15 min",
+   "consigne": "Le gérant de l'agence vous écrit : « Le bureau d'études n'arrive pas à ouvrir notre maquette .rvt, il n'a pas Revit. Comment lui envoyer le projet ? » En groupe : répondez aux 2 questions, puis rédigez l'hypothèse de votre groupe avec 2 arguments. Chaque groupe la présente en 30 secondes, puis la classe vote pour la meilleure solution.",
    "parties": [
     {
      "type": "qcm",
@@ -40,10 +40,26 @@
      ]
     },
     {
-     "type": "redaction",
-     "titre": "Expliquer votre hypothèse",
-     "question": "Expliquez avec vos mots comment envoyer une maquette à quelqu'un qui n'a pas Revit.",
-     "min": 30
+     "type": "retenir",
+     "titre": "Rédiger l'hypothèse de votre groupe (avant le cours)",
+     "cases": [
+      [
+       "Notre solution",
+       "ex : envoyer la maquette dans un autre format"
+      ],
+      [
+       "Argument 1",
+       "pourquoi elle marche"
+      ],
+      [
+       "Argument 2",
+       "ce qu'elle permet au bureau d'études"
+      ],
+      [
+       "Limite ou risque",
+       "ce qui pourrait poser problème"
+      ]
+     ]
     }
    ],
    "verbe": "Expliquer"
@@ -60,12 +76,30 @@
    "type": "exercice",
    "titre": "Mission IFC — Le jeu",
    "duree": "30 min",
-   "consigne": "Jouez les 4 missions : Explorer, Chasse aux objets, Arborescence, Propriétés. À la fin du jeu, recopiez votre score ci-dessous.",
+   "consigne": "Jouez les 4 missions : Explorer, Chasse aux objets, Arborescence, Propriétés. Pendant le jeu, notez 3 découvertes dans votre carnet de bord. À la fin, recopiez votre score.",
    "parties": [
     {
      "type": "jeu",
      "src": "../jeux/mission-ifc.html",
      "titreJeu": "Mission IFC"
+    },
+    {
+     "type": "retenir",
+     "titre": "Tenir votre carnet de bord (pendant le jeu)",
+     "cases": [
+      [
+       "Découverte 1 — Explorer",
+       "ce que vous avez appris en explorant la maquette"
+      ],
+      [
+       "Découverte 2 — Arborescence",
+       "comment les objets sont rangés"
+      ],
+      [
+       "Découverte 3 — Propriétés",
+       "une information que porte un objet"
+      ]
+     ]
     },
     {
      "type": "redaction",
@@ -80,7 +114,7 @@
    "id": "plan",
    "type": "exercice",
    "titre": "Du plan à la maquette",
-   "duree": "20 min",
+   "duree": "25 min",
    "consigne": "Voici les plans de la maison du jeu. Sur un plan, un objet est dessiné avec un symbole ; dans la maquette, c'est un objet IFC avec une classe. Pour chaque repère, retrouvez l'objet (rouvrez le jeu si besoin) et donne sa classe IFC.",
    "parties": [
     {
@@ -276,6 +310,78 @@
        "explication": "Les performances (Uw), les matériaux ou le caractère porteur ne se dessinent pas : ils sont dans les propriétés."
       }
      ]
+    },
+    {
+     "type": "tableau",
+     "titre": "5. Produire le tableau de correspondance plan → maquette (en groupe)",
+     "colonnes": [
+      "Objet",
+      "Comment il est dessiné sur le plan",
+      "Classe IFC",
+      "Niveau",
+      "Une propriété utile"
+     ],
+     "lignes": [
+      "Mur extérieur",
+      "Cloison",
+      "Porte",
+      "Fenêtre",
+      "Dalle / plancher",
+      "Escalier"
+     ],
+     "min": 6
+    },
+    {
+     "type": "associer",
+     "titre": "6. Défi expert : identifier la classe d'objets moins courants",
+     "choix": [
+      "IfcRailing",
+      "IfcBeam",
+      "IfcColumn",
+      "IfcRoof",
+      "IfcCurtainWall",
+      "IfcFurnishingElement",
+      "IfcFlowTerminal",
+      "IfcCovering"
+     ],
+     "vide": "— classe IFC ? —",
+     "items": [
+      {
+       "texte": "Garde-corps d'un balcon",
+       "reponse": "IfcRailing",
+       "explication": "Railing = garde-corps, rampe."
+      },
+      {
+       "texte": "Poutre en béton",
+       "reponse": "IfcBeam",
+       "explication": "Beam = poutre."
+      },
+      {
+       "texte": "Poteau",
+       "reponse": "IfcColumn",
+       "explication": "Column = poteau."
+      },
+      {
+       "texte": "Façade entièrement vitrée",
+       "reponse": "IfcCurtainWall",
+       "explication": "Curtain wall = mur-rideau."
+      },
+      {
+       "texte": "Canapé, lit, table",
+       "reponse": "IfcFurnishingElement",
+       "explication": "Furnishing = mobilier."
+      },
+      {
+       "texte": "Lavabo, WC, douche",
+       "reponse": "IfcFlowTerminal",
+       "explication": "Flow terminal = appareil en bout de réseau (sanitaire, radiateur…)."
+      },
+      {
+       "texte": "Carrelage, faux plafond",
+       "reponse": "IfcCovering",
+       "explication": "Covering = revêtement."
+      }
+     ]
     }
    ],
    "verbe": "Identifier"
@@ -283,9 +389,9 @@
   {
    "id": "bilan",
    "type": "exercice",
-   "titre": "Mise en commun — Les 3 notions",
+   "titre": "Mise en commun et mini-oral — Les 3 notions",
    "duree": "10 min",
-   "consigne": "Vérifiez que vous avez compris les trois notions vues dans le jeu.",
+   "consigne": "Vérifiez les trois notions, puis préparez votre mini-oral : en binôme, chacun explique au « client » (son voisin) en 1 minute pourquoi on lui envoie un IFC.",
    "parties": [
     {
      "type": "associer",
@@ -386,6 +492,24 @@
        "r": 1,
        "explication": "L'IFC est un format ouvert : chaque partenaire le lit avec son propre logiciel, sans avoir Revit."
       }
+     ]
+    },
+    {
+     "type": "retenir",
+     "titre": "Préparer le mini-oral : ce que je dis au client en 1 minute",
+     "cases": [
+      [
+       "1. Le problème",
+       "pourquoi il ne peut pas ouvrir le .rvt"
+      ],
+      [
+       "2. La solution",
+       "le format IFC et ce qu'il permet"
+      ],
+      [
+       "3. Ce qu'il trouvera dans la maquette",
+       "classe, niveau, propriétés"
+      ]
      ]
     }
    ],

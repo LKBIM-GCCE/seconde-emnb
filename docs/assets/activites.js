@@ -319,6 +319,58 @@
     };
   };
 
+  // tableau : production libre en tableau (non noté). p.colonnes = en-têtes, p.lignes = 1re colonne imposée (ou "" pour une ligne libre)
+  P.tableau = (p, d, fini) => {
+    d.v = d.v || [];
+    const nc = p.colonnes.length - 1;
+    const t = h("table", { class: "table-cours table-saisie" }, h("thead", {}, h("tr", {}, ...p.colonnes.map(c => h("th", {}, c)))));
+    const tb = h("tbody", {});
+    p.lignes.forEach((lib, i) => {
+      d.v[i] = d.v[i] || [];
+      const tr = h("tr", {}, h("th", { scope: "row" }, lib || `Ligne ${i + 1}`));
+      for (let k = 0; k < nc; k++) {
+        const inp = h("input", { type: "text", class: "champ", value: d.v[i][k] || "", disabled: fini, maxlength: "160", autocomplete: "off", "aria-label": `${lib || "Ligne " + (i + 1)} — ${p.colonnes[k + 1]}` });
+        inp.oninput = () => d.v[i][k] = inp.value;
+        tr.append(h("td", {}, inp));
+      }
+      tb.append(tr);
+    });
+    t.append(tb);
+    const min = p.min ?? p.lignes.length;
+    return { el: h("div", { class: "table-scroll" }, t),
+      manque: () => p.lignes.filter((_, i) => (d.v[i] || []).filter(s => String(s || "").trim().length >= 2).length === nc).length < min ? `Complétez le tableau (${min} ligne${min > 1 ? "s" : ""} complète${min > 1 ? "s" : ""}).` : null,
+      score: () => [0, 0] };
+  };
+
+  // photo : l'élève joint une capture (visionneuse « 📷 Capture », annotée) ; réduite en JPEG et gardée dans le dossier PDF
+  P.photo = (p, d, fini) => {
+    const apercu = h("div", { class: "photo-apercu" }, d.v ? h("img", { src: d.v, alt: "Capture jointe" }) : h("span", { class: "aide" }, "Aucune image jointe pour l'instant."));
+    const inp = h("input", { type: "file", accept: "image/*", disabled: fini });
+    inp.onchange = () => {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { const im = new Image(); im.onload = () => {
+        const k = Math.min(1, 1100 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        d.v = c.toDataURL("image/jpeg", 0.72); apercu.innerHTML = ""; apercu.append(h("img", { src: d.v, alt: "Capture jointe" }));
+      }; im.src = r.result; };
+      r.readAsDataURL(f);
+    };
+    return { el: h("div", { class: "photo" }, fini ? null : h("label", { class: "btn sec photo-btn" }, "📎 Joindre l'image", inp), apercu),
+      manque: () => d.v ? null : "Joignez votre capture annotée (bouton « 📎 Joindre l'image »).", score: () => [0, 0] };
+  };
+
+  // tampon : validation par le professeur (mot de passe donné à l'oral) avant de passer au niveau suivant
+  P.tampon = (p, d, fini) => {
+    const inp = h("input", { type: "password", class: "champ", value: d.v || "", disabled: fini, autocomplete: "off", placeholder: "code du professeur" });
+    inp.oninput = () => d.v = inp.value;
+    const ok = () => { try { return btoa(norm(d.v || "").trim()) === p.code; } catch (e) { return false; } };
+    return { el: h("div", { class: "tampon" + (fini ? " tampon-ok" : "") }, h("b", {}, fini ? "✅ Validé par le professeur" : "🛂 Appelez votre professeur"),
+        fini ? null : h("p", {}, p.texte || "Montrez vos réponses à votre professeur. S'il les valide, il tape son code pour débloquer la suite."), fini ? null : inp),
+      manque: () => ok() ? null : "Votre professeur doit valider avant de passer à la suite (code du professeur).", score: () => [0, 0] };
+  };
+
   // retenir : synthèse, 3 champs courts (notion, méthode, vocabulaire), non noté
   P.retenir = (p, d, fini) => {
     d.v = d.v || [];
@@ -569,12 +621,16 @@
         ligne(b.titre, mis.length ? mis.join(" · ") : "—", mis.length === b.etiquettes.length && mis.every(e => b.etiquettes.includes(e)), b.etiquettes.join(" · "));
       }); break;
       case "retenir": p.cases.forEach(([lib], i) => ligne(lib, vu(String((d.v || [])[i] || "").trim()), null, "")); break;
+      case "tableau": p.lignes.forEach((lib, i) => ligne(lib || "Ligne " + (i + 1), p.colonnes.slice(1).map((c, k) => c + " : " + vu(String(((d.v || [])[i] || [])[k] || "").trim())).join("  ·  "), null, "")); break;
+      case "photo": L.push({ q: p.consigne || "Capture jointe", r: d.v ? "image jointe ci-dessous" : "—", ok: null, corr: "", img: d.v || null }); break;
+      case "tampon": ligne("Validation du professeur", "validé ✓", null, ""); break;
       case "coche": p.items.forEach((t, i) => { const v = (d.v || [])[i]; ligne(t, v == null ? "—" : v ? "Je l'avais trouvé" : "Je ne l'avais pas trouvé (à revoir)", null, ""); }); break;
       case "schema": p.cases.forEach(c => ligne("Case " + (c.indice || c.id), vu((d.c || {})[c.id]), c.accepte.includes((d.c || {})[c.id]), c.accepte.join(" / "))); break;
     }
     return L;
   }
 
+  const IMGS = new Map();
   function pagesReponses(info, logo, cert) {
     const W = 1240, H = 1754, M = 70, F = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
     const BLEU = "#0f2c6e", PLAN = "#1f55d6", ORANGE = "#f2600f", JAUNE = "#ffc52e", DOUX = "#55637e", VERT = "#1f7a4a", ROUGE = "#b3261e";
@@ -663,6 +719,9 @@
           l1.forEach((s, j) => ecrire(s, 17, C[1], y + 21 + j * 23, { p: 600, c: coul(d0.ok) }));
           l2.forEach((s, j) => ecrire(s, 17, C[3], y + 21 + j * 23, { p: 600, c: coul(l.ok) }));
           y += hh;
+          const im = l.img && IMGS.get(l.img);
+          if (im) { const lw = Math.min(W - 2 * M - 20, im.width), lh = Math.min(620, lw * im.height / im.width), lw2 = lh * im.width / im.height;
+            place(lh + 20); x.drawImage(im, M + 10, y + 6, lw2, lh); rect(M + 10, y + 6, lw2, lh, null, "#cfd9e8", 1); y += lh + 20; }
         });
         x.strokeStyle = "#d8dee8"; x.lineWidth = 1; x.beginPath(); x.moveTo(M, y); x.lineTo(W - M, y); x.stroke();
         y += 16;
@@ -688,6 +747,9 @@
     try {
       const { jsPDF } = await chargerJsPDF();
       const logo = await new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = DOSSIER_JS + "logo-lycee.jpg"; });
+      IMGS.clear();
+      for (const u of new Set(JSON.stringify(etat.res).match(/data:image\/jpeg;base64,[A-Za-z0-9+/=]+/g) || []))
+        IMGS.set(u, await new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = u; }));
       const pages = pagesReponses({ date: d.pied, code: d.code }, logo, imageCertificat(d, true));
       const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
       pages.forEach((pg, k) => { if (k) pdf.addPage(); pdf.addImage(pg.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297); });

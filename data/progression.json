@@ -979,12 +979,12 @@
        ]
       },
       {
-       "temps": "10 min",
-       "etape": "Lancement - Le fichier illisible",
+       "temps": "15 min",
+       "etape": "Lancement - Le fichier illisible (en groupe)",
        "eleves": [
         "Découvrir la situation : la cellule BIM Desk de l'agence Atelier Équerre et le message du gérant",
-        "Relever les contraintes du fichier natif et les besoins des partenaires",
-        "Répondre en ligne aux 3 questions du lancement (hypothèses)"
+        "Répondre aux 2 questions, puis rédiger l'hypothèse du groupe : une solution, 2 arguments, une limite",
+        "Présenter l'hypothèse en 30 s ; voter pour la meilleure solution"
        ]
       },
       {
@@ -992,7 +992,7 @@
        "etape": "Cours - Le format IFC",
        "eleves": [
         "Lire le cours en ligne",
-        "Vérifier son hypothèse du lancement"
+        "Comparer avec l'hypothèse du groupe : qu'aviez-vous trouvé ?"
        ]
       },
       {
@@ -1000,24 +1000,26 @@
        "etape": "Mission IFC - Le jeu",
        "eleves": [
         "Jouer les 4 missions : Explorer, Chasse aux objets, Arborescence, Propriétés",
+        "Tenir le carnet de bord : 3 découvertes",
         "Recopier son score final"
        ]
       },
       {
-       "temps": "20 min",
-       "etape": "Transfert - Du plan à la maquette",
+       "temps": "25 min",
+       "etape": "Transfert - Du plan à la maquette (en groupe)",
        "eleves": [
-        "Donner la classe IFC de 12 repères sur les plans RDC et R+1 de la maison du jeu",
-        "Indiquer le niveau où la maquette range 5 objets",
-        "Répondre à 3 questions plan / maquette (largeur de porte, mur porteur, Uw)"
+        "Identifier la classe IFC de 12 repères sur les plans RDC et R+1 de la maison du jeu",
+        "Indiquer le niveau où la maquette range 5 objets ; répondre à 3 questions plan / maquette",
+        "Produire le tableau de correspondance plan → maquette pour 6 objets",
+        "Défi expert : identifier la classe de 7 objets moins courants"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Correction - Mise en commun",
+       "etape": "Mise en commun et mini-oral",
        "eleves": [
         "Faire le bloc « Mise en commun : les 3 notions »",
-        "Expliquer à l'oral une question ratée et la bonne méthode"
+        "Mini-oral en binôme : expliquer au « client » en 1 min pourquoi on lui envoie un IFC"
        ]
       },
       {
@@ -1027,15 +1029,6 @@
         "Carte mentale (4 min), sur le site : construire la carte mentale « La maquette IFC » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur"
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Quiz Wayground",
-       "eleves": [
-        "Répondre au quiz (16 questions)",
-        "Lire l'explication des questions ratées",
-        "Répondre au sondage final"
        ]
       }
      ],
@@ -1064,28 +1057,28 @@
      "deroule": [
       {
        "temps": "10 min",
-       "etape": "Rappel des prérequis",
+       "etape": "Rappel - Quiz Wayground S1",
        "eleves": [
-        "Répondre aux questions flash en ligne",
-        "Revenir sur les questions ratées du quiz S1"
+        "Répondre au quiz Wayground de la séance 1 (projeté)",
+        "Répondre aux 3 questions flash en ligne"
        ]
       },
       {
-       "temps": "15 min",
-       "etape": "Lancement et prise en main de la visionneuse",
+       "temps": "10 min",
+       "etape": "Lancement - Rôles et prise en main de la visionneuse",
        "eleves": [
-        "Découvrir l'ordre de mission et choisir le projet du groupe",
+        "Choisir le projet du groupe et répartir les rôles : pilote, lecteur des plans, secrétaire, porte-parole",
         "Reproduire les gestes du jeu : niveau, coupe, pièces, inspecteur, arborescence",
-        "Répondre au vrai / faux sur sa maquette"
+        "Répondre au vrai / faux sur la maquette du groupe"
        ]
       },
       {
-       "temps": "25 min",
-       "etape": "Mission - Fiche d'identité : maquette et plans",
+       "temps": "20 min",
+       "etape": "Mission - Fiche d'identité du projet (document à rendre)",
        "eleves": [
-        "Compléter la fiche : usage, toiture, nombre de pièces et de portes (maquette)",
-        "Relever sur le plan PDF : cotes d'ensemble, échelle, cartouche",
-        "Comparer une surface (ou un nombre de baies) entre plan et maquette et expliquer l'écart"
+        "Compléter la fiche : usage, toiture, pièces et portes (maquette) ; cotes, échelle, cartouche (plan PDF)",
+        "Comparer une surface entre plan et maquette",
+        "Joindre une capture annotée et rédiger la présentation du projet en 3 phrases"
        ]
       },
       {
@@ -1097,29 +1090,46 @@
        ]
       },
       {
-       "temps": "20 min",
-       "etape": "Mission - Tickets « information »",
+       "temps": "10 min",
+       "etape": "Tickets ★ - Trouver une information",
        "eleves": [
-        "Saisir les réponses aux tickets : matériau de façade, dimensions des portes, niveau d'une pièce, épaisseur du dallage",
+        "Saisir les réponses aux tickets 1 à 4 : matériau de façade, dimensions des portes, niveau d'une pièce, épaisseur du dallage",
         "Indiquer la source de chaque réponse",
-        "Traiter le ticket vigilance de son projet"
+        "Faire valider par le professeur (code) pour passer au niveau ★★"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Transfert - Rotation des maquettes",
+       "etape": "Tickets ★★ - Croiser plusieurs informations",
        "eleves": [
-        "Changer de maquette (rotation G1 → G2 → G3 → G4)",
-        "Traiter les 4 tickets de transfert : niveaux, plus grande pièce, mur de façade, donnée bizarre",
-        "Indiquer la source de chaque réponse"
+        "Changer de rôles",
+        "Traiter les tickets 6 et 7 : une pièce et sa surface, un type d'objet et son nombre",
+        "Faire valider par le professeur pour passer au niveau ★★★"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Correction - Mise en commun",
+       "etape": "Tickets ★★★ - Calculer et vérifier",
        "eleves": [
-        "Comparer les fiches d'identité des 4 projets",
-        "Expliquer la donnée bizarre trouvée par son groupe"
+        "Changer de rôles",
+        "Ticket 8 : calculer une surface totale ; ticket 5 : repérer une donnée fausse",
+        "Expliquer son calcul au client en 2 phrases"
+       ]
+      },
+      {
+       "temps": "10 min",
+       "etape": "Rotation inversée - Écrire des tickets",
+       "eleves": [
+        "Écrire 2 tickets sur son projet : question, réponse attendue, source",
+        "Échanger avec un autre groupe, répondre à ses tickets ; le groupe auteur corrige"
+       ]
+      },
+      {
+       "temps": "10 min",
+       "etape": "Oral - Présenter le projet au client",
+       "eleves": [
+        "Le porte-parole présente le projet en 2 min à partir de la fiche d'identité et de la capture",
+        "Répondre à la question du client (le professeur)"
        ]
       },
       {

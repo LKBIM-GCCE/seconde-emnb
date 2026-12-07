@@ -369,3 +369,12 @@ body.large main { max-width: 1440px; }
 :root[data-theme="dark"] .unite.u1 { color: #8fb0ff; } :root[data-theme="dark"] .unite.u2 { color: #ffa36b; }
 :root[data-theme="dark"] .unite.u3 { color: #5cc48a; } :root[data-theme="dark"] .unite.u4 { color: #c49bff; }
 .figure .zoom, .plan-reperes .zoom, .duo-images .zoom { color: #b84408; }
+
+/* Tableau à remplir, capture jointe, tampon du professeur */
+.table-saisie td { padding: 4px; } .table-saisie .champ { width: 100%; min-width: 120px; }
+.table-saisie tbody th { background: color-mix(in srgb, var(--plan) 8%, var(--carte)); color: var(--encre); font-weight: 700; white-space: nowrap; }
+.photo-btn { display: inline-block; margin: 6px 0 10px; } .photo-btn input { display: none; }
+.photo-apercu img { max-width: 100%; max-height: 420px; border: 1px solid var(--trait); border-radius: 8px; display: block; }
+.tampon { border: 2px dashed var(--chantier); border-radius: 12px; padding: 12px 16px; background: color-mix(in srgb, var(--chantier) 8%, var(--carte)); }
+.tampon p { margin: 4px 0 8px; } .tampon .champ { max-width: 240px; }
+.tampon.tampon-ok { border-style: solid; border-color: var(--ok); background: var(--ok-doux); }

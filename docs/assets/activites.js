@@ -560,7 +560,7 @@
       cible.append(h("div", { class: "certif" },
         h("p", { class: "certif-sur" }, "Seconde EMNB · Lycée des métiers Urbain Vitry"), h("h3", {}, "Certificat de séance"),
         h("p", { class: "certif-seance" }, A.titre + (projetNom() ? " — " + projetNom() : "")), h("p", { class: "certif-nom" }, etat.nom),
-        h("table", {}, ...lignes.map(([t, s, e, hd]) => hd ? h("tr", { class: "certif-comp" }, h("td", { colspan: "3" }, t)) : h("tr", {}, h("td", {}, t), h("td", {}, s), h("td", { class: "ess" }, e)))),
+        h("table", {}, ...lignes.map(([t, s, e, hd]) => hd ? h("tr", { class: "certif-comp" }, h("td", { colspan: "3" }, t)) : h("tr", {}, h("td", {}, t), h("td", { class: "sc" }, s), h("td", { class: "ess" }, e)))),
         textes.length ? h("div", { class: "certif-textes" }, ...textes.map(t => h("p", {}, "« " + t + " »"))) : null,
         total ? h("p", { class: "certif-total" }, total) : null,
         h("p", { class: "certif-pied" }, `${date} à ${heure} · Code de contrôle : `, h("b", {}, c))),
@@ -670,9 +670,32 @@
       x.beginPath(); x.moveTo(M, yc); x.lineTo(W - M, yc); x.moveTo(M, yc - 9); x.lineTo(M, yc + 9); x.moveTo(W - M, yc - 9); x.lineTo(W - M, yc + 9); x.stroke();
       const lib = "  " + (S.annee ? S.annee + " · " : "") + "ÉTUDES ET MODÉLISATION NUMÉRIQUE DU BÂTIMENT  "; x.font = `700 14px ${F}`; const lw2 = x.measureText(lib).width;
       x.fillStyle = "#fff"; x.fillRect(W / 2 - lw2 / 2, yc - 10, lw2, 20); ecrire(lib, 14, W / 2, yc + 5, { a: "center", p: 700, c: ORANGE });
-      pages.push(cv); y = yc + 40;
+      pages.push(cv); y = yc + 40; yTop = y;
     };
+    let yTop = 0;
     const place = hauteur => { if (y + hauteur > H - 90) nouvelle(); };
+    // garder un bloc (ou une partie) entier sur la même page s'il tient sur une page vierge
+    const garder = hauteur => { if (y + hauteur > H - 90 && hauteur <= H - 90 - yTop) nouvelle(); };
+    const lignesPartie = (p, k, res, pr, multi) => {
+      const fin = resume(p, (res.detail || [])[k]), deb = resume(p, (pr.detail || [])[k]);
+      const larg = multi ? [C[1] - C[0] - 26, C[3] - C[1] - 20, C[4] - C[3] - 10] : [C[1] - C[0] - 26, C[4] - C[1] - 10];
+      const sym = ok => ok == null ? "" : ok ? "✓ " : "✗ ";
+      return fin.map((l, i) => {
+        const d0 = deb[i] || l;
+        const lq = couper(l.q, 17, larg[0]);
+        const l1 = couper(sym(d0.ok) + d0.r + (d0.ok === false && !multi ? "  → " + d0.corr : ""), 17, larg[1], 600);
+        const l2 = multi ? couper(sym(l.ok) + l.r + (l.ok === false ? "  → " + l.corr : ""), 17, larg[2], 600) : [];
+        const im = l.img && IMGS.get(l.img);
+        let ih = 0, iw = 0;
+        if (im) { const lw = Math.min(W - 2 * M - 20, im.width); ih = Math.min(620, lw * im.height / im.width); iw = ih * im.width / im.height; }
+        return { l, d0, lq, l1, l2, hh: Math.max(lq.length, l1.length, l2.length) * 23 + 16, im, ih, iw };
+      });
+    };
+    const hPartie = (p, k, res, pr, multi) => {
+      if (p.pour && !p.pour.includes(pr.projet || lireProjet())) return 0;
+      const L = lignesPartie(p, k, res, pr, multi); if (!L.length) return 0;
+      return (p.titre ? 38 : 0) + 34 + L.reduce((s, o) => s + o.hh + (o.im ? o.ih + 20 : 0), 0) + 16;
+    };
     // ---- page 1 : le certificat
     nouvelle();
     { const lw = W - 2 * M, lh = Math.min(H - y - 110, lw * cert.height / cert.width), lw2 = lh * cert.width / cert.height;
@@ -689,6 +712,10 @@
       const res = etat.res[b.id], pr = etat.prem[b.id] || res, n = etat.essais[b.id] || 1, multi = n > 1;
       C[1] = multi ? M + 330 : M + 560;
       num++;
+      const hParts = b.parties.map((p, k) => hPartie(p, k, res, pr, multi));
+      { const hb = 76 + hParts.reduce((s, v) => s + v, 0) + 14;
+        // bloc trop long pour une page : il commence en haut d'une page si la page en cours est déjà à moitié remplie
+        if (y + hb > H - 90 && (hb <= H - 90 - yTop || y > yTop + (H - 90 - yTop) / 2)) nouvelle(); }
       place(130);
       rect(M, y, W - 2 * M, 58, BLEU);
       x.fillStyle = JAUNE; x.fillRect(M, y, 58, 58); ecrire(String(num), 28, M + 29, y + 39, { a: "center", p: 800, c: BLEU });
@@ -700,8 +727,9 @@
       y += 76;
       b.parties.forEach((p, k) => {
         if (p.pour && !p.pour.includes(pr.projet || lireProjet())) return;
-        const fin = resume(p, (res.detail || [])[k]), deb = resume(p, (pr.detail || [])[k]);
-        if (!fin.length) return;
+        const LP = lignesPartie(p, k, res, pr, multi);
+        if (!LP.length) return;
+        garder(hParts[k]);
         if (p.titre) { place(44); x.fillStyle = ORANGE; x.fillRect(M, y + 4, 5, 22); ecrire(p.titre, 18, M + 14, y + 22, { p: 700, c: PLAN }); y += 38; }
         place(34);
         rect(M, y, W - 2 * M, 30, "#eef3f9");
@@ -709,24 +737,15 @@
         ecrire(multi ? "1ER ESSAI" : "MA RÉPONSE", 13, C[1], y + 20, { p: 700, c: DOUX });
         if (multi) ecrire("RÉPONSE FINALE", 13, C[3], y + 20, { p: 700, c: DOUX });
         y += 34;
-        fin.forEach((l, i) => {
-          const d0 = deb[i] || l;
-          const larg = multi ? [C[1] - C[0] - 26, C[3] - C[1] - 20, C[4] - C[3] - 10] : [C[1] - C[0] - 26, C[4] - C[1] - 10];
-          const sym = ok => ok == null ? "" : ok ? "✓ " : "✗ ";
+        LP.forEach(({ l, d0, lq, l1, l2, hh, im, ih, iw }, i) => {
           const coul = ok => ok == null ? "#1c2228" : ok ? VERT : ROUGE;
-          const lq = couper(l.q, 17, larg[0]);
-          const l1 = couper(sym(d0.ok) + d0.r + (d0.ok === false && !multi ? "  → " + d0.corr : ""), 17, larg[1], 600);
-          const l2 = multi ? couper(sym(l.ok) + l.r + (l.ok === false ? "  → " + l.corr : ""), 17, larg[2], 600) : [];
-          const hh = Math.max(lq.length, l1.length, l2.length) * 23 + 16;
           place(hh);
           if (i % 2) rect(M, y, W - 2 * M, hh, "#f7f9fc");
           lq.forEach((s, j) => ecrire(s, 17, C[0] + 10, y + 21 + j * 23));
           l1.forEach((s, j) => ecrire(s, 17, C[1], y + 21 + j * 23, { p: 600, c: coul(d0.ok) }));
           l2.forEach((s, j) => ecrire(s, 17, C[3], y + 21 + j * 23, { p: 600, c: coul(l.ok) }));
           y += hh;
-          const im = l.img && IMGS.get(l.img);
-          if (im) { const lw = Math.min(W - 2 * M - 20, im.width), lh = Math.min(620, lw * im.height / im.width), lw2 = lh * im.width / im.height;
-            place(lh + 20); x.drawImage(im, M + 10, y + 6, lw2, lh); rect(M + 10, y + 6, lw2, lh, null, "#cfd9e8", 1); y += lh + 20; }
+          if (im) { place(ih + 20); x.drawImage(im, M + 10, y + 6, iw, ih); rect(M + 10, y + 6, iw, ih, null, "#cfd9e8", 1); y += ih + 20; }
         });
         x.strokeStyle = "#d8dee8"; x.lineWidth = 1; x.beginPath(); x.moveTo(M, y); x.lineTo(W - M, y); x.stroke();
         y += 16;

@@ -989,7 +989,7 @@
    "titre": "Mission ★★★★ — Transmettre : tableau et capture légendée (documents à rendre)",
    "duree": "20 min",
    "verbe": "Produire",
-   "consigne": "Vous transmettez vos résultats sous deux formes. Pour l'économiste, qui va chiffrer : un tableau de quantités, en reprenant vos résultats des missions ★ à ★★★. Pour le conducteur de travaux, qui demande « Où sont les portes du RDC ? » : une capture de la maquette avec sa légende.",
+   "consigne": "Vous transmettez vos résultats sous deux formes. Pour l'économiste, qui va chiffrer : un tableau de quantités. Reprenez vos comptages de la mission ★, puis cherchez dans la maquette 3 nouvelles valeurs : surface des pièces, surface de la toiture, volume de béton (additionnez si plusieurs objets). Pour le conducteur de travaux, qui demande « Où sont les portes du RDC ? » : une capture de la maquette avec sa légende.",
    "parties": [
     {
      "type": "tampon",
@@ -1036,13 +1036,20 @@
      "lignes": [
       "Portes du RDC",
       "Fenêtres du RDC",
-      "Surface totale des pièces de jour (★★)",
-      "Surface de la dalle du RDC (★★★)",
-      "Volume de béton de la dalle du RDC (★★★)"
+      "Surface habitable : total des pièces n° 01 à 12",
+      "Surface brute de la toiture",
+      "Volume de béton des fondations"
      ],
      "min": 5,
      "pour": [
       "villa-sabonnere"
+     ],
+     "attendu": [
+      "15 u",
+      "11 u",
+      "126,25 m²",
+      "168,73 m² (2 pans × 84,37 — Quantités de base › Surface brute)",
+      "13,91 m³ (4 semelles filantes)"
      ]
     },
     {
@@ -1057,13 +1064,20 @@
      "lignes": [
       "Portes du RDC",
       "Fenêtres du RDC",
-      "Surface totale des pièces n° 6, 7 et 8 (★★)",
-      "Surface de la dalle du RDC (★★★)",
-      "Volume de béton de la dalle du RDC (★★★)"
+      "Surface totale des pièces n° 2 à 17",
+      "Surface brute de la toiture",
+      "Volume de béton des fondations"
      ],
      "min": 5,
      "pour": [
       "villa-goyrans"
+     ],
+     "attendu": [
+      "14 u",
+      "16 u",
+      "174,73 m²",
+      "395,95 m² (10 éléments de toit)",
+      "25,91 m³ (12 semelles filantes)"
      ]
     },
     {
@@ -1078,13 +1092,20 @@
      "lignes": [
       "Portes du RDC",
       "Poteaux",
-      "Surface totale des 4 toilettes (★★)",
-      "Surface de la dalle du RDC (★★★)",
-      "Volume de béton de la dalle du RDC (★★★)"
+      "Surface totale des 22 pièces",
+      "Surface brute de la toiture-terrasse",
+      "Volume de béton des poteaux (pas de fondations dans cette maquette)"
      ],
      "min": 5,
      "pour": [
       "maison-quartier"
+     ],
+     "attendu": [
+      "28 u",
+      "7 u",
+      "370,62 m²",
+      "383,80 m² (TOITURE 01 + TOITURE 02)",
+      "0,77 m³ (7 × 0,11)"
      ]
     },
     {
@@ -1099,13 +1120,20 @@
      "lignes": [
       "Portes du RDC",
       "Fenêtres du R+1",
-      "Surface totale des bureaux 12 à 16 (★★)",
-      "Surface de la dalle du RDC (★★★)",
-      "Volume de béton de la dalle du RDC (★★★)"
+      "Surface totale des 24 pièces (RDC + R+1)",
+      "Surface brute de la toiture",
+      "Volume de béton des fondations"
      ],
      "min": 5,
      "pour": [
       "siege-social"
+     ],
+     "attendu": [
+      "12 u",
+      "19 u",
+      "358,10 m²",
+      "291,67 m² (2 × 145,84)",
+      "18,82 m³ (4 semelles)"
      ]
     },
     {

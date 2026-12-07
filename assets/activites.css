@@ -378,3 +378,5 @@ body.large main { max-width: 1440px; }
 .tampon { border: 2px dashed var(--chantier); border-radius: 12px; padding: 12px 16px; background: color-mix(in srgb, var(--chantier) 8%, var(--carte)); }
 .tampon p { margin: 4px 0 8px; } .tampon .champ { max-width: 240px; }
 .tampon.tampon-ok { border-style: solid; border-color: var(--ok); background: var(--ok-doux); }
+.certif td.sc { white-space: nowrap; font-weight: 700; }
+.certif td.ess { white-space: nowrap; }

@@ -380,3 +380,5 @@ body.large main { max-width: 1440px; }
 .tampon.tampon-ok { border-style: solid; border-color: var(--ok); background: var(--ok-doux); }
 .certif td.sc { white-space: nowrap; font-weight: 700; }
 .certif td.ess { white-space: nowrap; }
+.certif tr.certif-nt td.ess { color: #b3261e; font-weight: 700; }
+.certif tr.certif-nt td { opacity: .85; }

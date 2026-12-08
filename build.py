@@ -385,10 +385,19 @@ def VIS(a):
     return any(p["type"] == "visionneuse" for bl in a["blocs"] if bl["type"] != "cours" for p in bl["parties"])
 
 
+NOTES = ("ordre", "indices", "associer", "grille", "vraifaux", "qcm", "saisie", "nombre", "schema")
+def ids_verif(a):
+    """Ordre des scores contrôlés par le code du certificat (même liste côté page et côté vérification)."""
+    if a.get("grille"):
+        auto = {p["critere"] for b in a["blocs"] for p in b.get("parties", []) if p.get("critere") and p["type"] in NOTES}
+        return [c["id"] for g in a["grille"] for c in g["criteres"] if c["id"] in auto]
+    return [b["id"] for b in a["blocs"] if b["type"] != "cours" and any(x["type"] in NOTES for x in b["parties"])]
+
+
 def page_en_ligne(s, i, a):
     x = s["seances"][i]
     meta = {"_seq": {"numero": s["numero"], "titre": s["titre"], "seance": f"S{i+1:02d}", "seanceTitre": x["titre"], "annee": SITE.get("annee", ""), "etab": SITE.get("etablissement", ""), "prof": SITE.get("enseignant", "")}}
-    donnees = json.dumps({**{k: v for k, v in a.items() if k != "_cours"}, **meta}, ensure_ascii=False).replace("</", "<\\/")
+    donnees = json.dumps({**{k: v for k, v in a.items() if k != "_cours"}, **meta, "verif": ids_verif(a)}, ensure_ascii=False).replace("</", "<\\/")
     contenu = f'''
 <section class="titre-seance en-ligne"><p class="numero-seq">{e(s["numero"])} · séance {i+1} en ligne</p><h1>{e(x["titre"])}</h1>
 <p class="chapo">{e(a["intro"])}</p>{(f'<p><a class="lien-grille" href="{x["id"]}.html#grille">📋 Lire la grille d\'évaluation avant de commencer</a></p>' if bloc_grille(s, x) else "")}</section>
@@ -409,7 +418,7 @@ def page_verifier():
 <label>Séance <select name="act">ACTS_OPTIONS</select></label>
 <label>Nom tel qu'écrit <input name="nom" required></label>
 <label>Date (jj/mm/aaaa) <input name="date" required placeholder="29/10/2026"></label>
-<label>Scores dans l'ordre, séparés par des espaces <input name="sc" required placeholder="7/8 15/16 20/22 11/12"></label>
+<label>Scores dans l'ordre, séparés par des espaces <input name="sc" required placeholder="7/8 15/16 - 11/12"> <small>(tapez « - » pour une activité non terminée)</small></label>
 <label>Code lu sur le certificat <input name="code" required placeholder="AB-12CD"></label>
 <button class="btn">Vérifier</button></form><p id="vr" class="score"></p></section>
 <script>
@@ -421,12 +430,6 @@ const ok=code(act+"|"+f.get("nom").trim()+"|"+ligne+"|"+f.get("date").trim())===
 const r=document.getElementById("vr");r.textContent=ok?"✔ Certificat authentique":"✘ Le code ne correspond pas : certificat modifié ou mal recopié";r.className="score "+(ok?"ok":"ko");};
 </script>'''
     opts = "".join(f'<option value="{e(a["id"])}">{e(a["id"])} — {e(a["titre"])}</option>' for a in ACTS.values())
-    NOTES = ("ordre", "indices", "associer", "grille", "vraifaux", "qcm", "saisie", "nombre", "schema")
-    def ids_verif(a):
-        if a.get("grille"):
-            auto = {p["critere"] for b in a["blocs"] for p in b.get("parties", []) if p.get("critere") and p["type"] in NOTES}
-            return [c["id"] for g in a["grille"] for c in g["criteres"] if c["id"] in auto]
-        return [b["id"] for b in a["blocs"] if b["type"] != "cours" and any(x["type"] in NOTES for x in b["parties"])]
     ids = {a["id"]: ids_verif(a) for a in ACTS.values()}
     contenu = contenu.replace("ACTS_OPTIONS", opts).replace("ACTS_IDS", json.dumps(ids))
     return page("Vérifier un certificat", contenu, extra_tete='<link rel="stylesheet" href="assets/activites.css"><meta name="robots" content="noindex">')

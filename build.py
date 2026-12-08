@@ -245,6 +245,18 @@ def bloc_grille(s, x):
         return ""
     g = json.loads(f.read_text(encoding="utf-8"))
     pts = lambda v: str(v).replace(".", ",").removesuffix(",0")
+    if g.get("mode") == "points":
+        # modèle « Grille de Notation » : Critère | Indicateur de réussite | Barème | Note | Commentaires (points entiers)
+        lignes, total = "", 0
+        for gr in g["groupes"]:
+            lignes += f'<tr class="g-comp"><th colspan="5"><b>{e(gr["code"])}</b> {e(gr["nom"])} <span>→ /{pts(gr["points"])}</span></th></tr>'
+            lignes += "".join(f'<tr><th scope="row">{e(c)}</th><td>{e(ind)}</td><td class="g-bar">{p} pt{"s" if p > 1 else ""}</td><td class="g-note">… / {p}</td><td></td></tr>' for c, ind, p, *_ in gr["criteres"])
+            total += gr["points"]
+        lignes += f'<tr class="g-total"><th colspan="2">Total</th><td class="g-bar">{total} pts</td><td class="g-note">… / {total}</td><td></td></tr>'
+        return f'''<section class="bloc grille-eval" id="grille"><h2>📋 {e(g["titre"])}</h2><p>{e(g["intro"])}</p>
+<div class="tableau"><table><thead><tr><th>Critère</th><th>Indicateur de réussite</th><th>Barème</th><th>Note</th><th>Commentaires</th></tr></thead><tbody>{lignes}</tbody></table></div>
+<p class="aide"><b>{e(g["note"])}</b></p>
+<button class="btn-imprimer" type="button" onclick="window.print()">🖨 Imprimer la grille</button></section>'''
     ech = g.get("echelle", [])
     tete_niv = "".join(f'<th class="g-niv" title="{e(n)}">{e(c)}<small>{e(n)} ({v})</small></th>' for c, n, v in ech)
     ncol = 3 + len(ech)

@@ -16,12 +16,17 @@
     },
     {
      "id": "t2-source",
-     "nom": "Ticket 2 — Acrotère",
+     "nom": "Ticket 2 — Source de l'acrotère",
      "prof": false
     },
     {
      "id": "t4-objets",
-     "nom": "Ticket 4 — Surfaces",
+     "nom": "Ticket 4 — Objets à additionner",
+     "prof": false
+    },
+    {
+     "id": "t6-donnees",
+     "nom": "Ticket 6 — Données du métreur",
      "prof": false
     }
    ]
@@ -32,7 +37,7 @@
    "criteres": [
     {
      "id": "t2-valeur",
-     "nom": "Ticket 2 — Valeur",
+     "nom": "Ticket 2 — Valeurs",
      "prof": false
     },
     {
@@ -42,18 +47,23 @@
     },
     {
      "id": "t4-total",
-     "nom": "Ticket 4 — Total",
+     "nom": "Ticket 4 — Sous-totaux et total",
      "prof": false
     },
     {
      "id": "vigilance",
-     "nom": "Ticket vigilance",
+     "nom": "Tickets vigilance (terrasse, nom de pièce)",
      "prof": true
     },
     {
      "id": "t5",
-     "nom": "Ticket 5 — Capture annotée",
+     "nom": "Ticket 5 — Capture légendée",
      "prof": true
+    },
+    {
+     "id": "t6-calcul",
+     "nom": "Ticket 6 — Calculs",
+     "prof": false
     },
     {
      "id": "oral",
@@ -109,7 +119,7 @@
    "id": "t1",
    "type": "exercice",
    "titre": "Ticket 1 — Les façades",
-   "duree": "8 min",
+   "duree": "10 min",
    "verbe": "Identifier",
    "demandeur": "Client",
    "consigne": "Le client vous demande d'IDENTIFIER les matériaux des murs de façade et leur finition, en précisant où vous avez trouvé chaque information.",
@@ -177,6 +187,26 @@
        "explication": "La maquette ne contient pas la teinte de l'enduit : il faut le plan."
       }
      ]
+    },
+    {
+     "type": "nombre",
+     "critere": "t1",
+     "titre": "Relever les chiffres du mur de façade",
+     "items": [
+      {
+       "texte": "Épaisseur du mur de façade existant",
+       "valeur": 0.33,
+       "tolerance": 0.005,
+       "unite": "m",
+       "explication": "Le nom du type le donne : « 00- Ext Mur existant 33cm » = 0,33 m."
+      },
+      {
+       "texte": "Nombre de murs de ce type dans la maquette (Arborescence › Par type d'objet › IfcWall)",
+       "valeur": 25,
+       "tolerance": 0,
+       "unite": "u"
+      }
+     ]
     }
    ]
   },
@@ -184,7 +214,7 @@
    "id": "t2",
    "type": "exercice",
    "titre": "Ticket 2 — L'acrotère",
-   "duree": "8 min",
+   "duree": "10 min",
    "verbe": "Relever",
    "demandeur": "Conducteur de travaux",
    "consigne": "Le conducteur de travaux vous demande de RELEVER la hauteur de l'acrotère le plus haut, par rapport au terrain naturel (TN).",
@@ -230,17 +260,37 @@
        "explication": "Cote « Acrotère 5,82 m/TN » sur les façades du permis de construire (dans la maquette : haut des murs « Acrotère 20 » du niveau Toiture terrasse)."
       }
      ]
+    },
+    {
+     "type": "nombre",
+     "critere": "t2-valeur",
+     "titre": "Compter les acrotères",
+     "items": [
+      {
+       "texte": "Nombre de murs de type « 00- Acrotère 20 » (Par type d'objet › IfcWall)",
+       "valeur": 11,
+       "tolerance": 0,
+       "unite": "u"
+      },
+      {
+       "texte": "Épaisseur d'un mur d'acrotère",
+       "valeur": 0.2,
+       "tolerance": 0.005,
+       "unite": "m",
+       "explication": "« Acrotère 20 » = 20 cm = 0,20 m."
+      }
+     ]
     }
    ]
   },
   {
    "id": "t3",
    "type": "exercice",
-   "titre": "Ticket 3 — La pièce n° 43",
-   "duree": "6 min",
+   "titre": "Ticket 3 — La pièce n° 43 (et un nom à vérifier)",
+   "duree": "10 min",
    "verbe": "Localiser",
    "demandeur": "Client",
-   "consigne": "Le client vous demande de LOCALISER la pièce n° 43 et d'IDENTIFIER son usage.",
+   "consigne": "Le client vous demande de LOCALISER la pièce n° 43, d'IDENTIFIER son usage et de RELEVER sa surface.",
    "parties": [
     {
      "type": "visionneuse",
@@ -267,11 +317,54 @@
        "q": "Quelle forme de réponse est la plus adaptée pour le client ?",
        "choix": [
         "Un tableau de valeurs",
-        "Une phrase courte (nom + niveau)",
-        "Une capture annotée"
+        "Une phrase courte (nom + niveau + surface)",
+        "Une capture légendée"
        ],
        "r": 1,
        "explication": ""
+      }
+     ]
+    },
+    {
+     "type": "nombre",
+     "critere": "t3",
+     "titre": "Relever la surface de la pièce n° 43",
+     "items": [
+      {
+       "texte": "Surface de la pièce n° 43",
+       "valeur": 30.5,
+       "tolerance": 0.01,
+       "unite": "m²",
+       "explication": "Cotes › Surface : 30,497 m² ≈ 30,50 m²."
+      }
+     ]
+    },
+    {
+     "type": "qcm",
+     "critere": "vigilance",
+     "titre": "Ticket vigilance — Le nom de la pièce n° 37",
+     "questions": [
+      {
+       "q": "Le client veut le nom exact de la pièce n° 37 pour sa signalétique. Cliquez dessus : que lisez-vous dans la maquette ?",
+       "choix": [
+        "Espace accueil",
+        "Espace acceuil",
+        "Salle d'attente",
+        "Entrée"
+       ],
+       "r": 1,
+       "explication": "La maquette indique « Espace acceuil » : il y a une faute de frappe."
+      },
+      {
+       "q": "Que répondez-vous au client ?",
+       "choix": [
+        "« Espace acceuil » : je recopie exactement la maquette",
+        "« Espace accueil », et je signale la faute pour qu'on corrige la maquette",
+        "Je ne réponds pas : la maquette est fausse",
+        "Je change le nom de la pièce dans la maquette moi-même"
+       ],
+       "r": 1,
+       "explication": "On écrit le mot juste (accueil) et on signale l'erreur au modeleur. Une faute dans la maquette se retrouverait sur les plans et les panneaux."
       }
      ]
     }
@@ -281,7 +374,7 @@
    "id": "t4",
    "type": "exercice",
    "titre": "Ticket 4 — La surface des locaux",
-   "duree": "12 min",
+   "duree": "14 min",
    "verbe": "Calculer",
    "demandeur": "Économiste",
    "consigne": "L'économiste vous demande de CALCULER la surface totale des locaux clos et couverts, et de lui SIGNALER ce que vous n'avez pas compté.",
@@ -314,13 +407,26 @@
      "critere": "t4-total",
      "items": [
       {
+       "texte": "Surface des locaux du RDC (10 pièces)",
+       "valeur": 139.88,
+       "tolerance": 0.03,
+       "unite": "m²"
+      },
+      {
+       "texte": "Surface des locaux du R+1 (3 pièces)",
+       "valeur": 48.33,
+       "tolerance": 0.03,
+       "unite": "m²"
+      },
+      {
        "texte": "Surface totale des locaux clos et couverts",
        "valeur": 188.21,
-       "tolerance": 0.6,
+       "tolerance": 0.03,
        "unite": "m²",
-       "explication": "13 locaux : RDC + R+1. Les terrasses ne sont pas des locaux."
+       "explication": "139,88 + 48,33 = 188,21 m² (13 pièces). La terrasse n'est pas comptée."
       }
-     ]
+     ],
+     "titre": "Calculer les sous-totaux par niveau, puis le total"
     },
     {
      "type": "qcm",
@@ -350,11 +456,11 @@
   {
    "id": "t5",
    "type": "exercice",
-   "titre": "Ticket 5 — La capture annotée",
+   "titre": "Ticket 5 — La capture légendée",
    "duree": "12 min",
    "verbe": "Produire",
    "demandeur": "Conducteur de travaux",
-   "consigne": "Le conducteur de travaux vous demande de PRODUIRE une capture annotée qui localise la terrasse accessible et les toitures terrasses.",
+   "consigne": "Le conducteur de travaux vous demande de PRODUIRE une capture légendée qui localise la terrasse accessible et les toitures terrasses.",
    "parties": [
     {
      "type": "visionneuse",
@@ -363,15 +469,111 @@
      ]
     },
     {
-     "type": "texte",
-     "html": "<ol><li>Choisissez une vue où l'on voit bien la terrasse et les toitures terrasses (tournez, utilisez la coupe ou le filtre Niveau).</li><li>Cliquez sur <b>📷 Capture</b> : l'image est téléchargée.</li><li>Annotez-la (Paint ou l'outil Capture de Windows) : flèches, noms des éléments, légende.</li><li>Transmettez-la à votre professeur avec votre certificat.</li></ol>"
+     "type": "photo",
+     "critere": "t5",
+     "titre": "1. Produire la capture",
+     "consigne": "Choisissez une vue où l'on voit bien la terrasse et les toitures terrasses (vue de dessus, filtre Niveau R+1 ou Toiture terrasse, coupe). Cliquez sur une dalle pour la mettre en couleur si besoin, puis sur « 📷 Capture ». Joignez l'image ici (pas de logiciel de dessin : la légende s'écrit juste en dessous)."
+    },
+    {
+     "type": "retenir",
+     "critere": "t5",
+     "titre": "2. Légender la capture",
+     "cases": [
+      [
+       "Titre de la capture",
+       "ex : Agence — terrasses du R+1"
+      ],
+      [
+       "Ce qu'on voit",
+       "ex : la terrasse accessible et les 4 toitures terrasses"
+      ],
+      [
+       "Repère pour s'orienter",
+       "ex : la terrasse est au-dessus du garage"
+      ],
+      [
+       "Destinataire",
+       "ex : conducteur de travaux, pour l'étanchéité"
+      ]
+     ]
     },
     {
      "type": "redaction",
      "critere": "t5",
-     "titre": "Justifier votre choix",
+     "titre": "3. Justifier votre choix",
      "question": "En une ou deux phrases : pourquoi avez-vous choisi cette vue, et pourquoi une capture est-elle la bonne forme de réponse pour ce ticket ?",
      "min": 30
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "type": "exercice",
+   "titre": "Ticket 6 — Les quantités du métreur",
+   "duree": "15 min",
+   "verbe": "Calculer",
+   "demandeur": "Économiste",
+   "consigne": "L'économiste prépare le chiffrage. Il vous demande de CALCULER le volume de béton du plancher bas du RDC et la quantité de membrane d'étanchéité pour les toitures terrasses.",
+   "parties": [
+    {
+     "type": "visionneuse",
+     "maquettes": [
+      "agence-architecte"
+     ]
+    },
+    {
+     "type": "nombre",
+     "critere": "t6-donnees",
+     "titre": "1. Relever les données dans la maquette",
+     "items": [
+      {
+       "texte": "Surface du plancher bas du RDC (Sol « 00- Plancher bas » au RDC, Cotes › Surface)",
+       "valeur": 143.58,
+       "tolerance": 0.02,
+       "unite": "m²"
+      },
+      {
+       "texte": "Épaisseur du plancher bas (Cotes › Épaisseur)",
+       "valeur": 0.2,
+       "tolerance": 0.005,
+       "unite": "m"
+      },
+      {
+       "texte": "Nombre de dalles « 00- Toiture terrasse »",
+       "valeur": 4,
+       "tolerance": 0,
+       "unite": "u",
+       "explication": "Par type d'objet › IfcSlab : 4 dalles « Toiture terrasse » (la dalle « Terrasse » est la terrasse accessible, à ne pas compter)."
+      }
+     ]
+    },
+    {
+     "type": "nombre",
+     "critere": "t6-calcul",
+     "titre": "2. Calculer",
+     "items": [
+      {
+       "texte": "Volume de béton du plancher bas : surface × épaisseur",
+       "valeur": 28.72,
+       "tolerance": 0.05,
+       "unite": "m³",
+       "explication": "143,58 × 0,20 = 28,72 m³ (la maquette donne 28,715 m³ dans Cotes › Volume)."
+      },
+      {
+       "texte": "Surface totale des 4 toitures terrasses",
+       "valeur": 152.29,
+       "tolerance": 0.03,
+       "unite": "m²",
+       "explication": "76,18 + 35,63 + 26,22 + 14,27 = 152,29 m²."
+      },
+      {
+       "texte": "Membrane à commander avec 10 % de recouvrement : surface × 1,10",
+       "valeur": 167.52,
+       "tolerance": 0.05,
+       "unite": "m²",
+       "explication": "152,29 × 1,10 = 167,52 m². Les lés se chevauchent : on commande plus que la surface."
+      }
+     ]
     }
    ]
   },

@@ -1,3 +1,4 @@
+# ATTENTION : SEQ03 S4 est maintenant maintenue à la main (data/activites/seq03-s4.json, grille en points) : ne plus relancer pour S4.
 """Génère les séances SEQ03 (S1 à S4) à partir des données réelles des maquettes converties."""
 import json, collections
 from pathlib import Path

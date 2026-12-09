@@ -1013,7 +1013,7 @@
    "titre": "Partie 4 — Transmettre : tableau et capture légendée",
    "duree": "20 min",
    "verbe": "Produire",
-   "consigne": "Vous transmettez vos résultats sous deux formes. Pour l'économiste, qui va chiffrer : un tableau de quantités. Reprenez vos comptages de la partie 1, puis cherchez dans la maquette 3 nouvelles valeurs : surface des pièces, surface de la toiture, volume de béton (additionnez si plusieurs objets). Pour le conducteur de travaux, qui demande « Où sont les portes du RDC ? » : une capture de la maquette avec sa légende.",
+   "consigne": "Vous transmettez vos résultats sous deux formes. Pour l'économiste, qui va chiffrer : un tableau de quantités, toutes lues dans la maquette (reprenez vos comptages de la partie 1, puis cherchez 3 nouvelles valeurs : surface des pièces, surface de la toiture, volume de béton — additionnez si plusieurs objets). Pour le conducteur de travaux, qui cherche un type de porte précis : une capture de la maquette avec sa légende.",
    "parties": [
     {
      "type": "projet",
@@ -1045,12 +1045,11 @@
     },
     {
      "type": "tableau",
-     "titre": "1. Produire le tableau de quantités pour l'économiste",
+     "titre": "1. Produire le tableau de quantités pour l'économiste (valeurs lues dans la maquette)",
      "colonnes": [
       "Ouvrage",
       "Quantité",
-      "Unité",
-      "Source (où l'avez-vous lue ?)"
+      "Unité"
      ],
      "lignes": [
       "Portes du RDC",
@@ -1063,22 +1062,41 @@
      "pour": [
       "villa-sabonnere"
      ],
-     "attendu": [
-      "15 u",
-      "11 u",
-      "126,25 m²",
-      "168,73 m² (2 pans × 84,37 — Quantités de base › Surface brute)",
-      "13,91 m³ (4 semelles filantes)"
+     "reponses": [
+      {
+       "q": 15,
+       "tol": 0,
+       "u": "u"
+      },
+      {
+       "q": 11,
+       "tol": 0,
+       "u": "u"
+      },
+      {
+       "q": 126.25,
+       "tol": 0.05,
+       "u": "m²"
+      },
+      {
+       "q": 168.73,
+       "tol": 0.05,
+       "u": "m²"
+      },
+      {
+       "q": 13.91,
+       "tol": 0.05,
+       "u": "m³"
+      }
      ]
     },
     {
      "type": "tableau",
-     "titre": "1. Produire le tableau de quantités pour l'économiste",
+     "titre": "1. Produire le tableau de quantités pour l'économiste (valeurs lues dans la maquette)",
      "colonnes": [
       "Ouvrage",
       "Quantité",
-      "Unité",
-      "Source (où l'avez-vous lue ?)"
+      "Unité"
      ],
      "lignes": [
       "Portes du RDC",
@@ -1091,22 +1109,41 @@
      "pour": [
       "villa-goyrans"
      ],
-     "attendu": [
-      "14 u",
-      "16 u",
-      "214,55 m²",
-      "395,95 m² (10 éléments de toit)",
-      "25,91 m³ (12 semelles filantes)"
+     "reponses": [
+      {
+       "q": 14,
+       "tol": 0,
+       "u": "u"
+      },
+      {
+       "q": 16,
+       "tol": 0,
+       "u": "u"
+      },
+      {
+       "q": 214.55,
+       "tol": 0.05,
+       "u": "m²"
+      },
+      {
+       "q": 395.95,
+       "tol": 0.05,
+       "u": "m²"
+      },
+      {
+       "q": 25.91,
+       "tol": 0.05,
+       "u": "m³"
+      }
      ]
     },
     {
      "type": "tableau",
-     "titre": "1. Produire le tableau de quantités pour l'économiste",
+     "titre": "1. Produire le tableau de quantités pour l'économiste (valeurs lues dans la maquette)",
      "colonnes": [
       "Ouvrage",
       "Quantité",
-      "Unité",
-      "Source (où l'avez-vous lue ?)"
+      "Unité"
      ],
      "lignes": [
       "Portes du RDC",
@@ -1119,22 +1156,41 @@
      "pour": [
       "maison-quartier"
      ],
-     "attendu": [
-      "28 u",
-      "7 u",
-      "370,62 m²",
-      "383,80 m² (TOITURE 01 + TOITURE 02)",
-      "0,77 m³ (7 × 0,11)"
+     "reponses": [
+      {
+       "q": 28,
+       "tol": 0,
+       "u": "u"
+      },
+      {
+       "q": 7,
+       "tol": 0,
+       "u": "u"
+      },
+      {
+       "q": 370.62,
+       "tol": 0.05,
+       "u": "m²"
+      },
+      {
+       "q": 383.8,
+       "tol": 0.05,
+       "u": "m²"
+      },
+      {
+       "q": 0.77,
+       "tol": 0.02,
+       "u": "m³"
+      }
      ]
     },
     {
      "type": "tableau",
-     "titre": "1. Produire le tableau de quantités pour l'économiste",
+     "titre": "1. Produire le tableau de quantités pour l'économiste (valeurs lues dans la maquette)",
      "colonnes": [
       "Ouvrage",
       "Quantité",
-      "Unité",
-      "Source (où l'avez-vous lue ?)"
+      "Unité"
      ],
      "lignes": [
       "Portes du RDC",
@@ -1147,18 +1203,65 @@
      "pour": [
       "siege-social"
      ],
-     "attendu": [
-      "12 u",
-      "19 u",
-      "358,10 m²",
-      "291,67 m² (2 × 145,84)",
-      "18,82 m³ (4 semelles)"
+     "reponses": [
+      {
+       "q": 12,
+       "tol": 0,
+       "u": "u"
+      },
+      {
+       "q": 19,
+       "tol": 0,
+       "u": "u"
+      },
+      {
+       "q": 358.1,
+       "tol": 0.05,
+       "u": "m²"
+      },
+      {
+       "q": 291.67,
+       "tol": 0.05,
+       "u": "m²"
+      },
+      {
+       "q": 18.82,
+       "tol": 0.05,
+       "u": "m³"
+      }
      ]
     },
     {
      "type": "photo",
      "titre": "2. Produire la capture pour le conducteur de travaux",
-     "consigne": "Dans la visionneuse : niveau RDC, descendez la coupe, ouvrez l'onglet Arborescence « Par type d'objet » et cliquez sur 🎨 à côté de « IfcDoor » pour mettre toutes les portes en couleur, puis cliquez sur « 📷 Capture ». Joignez l'image ici (pas besoin de logiciel de dessin : la légende s'écrit juste en dessous)."
+     "consigne": "Le conducteur de travaux demande : « Où sont les 2 portes de placard coulissantes 2 panneaux ? » Dans la visionneuse : onglet Arborescence « Par type d'objet », ouvrez IfcDoor, puis cliquez sur 🎨 à côté du type « Placard coulissante - 2 panneaux » : seules ces portes se mettent en couleur. Cliquez sur « 📷 Capture » et joignez l'image ici (pas de logiciel de dessin : la légende s'écrit juste en dessous).",
+     "pour": [
+      "villa-sabonnere"
+     ]
+    },
+    {
+     "type": "photo",
+     "titre": "2. Produire la capture pour le conducteur de travaux",
+     "consigne": "Le conducteur de travaux demande : « Où sont les 6 portes simples de 0,83 m ? » Dans la visionneuse : onglet Arborescence « Par type d'objet », ouvrez IfcDoor, puis cliquez sur 🎨 à côté du type « Simple (T) › 0.83m x 2.04m » : seules ces portes se mettent en couleur. Cliquez sur « 📷 Capture » et joignez l'image ici (pas de logiciel de dessin : la légende s'écrit juste en dessous).",
+     "pour": [
+      "villa-goyrans"
+     ]
+    },
+    {
+     "type": "photo",
+     "titre": "2. Produire la capture pour le conducteur de travaux",
+     "consigne": "Le conducteur de travaux demande : « Où sont les 4 portes vitrées de 150 × 225 ? » Dans la visionneuse : onglet Arborescence « Par type d'objet », ouvrez IfcDoor, puis cliquez sur 🎨 à côté du type « Porte vitrée 140x230 › 150x225 » : seules ces portes se mettent en couleur. Cliquez sur « 📷 Capture » et joignez l'image ici (pas de logiciel de dessin : la légende s'écrit juste en dessous).",
+     "pour": [
+      "maison-quartier"
+     ]
+    },
+    {
+     "type": "photo",
+     "titre": "2. Produire la capture pour le conducteur de travaux",
+     "consigne": "Le conducteur de travaux demande : « Où sont les 12 portes du RDC ? » Dans la visionneuse : onglet Arborescence « Par type d'objet », ouvrez IfcDoor, puis cliquez sur 🎨 à côté du type « M_Simple avec alignement › 0915 x 2134mm » : seules ces portes se mettent en couleur. Choisissez le niveau RDC dans « Niveau » : ce type de porte existe aussi au R+1. Cliquez sur « 📷 Capture » et joignez l'image ici (pas de logiciel de dessin : la légende s'écrit juste en dessous).",
+     "pour": [
+      "siege-social"
+     ]
     },
     {
      "type": "retenir",
@@ -1166,19 +1269,19 @@
      "cases": [
       [
        "Titre de la capture",
-       "ex : Villa Sabonnère — portes du RDC"
+       "ex : Villa Sabonnère — portes de placard du RDC"
       ],
       [
        "Ce qu'on voit en couleur",
-       "ex : les 15 portes du RDC"
+       "ex : les 2 portes de placard coulissantes 2 panneaux"
       ],
       [
        "Repère pour s'orienter",
-       "ex : l'entrée est en bas à gauche, le séjour au centre"
+       "ex : dans les chambres, côté jardin"
       ],
       [
        "Destinataire",
-       "ex : conducteur de travaux, pour la pose des portes"
+       "ex : conducteur de travaux, pour la pose des placards"
       ]
      ]
     },
@@ -1199,8 +1302,8 @@
    "etape": 4,
    "cc": "CC2.2.3",
    "attendu": [
-    "Le tableau est complet : quantité, unité et source pour chaque ligne.",
-    "La capture montre les portes du RDC en couleur.",
+    "Le tableau est complet et juste : une quantité et son unité pour chaque ligne.",
+    "La capture ne montre en couleur que les portes du type demandé.",
     "La légende se comprend sans vous : titre, ce qu'on voit, repère, destinataire.",
     "Le choix de chaque forme de réponse est expliqué."
    ]
@@ -1223,7 +1326,7 @@
  "td": {
   "etape": 4,
   "activite": "Quantifier avec la maquette IFC",
-  "situation": "L'économiste de l'agence prépare le chiffrage de votre projet. Il vous demande des quantités fiables, tirées de la maquette IFC et vérifiées sur les plans, puis de les lui transmettre sous la bonne forme. Le conducteur de travaux, lui, a besoin de savoir où sont les portes du RDC.",
+  "situation": "L'économiste de l'agence prépare le chiffrage de votre projet. Il vous demande des quantités fiables, tirées de la maquette IFC et vérifiées sur les plans, puis de les lui transmettre sous la bonne forme. Le conducteur de travaux, lui, a besoin de savoir où se trouve un type de porte précis.",
   "problematique": "Comment extraire de la maquette numérique des quantités fiables, et les transmettre sous la forme qui convient à chaque intervenant ?",
   "objectif": "À la fin de cette activité, vous serez capable de compter des objets, de relever des longueurs, surfaces et volumes dans une maquette IFC, de vérifier leur cohérence par le calcul, puis de transmettre vos résultats sous forme de tableau de quantités ou de capture légendée.",
   "ressources": [

@@ -124,10 +124,12 @@
       coupe.constant = t >= 0.999 ? 1e6 : bornes.min.y + (bornes.max.y - bornes.min.y) * t;
     }
     let groupe = null;   // classe mise en couleur (arborescence par type d'objet)
+    // groupe = "IfcDoor" (toute une classe) ou "T|<type>" (un seul type d'objet)
+    const dansGroupe = (el, g) => g && (g.startsWith("T|") ? el.type === g.slice(2) : el.cls === g);
     function colorer(cls) {
-      objets.forEach(o => { if (o.userData.el.cls === groupe) o.material = o.userData.mat; });
+      objets.forEach(o => { if (dansGroupe(o.userData.el, groupe)) o.material = o.userData.mat; });
       groupe = groupe === cls ? null : cls;
-      if (groupe) objets.forEach(o => { if (o.userData.el.cls === groupe) o.material = surbrillance; });
+      if (groupe) objets.forEach(o => { if (dansGroupe(o.userData.el, groupe)) o.material = surbrillance; });
       root.querySelectorAll(".v-colorer").forEach(x => x.setAttribute("aria-pressed", x.dataset.cls === groupe));
     }
     function choisir(id) {
@@ -188,7 +190,7 @@
           l.forEach(e => (parType[e.type || "(sans type)"] = parType[e.type || "(sans type)"] || []).push(e));
           h += `<details class="v-niv"><summary><b>${esc(nomCls(c))}</b> <span class="v-mono">${c}</span> <span class="v-nb">${l.length}</span> <button type="button" class="v-colorer" data-cls="${c}" aria-pressed="${groupe === c}" title="Mettre en couleur tous les objets de cette classe">🎨</button></summary>`;
           for (const [ty, lt] of Object.entries(parType).sort()) {
-            h += `<details class="v-cls"><summary>${esc(ty.replace(/^[^:]*:/, ""))} <span class="v-nb">${lt.length}</span></summary><ul>` +
+            h += `<details class="v-cls"><summary>${esc(ty.replace(/^[^:]*:/, ""))} <span class="v-nb">${lt.length}</span> <button type="button" class="v-colorer" data-cls="${esc("T|" + ty)}" aria-pressed="${groupe === "T|" + ty}" title="Mettre en couleur les objets de ce type">🎨</button></summary><ul>` +
               lt.map(e => ligne(e, true)).join("") + `</ul></details>`;
           }
           h += `</details>`;

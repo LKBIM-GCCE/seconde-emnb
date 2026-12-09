@@ -325,13 +325,20 @@
     const nc = p.colonnes.length - 1;
     const t = h("table", { class: "table-cours table-saisie" }, h("thead", {}, h("tr", {}, ...p.colonnes.map(c => h("th", {}, c)))));
     const tb = h("tbody", {});
+    // tableau corrigé : p.reponses[i] = { q: quantité, tol, u: unité } → colonnes Quantité et Unité vérifiées
+    const R = p.reponses;
+    const uNorm = s => String(s || "").toLowerCase().replace(/\s|\./g, "").replace("m2", "m²").replace("m3", "m³").replace(/^(unités?|unite?s?|pièces?|pce?s?|nombre|nb)$/, "u");
+    const okCase = (i, k) => { if (!R || !R[i]) return true; const s = (d.v[i] || [])[k];
+      return k === 0 ? Math.abs(parseFloat(String(s || "").replace(",", ".").replace(/\s/g, "")) - R[i].q) <= (R[i].tol ?? 0.005) : uNorm(s) === uNorm(R[i].u); };
     p.lignes.forEach((lib, i) => {
       d.v[i] = d.v[i] || [];
       const tr = h("tr", {}, h("th", { scope: "row" }, lib || `Ligne ${i + 1}`));
       for (let k = 0; k < nc; k++) {
-        const inp = h("input", { type: "text", class: "champ", value: d.v[i][k] || "", disabled: fini, maxlength: "160", autocomplete: "off", "aria-label": `${lib || "Ligne " + (i + 1)} — ${p.colonnes[k + 1]}` });
+        const inp = h("input", { type: "text", class: "champ", value: d.v[i][k] || "", disabled: fini, maxlength: "160", autocomplete: "off", inputmode: R && k === 0 ? "decimal" : "text", "aria-label": `${lib || "Ligne " + (i + 1)} — ${p.colonnes[k + 1]}` });
         inp.oninput = () => d.v[i][k] = inp.value;
-        tr.append(h("td", {}, inp));
+        const juste = okCase(i, k);
+        tr.append(h("td", { class: R && fini ? cls(true, juste) : "" }, inp,
+          R && CORR && !juste ? h("small", { class: "corr" }, "→ " + (k === 0 ? String(R[i].q).replace(".", ",") : R[i].u)) : null));
       }
       tb.append(tr);
     });
@@ -339,7 +346,7 @@
     const min = p.min ?? p.lignes.length;
     return { el: h("div", { class: "table-scroll" }, t),
       manque: () => p.lignes.filter((_, i) => (d.v[i] || []).filter(s => String(s || "").trim().length >= 1).length === nc).length < min ? `Complétez le tableau (${min} ligne${min > 1 ? "s" : ""} complète${min > 1 ? "s" : ""}).` : null,
-      score: () => [0, 0] };
+      score: () => R ? [p.lignes.reduce((s, _, i) => s + [0, 1].filter(k => okCase(i, k)).length, 0), p.lignes.length * 2] : [0, 0] };
   };
 
   // photo : l'élève joint une capture (visionneuse « 📷 Capture », annotée) ; réduite en JPEG et gardée dans le dossier PDF
@@ -674,7 +681,8 @@
     const notes = A.blocs.filter(b => b.type !== "cours"), faits = notes.filter(b => etat.res[b.id]);
     const textes = faits.flatMap(b => etat.res[b.id].textes || []);
     const reste = notes.length - faits.length;
-    const total = (A.blocs.some(b => (b.parties || []).some(p => ["tableau", "photo", "redaction"].includes(p.type))) ? "Productions à rendre (tableau, capture, rédaction) : évaluées par le professeur." : "")
+    const nonCorr = [...new Set(A.blocs.flatMap(b => (b.parties || []).map(p => p.type === "tableau" && !p.reponses ? "tableau" : p.type === "photo" ? "capture" : p.type === "redaction" ? "rédaction" : null)).filter(Boolean))];
+    const total = (nonCorr.length ? `Productions à rendre (${nonCorr.join(", ")}) : évaluées par le professeur.` : "")
       + (reste ? ` ${reste} activité${reste > 1 ? "s" : ""} non terminée${reste > 1 ? "s" : ""}.` : "");
     const cible = zone.querySelector(".cible-certif"); cible.innerHTML = "";
     const d = { lignes, textes, total: total.trim(), pied: `${date} à ${heure}`, code: c };
@@ -746,7 +754,9 @@
         ligne(b.titre, mis.length ? mis.join(" · ") : "—", mis.length === b.etiquettes.length && mis.every(e => b.etiquettes.includes(e)), b.etiquettes.join(" · "));
       }); break;
       case "retenir": p.cases.forEach(([lib], i) => ligne(lib, vu(String((d.v || [])[i] || "").trim()), null, "")); break;
-      case "tableau": p.lignes.forEach((lib, i) => ligne(lib || "Ligne " + (i + 1), p.colonnes.slice(1).map((c, k) => c + " : " + vu(String(((d.v || [])[i] || [])[k] || "").trim())).join("  ·  "), null, "")); break;
+      case "tableau": p.lignes.forEach((lib, i) => { const v = (d.v || [])[i] || [], R = (p.reponses || [])[i];
+        const ok = R ? Math.abs(parseFloat(String(v[0] || "").replace(",", ".").replace(/\s/g, "")) - R.q) <= (R.tol ?? 0.005) && String(v[1] || "").toLowerCase().replace(/\s|\./g, "").replace("m2", "m²").replace("m3", "m³").replace(/^(unités?|unite?s?|pièces?|pce?s?|nombre|nb)$/, "u") === String(R.u).toLowerCase() : null;
+        ligne(lib || "Ligne " + (i + 1), p.colonnes.slice(1).map((c, k) => c + " : " + vu(String(v[k] || "").trim())).join("  ·  "), ok, R ? String(R.q).replace(".", ",") + " " + R.u : ""); }); break;
       case "photo": L.push({ q: p.consigne || "Capture jointe", r: d.v ? "image jointe ci-dessous" : "—", ok: null, corr: "", img: d.v || null }); break;
       case "tampon": ligne("Validation du professeur", "validé ✓", null, ""); break;
       case "coche": p.items.forEach((t, i) => { const v = (d.v || [])[i]; ligne(t, v == null ? "—" : v ? "Je l'avais trouvé" : "Je ne l'avais pas trouvé (à revoir)", null, ""); }); break;

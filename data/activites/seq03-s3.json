@@ -126,10 +126,10 @@
   {
    "id": "compter",
    "type": "exercice",
-   "titre": "Mission ★ — Compter les objets",
+   "titre": "Partie 1 — Compter les objets",
    "duree": "15 min",
    "verbe": "Compter",
-   "consigne": "Comptez avec l'onglet Arborescence › « Par type d'objet », en choisissant le bon niveau. Vérifiez chaque comptage une deuxième fois avant de valider.",
+   "consigne": "Avec l'arborescence « Par type d'objet » de la maquette, en choisissant le bon niveau : comptez les portes, les fenêtres (ou les poteaux) et les pièces, les murs du RDC et les types de portes. Indiquez votre source.",
    "parties": [
     {
      "type": "projet",
@@ -341,12 +341,17 @@
     }
    ],
    "etape": 4,
-   "cc": "CC2.2.1"
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Chaque quantité est juste, comptée sur le bon niveau.",
+    "Chaque comptage est vérifié une deuxième fois.",
+    "La source (maquette ou plan) est indiquée."
+   ]
   },
   {
    "id": "relever",
    "type": "exercice",
-   "titre": "Mission ★★ — Relever et totaliser",
+   "titre": "Partie 2 — Relever et totaliser",
    "duree": "20 min",
    "verbe": "Relever",
    "consigne": "Le secrétaire note chaque valeur avec son unité, le pilote les cherche, le lecteur des plans vérifie sur le PDF. Arrondissez à 2 décimales.",
@@ -669,15 +674,20 @@
     }
    ],
    "etape": 4,
-   "cc": "CC2.2.1"
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Chaque valeur est relevée avec son unité (m, m²).",
+    "Les valeurs sont arrondies à 2 décimales.",
+    "Le total est juste."
+   ]
   },
   {
    "id": "verifier",
    "type": "exercice",
-   "titre": "Mission ★★★ — Calculer et vérifier",
+   "titre": "Partie 3 — Calculer et vérifier",
    "duree": "15 min",
    "verbe": "Calculer",
-   "consigne": "Calculez un volume de béton de deux façons et comparez, vérifiez la cohérence des valeurs, puis calculez une quantité à commander avec des chutes.",
+   "consigne": "Calculez le volume de béton de la dalle du RDC (surface × épaisseur) et comparez-le à la maquette, repérez une erreur d'unité, puis calculez la quantité de carrelage à commander avec 5 % de chutes.",
    "parties": [
     {
      "type": "projet",
@@ -990,15 +1000,20 @@
     }
    ],
    "etape": 4,
-   "cc": "CC2.2.3"
+   "cc": "CC2.2.3",
+   "attendu": [
+    "Le calcul est posé (opération et unité).",
+    "Le résultat est cohérent avec la valeur de la maquette.",
+    "L'erreur d'unité est repérée et expliquée."
+   ]
   },
   {
    "id": "transmettre",
    "type": "exercice",
-   "titre": "Mission ★★★★ — Transmettre : tableau et capture légendée (documents à rendre)",
+   "titre": "Partie 4 — Transmettre : tableau et capture légendée",
    "duree": "20 min",
    "verbe": "Produire",
-   "consigne": "Vous transmettez vos résultats sous deux formes. Pour l'économiste, qui va chiffrer : un tableau de quantités. Reprenez vos comptages de la mission ★, puis cherchez dans la maquette 3 nouvelles valeurs : surface des pièces, surface de la toiture, volume de béton (additionnez si plusieurs objets). Pour le conducteur de travaux, qui demande « Où sont les portes du RDC ? » : une capture de la maquette avec sa légende.",
+   "consigne": "Vous transmettez vos résultats sous deux formes. Pour l'économiste, qui va chiffrer : un tableau de quantités. Reprenez vos comptages de la partie 1, puis cherchez dans la maquette 3 nouvelles valeurs : surface des pièces, surface de la toiture, volume de béton (additionnez si plusieurs objets). Pour le conducteur de travaux, qui demande « Où sont les portes du RDC ? » : une capture de la maquette avec sa légende.",
    "parties": [
     {
      "type": "projet",
@@ -1177,12 +1192,18 @@
     {
      "type": "tampon",
      "code": "ZXF1ZXJyZQ==",
-     "texte": "Montrez votre tableau et votre capture légendée à votre professeur. S'il valide votre travail, il tape son code : vous pourrez alors valider l'étape 4.",
-     "titre": "5. Faire valider l'étape 4 par votre professeur"
+     "texte": "Montrez votre tableau et votre capture légendée à votre professeur. S'il valide votre travail, il tape son code : vous pourrez alors valider la partie 4.",
+     "titre": "5. Faire valider l'activité complète par votre professeur"
     }
    ],
    "etape": 4,
-   "cc": "CC2.2.3"
+   "cc": "CC2.2.3",
+   "attendu": [
+    "Le tableau est complet : quantité, unité et source pour chaque ligne.",
+    "La capture montre les portes du RDC en couleur.",
+    "La légende se comprend sans vous : titre, ce qu'on voit, repère, destinataire.",
+    "Le choix de chaque forme de réponse est expliqué."
+   ]
   }
  ],
  "plans": {
@@ -1198,5 +1219,31 @@
   "Cours",
   "Activité complète",
   "Synthèse"
- ]
+ ],
+ "td": {
+  "etape": 4,
+  "activite": "Quantifier avec la maquette IFC",
+  "situation": "L'économiste de l'agence prépare le chiffrage de votre projet. Il vous demande des quantités fiables, tirées de la maquette IFC et vérifiées sur les plans, puis de les lui transmettre sous la bonne forme. Le conducteur de travaux, lui, a besoin de savoir où sont les portes du RDC.",
+  "problematique": "Comment extraire de la maquette numérique des quantités fiables, et les transmettre sous la forme qui convient à chaque intervenant ?",
+  "objectif": "À la fin de cette activité, vous serez capable de compter des objets, de relever des longueurs, surfaces et volumes dans une maquette IFC, de vérifier leur cohérence par le calcul, puis de transmettre vos résultats sous forme de tableau de quantités ou de capture légendée.",
+  "ressources": [
+   [
+    "Maquette IFC du projet (visionneuse du site)",
+    "IFC"
+   ],
+   [
+    "Plans du projet",
+    "PDF"
+   ],
+   [
+    "Cours de la séance (étape 3)",
+    "en ligne"
+   ]
+  ],
+  "indicateurs": {
+   "CC2.2.1": "Les quantités relevées dans la maquette sont justes, complètes et avec leur unité.",
+   "CC2.2.2": "La source la plus fiable est choisie ; une incohérence est repérée et signalée.",
+   "CC2.2.3": "Les calculs sont justes et la forme de réponse (tableau ou capture) est adaptée au destinataire."
+  }
+ }
 }

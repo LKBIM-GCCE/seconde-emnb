@@ -390,3 +390,25 @@ body.large main { max-width: 1440px; }
 .certif tr.certif-n0 td.sc { color: #b3261e; } .certif tr.certif-n1 td.sc { color: #c05a00; }
 .certif tr.certif-n2 td.sc { color: #2a62a8; } .certif tr.certif-n3 td.sc { color: #2e8b57; }
 .certif tr[class^="certif-n"] td.ess { letter-spacing: 2px; }
+/* étape présentée comme un TD (parties à la suite) */
+.td-fiche { border: 2px solid var(--bandeau, #0f2c6e); border-radius: 10px; overflow: hidden; margin: 0 0 18px; }
+.td-ligne { display: grid; grid-template-columns: 210px 1fr; border-bottom: 1px solid var(--trait, #c9d3e3); }
+.td-lab { background: var(--bandeau, #0f2c6e); color: #fff; font-weight: 800; padding: 10px 12px; font-size: .9em; }
+.td-val { padding: 10px 14px; }
+.td-res, .td-eval { width: 100%; border-collapse: collapse; }
+.td-res th, .td-res td, .td-eval th, .td-eval td { border: 1px solid var(--trait, #c9d3e3); padding: 7px 10px; text-align: left; vertical-align: middle; }
+.td-res thead th, .td-eval thead th { background: color-mix(in srgb, var(--bandeau, #0f2c6e) 12%, transparent); font-size: .85em; }
+.td-eval th.td-titre { background: var(--bandeau, #0f2c6e); color: #fff; text-align: left; letter-spacing: .05em; }
+.td-eval thead th small { display: block; font-weight: 400; opacity: .8; }
+.td-eval td.td-case { text-align: center; font-size: 1.3em; width: 11%; }
+.td-eval td.td-case.coche { color: var(--chantier, #f2600f); font-weight: 800; }
+.td-fiche > div > .aide { padding: 6px 12px; margin: 0; }
+.etude { border: 1px solid var(--trait, #c9d3e3); border-radius: 10px; margin: 0 0 22px; padding: 0 14px 10px; }
+.etude-tete { display: flex; align-items: stretch; margin: 0 -14px 12px; border-bottom: 2px solid var(--bandeau, #0f2c6e); }
+.etude-num { background: var(--bandeau, #0f2c6e); color: #fff; font-weight: 800; padding: 10px 14px; letter-spacing: .04em; border-top-left-radius: 9px; }
+.etude-titre { flex: 1; padding: 10px 14px; font-weight: 800; }
+.etude-cc { padding: 10px 14px; color: var(--chantier, #f2600f); font-weight: 800; white-space: nowrap; }
+.etude-lab { font-weight: 800; text-decoration: underline; margin: 6px 0 4px; }
+.etude-attendu ul { border: 1px solid var(--trait, #c9d3e3); border-radius: 8px; padding: 8px 12px 8px 30px; margin: 4px 0 10px; }
+.td-collant { position: sticky; top: 70px; align-self: start; }
+@media (max-width: 800px) { .td-ligne { grid-template-columns: 1fr; } .td-collant { position: static; } }

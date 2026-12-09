@@ -353,7 +353,7 @@
         const k = Math.min(1, 1100 / Math.max(im.width, im.height)), c = document.createElement("canvas");
         c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
         const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
-        d.v = c.toDataURL("image/jpeg", 0.72); if (BROU) BROU(); apercu.innerHTML = ""; apercu.append(h("img", { src: d.v, alt: "Capture jointe" }));
+        d.v = c.toDataURL("image/jpeg", 0.72); BROUS.forEach(f => f()); apercu.innerHTML = ""; apercu.append(h("img", { src: d.v, alt: "Capture jointe" }));
       }; im.src = r.result; };
       r.readAsDataURL(f);
     };
@@ -421,7 +421,7 @@
   };
 
   // ---------- navigation ----------
-  const nav = $("#etapes"), zone = $("#zone");
+  const nav = $("#etapes"), ZONE = $("#zone"); const zone = ZONE;
   // mode « compétences » : la séance est découpée en étapes (6 au plus), sans note, avec un bilan par compétence
   const MODE_CC = Array.isArray(A.etapes) && A.etapes.length > 0;
   const ETAPES = MODE_CC ? A.etapes.concat(["Bilan"]) : [];
@@ -451,18 +451,67 @@
   }
 
   function ouvrir(i, defile = true) {
-    BROU = null;
-    courant = i; majNav();
+    BROUS = new Map();
     const b = blocs[i];
+    if (MODE_CC && b.type === "exercice" && dansEtape(b.etape).length > 1) return ouvrirEtape(b.etape, defile);
+    courant = i; majNav();
     zone.innerHTML = "";
-    if (MODE_CC) {
-      const L = dansEtape(b.etape);
-      if (L.length > 1) zone.append(h("div", { class: "sous-etapes" }, ...L.map(([x, k]) => h("button", { class: "sous-etape" + (k === i ? " actif" : "") + (etat.res[x.id] ? " fait" : ""), onclick: () => ouvrir(k, false) }, court(x.titre), etat.res[x.id] ? " ✓" : ""))));
-    }
     zone.append(h("header", { class: "bloc-tete" }, h("h2", {}, b.titre), b.duree ? h("span", { class: "duree" }, "⏱ " + b.duree) : null));
     if (b.verbe) zone.append(h("p", { class: "ticket-tete" }, h("span", { class: "verbe" }, "🎯 " + b.verbe), b.demandeur ? h("span", { class: "demandeur" }, "Demandeur : " + b.demandeur) : null));
     if (b.consigne) zone.append(h("p", { class: "consigne" }, b.consigne));
     if (b.type === "cours") cours(b); else if (b.type === "certificat") certificat(); else exercice(b);
+    if (defile) window.scrollTo({ top: $("#activite").offsetTop - 70, behavior: "smooth" });
+  }
+
+  // une étape à plusieurs parties : présentée comme un TD, les parties à la suite (Partie 1, Partie 2…)
+  function ouvrirEtape(n, defile) {
+    const L = dansEtape(n);
+    courant = L[0][1]; majNav();
+    BROUS = new Map(); ZONE.innerHTML = "";
+    const titre = A.etapes[n - 1];
+    ZONE.append(h("header", { class: "bloc-tete" }, h("h2", {}, `${n}. ${titre}`), h("span", { class: "duree" }, "⏱ " + L.reduce((s, [b]) => s + (parseInt(b.duree) || 0), 0) + " min")));
+    const td = A.td && (A.td.etape || 4) === n ? A.td : null;
+    const tabEval = h("div");
+    const majEval = () => {
+      if (!td) return;
+      const B = bilanCC(), cases = k => [0, 1, 2, 3].map(j => h("td", { class: "td-case" + (k === j ? " coche" : "") }, k === j ? "☒" : "☐"));
+      tabEval.innerHTML = "";
+      tabEval.append(h("table", { class: "td-eval" }, h("thead", {}, h("tr", {}, h("th", { colspan: "6", class: "td-titre" }, "ÉVALUATION")),
+        h("tr", {}, h("th", {}, "Compétence"), h("th", {}, "Indicateur de réussite"), ...NIV.map((x, j) => h("th", {}, x, h("small", {}, ["< 25 %", "< 50 %", "< 75 %", "≥ 75 %"][j]))))),
+        h("tbody", {}, ...B.map(c => h("tr", {}, h("th", {}, h("b", {}, c.code), " ", c.nom), h("td", {}, (td.indicateurs || {})[c.code] || ""), ...cases(c.n))))),
+        h("p", { class: "aide" }, "Les cases se cochent au fur et à mesure, d'après votre 1er essai. Pas de note : c'est votre niveau de maîtrise."));
+    };
+    if (td) {
+      const ligne = (lab, val) => h("div", { class: "td-ligne" }, h("div", { class: "td-lab" }, lab), h("div", { class: "td-val" }, val));
+      ZONE.append(h("div", { class: "td-fiche" },
+        ligne("ACTIVITÉ :", h("b", {}, td.activite)), ligne("SITUATION PROFESSIONNELLE :", td.situation), ligne("PROBLÉMATIQUE :", td.problematique), ligne("OBJECTIF :", td.objectif),
+        td.ressources ? h("table", { class: "td-res" }, h("thead", {}, h("tr", {}, h("th", {}, "RESSOURCES — ON VOUS DONNE :"), h("th", {}, "Format"))), h("tbody", {}, ...td.ressources.map(([r, f]) => h("tr", {}, h("td", {}, r), h("td", {}, f))))) : null,
+        tabEval));
+      majEval();
+    }
+    // projet + maquette partagés par toutes les parties
+    const pProjet = L.map(([b]) => (b.parties || []).find(p => p.type === "projet")).find(Boolean);
+    const pVis = L.map(([b]) => (b.parties || []).find(p => p.type === "visionneuse")).find(Boolean);
+    if (pProjet) ZONE.append(h("section", { class: "partie" }, P.projet(pProjet, {}, false).el));
+    let droite = ZONE;
+    if (pVis) {
+      const g = h("div", { class: "col-maquette td-collant" }, h("section", { class: "partie partie-maquette" }, P.visionneuse(pVis, {}, false).el));
+      droite = h("div", { class: "col-questions" });
+      ZONE.append(h("div", { class: "colonnes" }, g, droite));
+    }
+    L.forEach(([b], k) => {
+      const cc = [...new Set([b.cc, ...(b.parties || []).map(p => p.cc)].filter(Boolean))].join(" · ");
+      const cont = h("div");
+      const refaire = () => { cont.innerHTML = ""; exercice(b, cont, { partage: true, refaire }); majNav(); majEval(); };
+      droite.append(h("section", { class: "etude", id: "etude-" + b.id },
+        h("div", { class: "etude-tete" }, h("span", { class: "etude-num" }, "PARTIE " + String(k + 1).padStart(2, "0")), h("span", { class: "etude-titre" }, b.titre.split(" — ").slice(1).join(" — ") || b.titre), cc ? h("span", { class: "etude-cc" }, cc) : null),
+        b.consigne ? h("div", { class: "etude-bloc" }, h("p", { class: "etude-lab" }, "ON VOUS DEMANDE :"), h("p", {}, b.consigne)) : null,
+        b.attendu ? h("div", { class: "etude-bloc etude-attendu" }, h("p", { class: "etude-lab" }, "TRAVAIL ATTENDU :"), h("ul", {}, ...b.attendu.map(x => h("li", {}, x)))) : null,
+        cont));
+      exercice(b, cont, { partage: true, refaire });
+    });
+    const apres = blocs.findIndex(x => x.etape === n + 1);
+    if (apres >= 0) droite.append(h("div", { class: "pied-bloc" }, h("button", { class: "btn", onclick: () => ouvrir(apres) }, blocs[apres].type === "certificat" ? "Mon bilan →" : "Étape suivante →")));
     if (defile) window.scrollTo({ top: $("#activite").offsetTop - 70, behavior: "smooth" });
   }
 
@@ -474,9 +523,10 @@
   }
 
   // brouillon : les réponses en cours sont enregistrées à chaque saisie (pas de perte si la page est rechargée)
-  let BROU = null;
-  ["input", "change", "click"].forEach(ev => document.addEventListener(ev, () => { if (BROU) setTimeout(() => BROU && BROU(), 30); }, true));
-  function exercice(b) {
+  let BROUS = new Map();
+  ["input", "change", "click"].forEach(ev => document.addEventListener(ev, () => { if (BROUS.size) setTimeout(() => BROUS.forEach(f => f()), 30); }, true));
+  function exercice(b, zone = ZONE, opt = {}) {
+    const refaire = opt.refaire || (() => ouvrir(courant, false));
     const res = etat.res[b.id], fini = !!res;
     CORR = fini && (etat.essais[b.id] || 0) >= 2;
     etat.brou = etat.brou || {};
@@ -484,26 +534,27 @@
     const g = 1 + (etat.essais[b.id] || 0);
     const projet = lireProjet();
     let cols = null;
-    if (b.parties.some(p => p.type === "visionneuse")) {
+    if (!opt.partage && b.parties.some(p => p.type === "visionneuse")) {
       cols = { gauche: h("div", { class: "col-maquette" }), droite: h("div", { class: "col-questions" }) };
       zone.append(h("div", { class: "colonnes" }, cols.gauche, cols.droite));
     }
     const objs = b.parties.map((p, k) => {
       if (p.pour && !p.pour.includes(projet)) return { manque: () => null, score: () => [0, 0] };
+      if (opt.partage && (p.type === "projet" || p.type === "visionneuse")) return { manque: () => p.type === "projet" && !projet ? "Choisissez d'abord le projet de votre groupe (en haut de la page)." : null, score: () => [0, 0] };
       if (p.type !== "projet" && p.pour === undefined && b.parties.some(x => x.type === "projet") && !projet && p.type !== "texte") return { manque: () => null, score: () => [0, 0] };
       const o = P[p.type](p, det[k], fini, g + k);
       const sec = h("section", { class: "partie" + (p.type === "visionneuse" ? " partie-maquette" : "") }, p.titre ? h("h3", { class: "sous" }, p.titre) : null, p.consigne ? h("p", { class: "consigne-p" }, p.consigne) : null, o.el);
       if (cols && p.type === "visionneuse") cols.gauche.append(sec); else (cols ? cols.droite : zone).append(sec);
       return o;
     });
-    BROU = fini ? null : () => { etat.brou = etat.brou || {}; etat.brou[b.id] = det; sauver(); };
+    if (!fini) BROUS.set(b.id, () => { etat.brou = etat.brou || {}; etat.brou[b.id] = det; sauver(); }); else BROUS.delete(b.id);
     const pied = h("div", { class: "pied-bloc" });
     const suivant = () => { const s = blocs[courant + 1]; return !MODE_CC ? (courant + 1 < blocs.length - 1 ? "Activité suivante →" : "Mon certificat →") : s.type === "certificat" ? "Mon bilan →" : s.etape === b.etape ? "Suite de l'étape →" : "Étape suivante →"; };
     if (fini && MODE_CC) {
       if (res.max) pied.append(h("p", { class: "score " + (res.pts === res.max ? "ok" : "ko") }, res.pts === res.max ? "✓ Tout est juste." : "Les réponses en rouge sont à revoir."));
       if (res.max && !CORR && res.pts < res.max) pied.append(h("p", { class: "aide" }, "Corrigez-les : la bonne réponse s'affichera après votre 2e essai. Votre bilan de compétences est calculé sur votre 1er essai."));
-      pied.append(h("button", { class: "btn sec", onclick: () => { etat.brou = etat.brou || {}; etat.brou[b.id] = res.detail; delete etat.res[b.id]; sauver(); ouvrir(courant, false); } }, res.max && res.pts < res.max ? "✎ Corriger mes réponses" : "↺ Recommencer"),
-        h("button", { class: "btn", onclick: () => ouvrir(courant + 1) }, suivant()));
+      pied.append(h("button", { class: "btn sec", onclick: () => { etat.brou = etat.brou || {}; etat.brou[b.id] = res.detail; delete etat.res[b.id]; sauver(); refaire(); } }, res.max && res.pts < res.max ? "✎ Corriger mes réponses" : "↺ Recommencer"),
+        opt.partage ? null : h("button", { class: "btn", onclick: () => ouvrir(courant + 1) }, suivant()));
     } else if (fini) {
       const notees = (res.detailParts || []).map((x, k) => x[1] ? `${b.parties[k].titre ? court(b.parties[k].titre) : "Partie " + (k + 1)} : ${x[0]}/${x[1]}` : null).filter(Boolean);
       if (notees.length > 1) zone.append(h("p", { class: "detail-score" }, notees.join(" · ")));
@@ -511,7 +562,7 @@
       const prem = etat.prem[b.id];
       if (res.max && prem && (etat.essais[b.id] || 1) > 1) pied.append(h("p", { class: "aide" }, `Score retenu (1er essai) : ${prem.pts} / ${prem.max}`));
       if (res.max && !CORR && res.pts < res.max) pied.append(h("p", { class: "aide" }, "Les réponses en rouge sont fausses. Corrigez-les : la bonne réponse s'affichera seulement après votre 2e essai. Seul votre 1er essai compte dans votre certificat."));
-      pied.append(h("button", { class: "btn sec", onclick: () => { etat.brou = etat.brou || {}; etat.brou[b.id] = res.detail; delete etat.res[b.id]; sauver(); ouvrir(courant, false); } }, res.max && res.pts < res.max ? "✎ Corriger mes réponses" : "↺ Recommencer"),
+      pied.append(h("button", { class: "btn sec", onclick: () => { etat.brou = etat.brou || {}; etat.brou[b.id] = res.detail; delete etat.res[b.id]; sauver(); refaire(); } }, res.max && res.pts < res.max ? "✎ Corriger mes réponses" : "↺ Recommencer"),
         h("button", { class: "btn", onclick: () => ouvrir(courant + 1) }, courant + 1 < blocs.length - 1 ? "Activité suivante →" : "Mon certificat →"));
     } else {
       pied.append(h("button", { class: "btn", onclick: () => {
@@ -522,7 +573,7 @@
           textes: objs.map(o => o.texte ? o.texte() : null).filter(Boolean) };
         if (etat.brou) delete etat.brou[b.id];
         if (!etat.prem[b.id]) etat.prem[b.id] = JSON.parse(JSON.stringify({ pts: etat.res[b.id].pts, max: etat.res[b.id].max, detail: det, detailParts: etat.res[b.id].detailParts, projet: lireProjet() }));
-        sauver(); ouvrir(courant, false);
+        sauver(); refaire();
       } }, "Valider mes réponses"));
     }
     zone.append(pied);

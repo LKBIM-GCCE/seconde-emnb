@@ -3,12 +3,12 @@
  "sequence": "seq01",
  "seance": "s3",
  "titre": "Application croisée et résolution de problèmes",
- "intro": "Vous allez mobiliser tout ce que vous savez sur les acteurs et les phases pour analyser des dysfonctionnements, remettre un dossier dans l'ordre et construire le tableau de synthèse de la séquence.",
+ "intro": "Vous mobilisez tout ce que vous savez sur les acteurs et les phases pour analyser des dysfonctionnements, remettre un dossier dans l'ordre et construire le tableau de synthèse de la séquence. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "blocs": [
   {
    "id": "bugs",
    "type": "exercice",
-   "titre": "Activité 1 — Le bug sur le chantier",
+   "titre": "Le bug sur le chantier",
    "duree": "25 min",
    "consigne": "Sur le projet de la Maison des Tilleuls (projet fictif), 5 problèmes sont arrivés. Pour chacun : qui a agi trop tôt ou trop tard, quelle phase n'a pas été respectée, et quelle solution proposer ?",
    "parties": [
@@ -165,12 +165,14 @@
      ]
     }
    ],
-   "verbe": "Identifier"
+   "verbe": "Identifier",
+   "etape": 1,
+   "cc": "CC1.1.3"
   },
   {
    "id": "dossier",
    "type": "exercice",
-   "titre": "Activité 2 — Du besoin aux clés en main",
+   "titre": "Partie 1 — Du besoin aux clés en main",
    "duree": "45 min",
    "consigne": "Le dossier du projet est arrivé en désordre. Lisez les 4 documents, remettez-les dans l'ordre chronologique, puis indiquez pour chacun qui le produit et qui l'utilise.",
    "parties": [
@@ -302,12 +304,18 @@
      ]
     }
    ],
-   "verbe": "Ordonner"
+   "verbe": "Ordonner",
+   "etape": 2,
+   "cc": "CC1.1.1",
+   "attendu": [
+    "Les 4 documents sont dans l'ordre chronologique.",
+    "Pour chaque document, le producteur et l'utilisateur sont justes."
+   ]
   },
   {
    "id": "tableau",
    "type": "exercice",
-   "titre": "Activité 3 — Le grand tableau croisé acteurs × phases",
+   "titre": "Partie 2 — Le grand tableau croisé acteurs × phases",
    "duree": "50 min",
    "consigne": "Ce tableau devient votre fiche de synthèse de la séquence. Cochez les cases, puis retrouvez qui fait quoi à chaque étape.",
    "parties": [
@@ -384,9 +392,47 @@
        "reponse": "Entreprises"
       }
      ]
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "titre": "Faire valider l'activité complète par votre professeur",
+     "texte": "Montrez votre travail à votre professeur. S'il le valide, il tape son code : vous pourrez alors valider cette dernière partie."
     }
    ],
-   "verbe": "Compléter"
+   "verbe": "Compléter",
+   "etape": 2,
+   "cc": "CC1.1.3",
+   "attendu": [
+    "Le tableau acteurs × phases est complet.",
+    "Chaque tâche est reliée au bon acteur."
+   ]
   }
- ]
+ ],
+ "etapes": [
+  "Introduction",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Application croisée : acteurs et phases",
+  "situation": "Le dossier du projet de la Maison des Tilleuls est arrivé en désordre. Votre responsable vous demande de le remettre dans l'ordre et de construire le tableau qui résume qui fait quoi à chaque phase.",
+  "problematique": "Comment organiser le dossier d'un projet et savoir qui intervient à chaque phase ?",
+  "objectif": "À la fin de cette activité, vous serez capable de remettre les documents d'un projet dans l'ordre chronologique et de construire le tableau croisé acteurs × phases.",
+  "ressources": [
+   [
+    "Documents du projet de la Maison des Tilleuls",
+    "en ligne"
+   ],
+   [
+    "Cours des séances 1 et 2",
+    "en ligne"
+   ]
+  ],
+  "indicateurs": {
+   "CC1.1.1": "Les documents sont ordonnés et attribués au bon acteur.",
+   "CC1.1.3": "Le rôle de chaque partenaire est identifié à chaque phase."
+  },
+  "etape": 2
+ }
 }

@@ -3,19 +3,12 @@
  "sequence": "seq01",
  "seance": "s1",
  "titre": "Découvrir les acteurs de la construction",
- "intro": "Lisez les deux cours et faites les 3 activités. Chaque activité est corrigée tout de suite. À la fin, téléchargez votre certificat et transmettez-le à votre professeur.",
+ "intro": "Vous découvrez qui fait quoi dans un projet de construction et comment les acteurs sont liés entre eux. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "blocs": [
-  {
-   "id": "cours01",
-   "type": "cours",
-   "titre": "Cours 01 — Les acteurs de la construction",
-   "duree": "15 min",
-   "fichier": "seq01-s1-cours01.html"
-  },
   {
    "id": "td01",
    "type": "exercice",
-   "titre": "TD 01 — Qui suis-je ?",
+   "titre": "Qui suis-je ? — Identifier les acteurs",
    "duree": "25 min",
    "consigne": "Identifiez l'acteur qui parle, à partir des indices de chaque carte (et d'internet si besoin). Le secteur du bâtiment fait intervenir de nombreux acteurs aux rôles bien distincts.",
    "parties": [
@@ -88,12 +81,22 @@
      ]
     }
    ],
-   "verbe": "Identifier"
+   "verbe": "Identifier",
+   "etape": 1,
+   "cc": "CC1.1.1"
+  },
+  {
+   "id": "cours",
+   "type": "cours",
+   "titre": "Cours — Les acteurs et leurs liaisons",
+   "duree": "20 min",
+   "fichier": "seq01-s1-cours.html",
+   "etape": 2
   },
   {
    "id": "td02",
    "type": "exercice",
-   "titre": "TD 02 — Métiers et tâches dans la construction",
+   "titre": "Partie 1 — Relier les métiers et les tâches",
    "duree": "25 min",
    "consigne": "Le bâtiment regroupe des dizaines de métiers, chacun avec des tâches bien précises. Associez chaque métier à sa tâche principale, développez les sigles, puis projetez-vous.",
    "parties": [
@@ -267,19 +270,19 @@
      "min": 60
     }
    ],
-   "verbe": "Associer"
-  },
-  {
-   "id": "cours02",
-   "type": "cours",
-   "titre": "Cours 02 — Les liaisons entre acteurs",
-   "duree": "15 min",
-   "fichier": "seq01-s1-cours02.html"
+   "verbe": "Associer",
+   "etape": 3,
+   "cc": "CC1.1.1",
+   "attendu": [
+    "Chaque métier est relié à sa tâche principale.",
+    "Les sigles sont développés sans erreur.",
+    "Votre projection métier est rédigée en phrases complètes."
+   ]
   },
   {
    "id": "td03",
    "type": "exercice",
-   "titre": "TD 03 — Schéma des liaisons entre acteurs",
+   "titre": "Partie 2 — Schématiser les liaisons entre acteurs",
    "duree": "25 min",
    "consigne": "Les acteurs sont liés entre eux par des contrats ou par des relations de travail. Complétez le schéma, puis classez chaque lien.",
    "parties": [
@@ -446,9 +449,48 @@
      "question": "Indiquez la relation qui vous semble la plus importante pour la réussite d'un projet, puis expliquez pourquoi.",
      "min": 60,
      "exemple": "La relation MOA ↔ MOE est la plus déterminante : elle fixe le cadre de toute l'opération. C'est le maître d'œuvre qui conçoit, coordonne et validez les travaux pour le compte du client."
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "titre": "Faire valider l'activité complète par votre professeur",
+     "texte": "Montrez votre travail à votre professeur. S'il le valide, il tape son code : vous pourrez alors valider cette dernière partie."
     }
    ],
-   "verbe": "Compléter"
+   "verbe": "Compléter",
+   "etape": 3,
+   "cc": "CC1.1.1",
+   "attendu": [
+    "Le schéma est complet : chaque acteur est à sa place.",
+    "Chaque lien est classé : contractuel ou fonctionnel.",
+    "Votre justification utilise le vocabulaire du cours."
+   ]
   }
- ]
+ ],
+ "etapes": [
+  "Introduction",
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Les acteurs de la construction et leurs liaisons",
+  "situation": "Vous intégrez une entreprise du bâtiment. Votre tuteur vous demande de vous repérer parmi les acteurs d'un projet : qui fait quoi, et qui est lié à qui par un contrat ?",
+  "problematique": "Comment identifier le rôle de chaque acteur d'un projet de construction et les liens qui les unissent ?",
+  "objectif": "À la fin de cette activité, vous serez capable de relier un métier à sa tâche et à son acteur, et de distinguer les liens contractuels des liens fonctionnels entre les acteurs d'un projet.",
+  "ressources": [
+   [
+    "Cours — Les acteurs et leurs liaisons (étape 2)",
+    "en ligne"
+   ],
+   [
+    "Internet (recherche guidée si besoin)",
+    "web"
+   ]
+  ],
+  "indicateurs": {
+   "CC1.1.1": "Chaque acteur, métier et lien est correctement identifié et classé."
+  },
+  "etape": 3
+ }
 }

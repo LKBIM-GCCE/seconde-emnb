@@ -3,12 +3,12 @@
  "sequence": "seq01",
  "seance": "s4",
  "titre": "Jeu de rôle, transition numérique et évaluation",
- "intro": "Préparez votre intervention pour la « réunion de chantier », découvrez le rôle du BIM, puis passez l'évaluation finale de la séquence (QCM).",
+ "intro": "Vous préparez votre intervention pour la réunion de chantier, découvrez le rôle du BIM, puis passez l'évaluation de la séquence. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "blocs": [
   {
    "id": "role",
    "type": "exercice",
-   "titre": "Phase 1 — Le tour de table",
+   "titre": "Le tour de table — Jeu de rôle",
    "duree": "45 min",
    "consigne": "Scénario : en phase PRO, le maître d'ouvrage souhaite modifier l'emprise du bâtiment et ajouter une terrasse non prévue. Chaque groupe joue un acteur. Préparez votre réaction en suivant le modèle, puis présentez-la lors de la réunion de chantier animée par le professeur.",
    "parties": [
@@ -57,12 +57,14 @@
      "min": 120
     }
    ],
-   "verbe": "Préparer"
+   "verbe": "Préparer",
+   "etape": 1,
+   "cc": "CC1.1.3"
   },
   {
    "id": "bim",
    "type": "exercice",
-   "titre": "Phase 2 — Le passage de témoin : du plan 2D à la maquette 3D",
+   "titre": "Partie 1 — Du plan 2D à la maquette 3D",
    "duree": "30 min",
    "consigne": "Le professeur vous montre le même projet en plans PDF puis dans la visionneuse 3D du site. Répondez aux questions.",
    "parties": [
@@ -100,12 +102,18 @@
      "exemple": "Le BIM sert à éviter que les acteurs se parlent dans le vide et à sécuriser le passage de témoin entre les études (la tête) et le chantier (les mains)."
     }
    ],
-   "verbe": "Comparer"
+   "verbe": "Comparer",
+   "etape": 2,
+   "cc": "CC1.1.1",
+   "attendu": [
+    "Les affirmations sur le BIM sont justes.",
+    "Le passage de témoin conception → réalisation est expliqué."
+   ]
   },
   {
    "id": "qcm",
    "type": "exercice",
-   "titre": "Phase 3 — Évaluation sommative (QCM)",
+   "titre": "Partie 2 — Évaluation de la séquence (QCM individuel)",
    "duree": "20 min",
    "consigne": "Travail individuel, sans vos notes. 15 questions : reconnaissance des acteurs, chronologie des phases et cas pratiques.",
    "parties": [
@@ -265,12 +273,18 @@
      ]
     }
    ],
-   "verbe": "Répondre"
+   "verbe": "Répondre",
+   "etape": 2,
+   "cc": "CC1.1.3",
+   "attendu": [
+    "Travail individuel, sans vos notes.",
+    "Réponses justes sur les acteurs, les phases et les cas pratiques."
+   ]
   },
   {
    "id": "bilan",
    "type": "exercice",
-   "titre": "Phase 4 — Bilan de la séquence",
+   "titre": "Bilan — Ce que je retiens de la séquence",
    "duree": "10 min",
    "parties": [
     {
@@ -279,7 +293,35 @@
      "min": 50
     }
    ],
-   "verbe": "Expliquer"
+   "verbe": "Expliquer",
+   "etape": 3,
+   "cc": "CC1.1.3"
   }
- ]
+ ],
+ "etapes": [
+  "Introduction",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Transition numérique et évaluation de la séquence",
+  "situation": "Après la réunion de chantier, l'équipe découvre la maquette numérique du projet. Vous montrez que vous savez qui fait quoi, à quel moment, et à quoi sert le BIM.",
+  "problematique": "Comment la maquette numérique facilite-t-elle le passage de témoin entre les acteurs ?",
+  "objectif": "À la fin de cette activité, vous serez capable d'expliquer l'intérêt du BIM entre conception et réalisation, et de valider vos connaissances sur les acteurs et les phases.",
+  "ressources": [
+   [
+    "Plans PDF et visionneuse 3D du site",
+    "PDF / IFC"
+   ],
+   [
+    "Cours de la séquence",
+    "en ligne"
+   ]
+  ],
+  "indicateurs": {
+   "CC1.1.1": "Le rôle du BIM entre conception et réalisation est compris.",
+   "CC1.1.3": "Les acteurs, leurs missions et leurs phases sont reconnus."
+  },
+  "etape": 2
+ }
 }

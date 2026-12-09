@@ -3,19 +3,12 @@
  "sequence": "seq01",
  "seance": "s2",
  "titre": "Les phases de l'acte de construire",
- "intro": "Travaillez dans l'ordre : lisez le cours, puis faites les 4 activités. Chaque activité est corrigée tout de suite. À la fin, téléchargez votre certificat et transmettez-le à votre professeur.",
+ "intro": "Vous découvrez les phases d'un projet de construction, de l'idée à la réception. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "blocs": [
-  {
-   "id": "cours",
-   "type": "cours",
-   "titre": "Cours 03 — Les phases d'un projet",
-   "duree": "15 min",
-   "fichier": "seq01-s2-cours.html"
-  },
   {
    "id": "td04",
    "type": "exercice",
-   "titre": "TD 04 — Remettre les phases dans l'ordre",
+   "titre": "Remettre les phases dans l'ordre",
    "duree": "25 min",
    "consigne": "Lisez chaque carte, puis cliquez sur les cartes dans l'ordre chronologique du projet, de la première à la dernière phase. Pour corriger une erreur avant de valider, cliquez sur une case de la frise pour la vider.",
    "parties": [
@@ -65,12 +58,22 @@
      ]
     }
    ],
-   "verbe": "Ordonner"
+   "verbe": "Ordonner",
+   "etape": 1,
+   "cc": "CC1.1.1"
+  },
+  {
+   "id": "cours",
+   "type": "cours",
+   "titre": "Cours 03 — Les phases d'un projet",
+   "duree": "15 min",
+   "fichier": "seq01-s2-cours.html",
+   "etape": 2
   },
   {
    "id": "td05",
    "type": "exercice",
-   "titre": "TD 05 — À quelle phase sommes-nous ?",
+   "titre": "Partie 1 — Identifier la phase à partir d'indices",
    "duree": "20 min",
    "consigne": "Pour chaque dossier, lisez les 3 indices, choisissez la phase correspondante et cliquez sur l'indice le plus déterminant (celui qui vous permet d'être sûr).",
    "parties": [
@@ -204,12 +207,18 @@
      ]
     }
    ],
-   "verbe": "Identifier"
+   "verbe": "Identifier",
+   "etape": 3,
+   "cc": "CC1.1.1",
+   "attendu": [
+    "La phase de chaque dossier est juste.",
+    "L'indice le plus déterminant est choisi."
+   ]
   },
   {
    "id": "td06",
    "type": "exercice",
-   "titre": "TD 06 — Croiser acteurs et phases",
+   "titre": "Partie 2 — Croiser acteurs et phases",
    "duree": "20 min",
    "consigne": "Le chef de projet vous demande de récapituler qui intervient à chaque phase, afin que l'équipe sache à qui s'adresser à chaque étape.",
    "parties": [
@@ -349,12 +358,18 @@
      ]
     }
    ],
-   "verbe": "Compléter"
+   "verbe": "Compléter",
+   "etape": 3,
+   "cc": "CC1.1.3",
+   "attendu": [
+    "Chaque acteur est placé dans les bonnes phases.",
+    "Les affirmations vrai/faux sont justes."
+   ]
   },
   {
    "id": "quiz",
    "type": "exercice",
-   "titre": "Quiz formatif — 12 questions",
+   "titre": "Partie 3 — Vérifier ses acquis (quiz)",
    "duree": "15 min",
    "consigne": "Répondez seul, sans le cours. Pas de note : c'est pour savoir où vous en êtes.",
    "parties": [
@@ -494,9 +509,47 @@
        "explication": "Faisabilité, Programme, ESQ/APS, APD/PRO, DCE/ACT, EXE, AOR, Réception."
       }
      ]
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "titre": "Faire valider l'activité complète par votre professeur",
+     "texte": "Montrez votre travail à votre professeur. S'il le valide, il tape son code : vous pourrez alors valider cette dernière partie."
     }
    ],
-   "verbe": "Répondre"
+   "verbe": "Répondre",
+   "etape": 3,
+   "cc": "CC1.1.1",
+   "attendu": [
+    "Réponses données seul, sans le cours."
+   ]
   }
- ]
+ ],
+ "etapes": [
+  "Lancement",
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Les phases de l'acte de construire",
+  "situation": "Le chef de projet doit expliquer à l'équipe à quel moment chacun intervient. Il vous demande d'identifier la phase d'avancement de plusieurs dossiers et de récapituler qui intervient à chaque phase.",
+  "problematique": "Comment reconnaître la phase d'un projet et savoir à qui s'adresser à chaque étape ?",
+  "objectif": "À la fin de cette activité, vous serez capable d'identifier une phase de la loi MOP à partir d'indices de chantier et de relier chaque acteur aux phases où il intervient.",
+  "ressources": [
+   [
+    "Cours — Les phases d'un projet (étape 2)",
+    "en ligne"
+   ],
+   [
+    "Frise des phases (étape 1)",
+    "en ligne"
+   ]
+  ],
+  "indicateurs": {
+   "CC1.1.1": "La phase de chaque situation est identifiée et justifiée par un indice.",
+   "CC1.1.3": "Chaque partenaire est associé aux phases où il intervient."
+  },
+  "etape": 3
+ }
 }

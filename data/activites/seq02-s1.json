@@ -3,12 +3,12 @@
  "sequence": "seq02",
  "seance": "s1",
  "titre": "Découverte du dossier : plan de situation et plan de masse",
- "intro": "Vous êtes assistant(e) en architecture et vous recevez le dossier de la Villa Camacho. Avant toute lecture technique, vous devez classer les plans et vous repérer géographiquement.",
+ "intro": "Vous êtes assistant(e) en architecture et vous recevez le dossier de la Villa Camacho. Vous classez les plans, puis vous vous repérez sur le plan de situation et le plan de masse. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "blocs": [
   {
    "id": "classer",
    "type": "exercice",
-   "titre": "Activité 1 — Classer le dossier",
+   "titre": "Classer le dossier",
    "duree": "25 min",
    "consigne": "Voici les 8 documents du dossier (noms lus dans les cartouches). Classez chacun dans son type de pièce graphique.",
    "parties": [
@@ -93,19 +93,22 @@
      ]
     }
    ],
-   "verbe": "Classer"
+   "verbe": "Classer",
+   "etape": 1,
+   "cc": "CC4.1.1"
   },
   {
    "id": "cours",
    "type": "cours",
    "titre": "Cours — Le dossier graphique",
    "duree": "10 min",
-   "fichier": "seq02-s1-cours.html"
+   "fichier": "seq02-s1-cours.html",
+   "etape": 2
   },
   {
    "id": "situation",
    "type": "exercice",
-   "titre": "Activité 2 — Le plan de situation",
+   "titre": "Partie 1 — Lire le plan de situation",
    "duree": "25 min",
    "consigne": "Observez attentivement le plan de situation de la Villa Camacho (cliquez sur « Agrandir » pour le voir en grand), puis répondez.",
    "parties": [
@@ -228,12 +231,19 @@
      "exemple": "Le plan de situation sert à localiser le terrain dans la commune : il montre le quartier, les routes et les accès."
     }
    ],
-   "verbe": "Localiser"
+   "verbe": "Localiser",
+   "etape": 3,
+   "cc": "CC1.2.1",
+   "attendu": [
+    "Le terrain est localisé.",
+    "Les informations relevées sont justes.",
+    "La réponse rédigée cite le plan."
+   ]
   },
   {
    "id": "masse",
    "type": "exercice",
-   "titre": "Activité 3 — Le plan de masse",
+   "titre": "Partie 2 — Lire le plan de masse",
    "duree": "25 min",
    "consigne": "Observez le plan de masse : l'orientation, la parcelle, les courbes de niveau et les réseaux.",
    "parties": [
@@ -371,9 +381,53 @@
      "question": "Nommez un élément présent sur le plan de masse et absent du plan de situation.",
      "min": 20,
      "exemple": "Les limites de la parcelle, les réseaux, les courbes de niveau ou l'emprise exacte de la maison."
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "titre": "Faire valider l'activité complète par votre professeur",
+     "texte": "Montrez votre travail à votre professeur. S'il le valide, il tape son code : vous pourrez alors valider cette dernière partie."
     }
    ],
-   "verbe": "Identifier"
+   "verbe": "Identifier",
+   "etape": 3,
+   "cc": "CC2.1.1",
+   "attendu": [
+    "L'orientation et la parcelle sont lues correctement.",
+    "Les valeurs relevées sont justes, avec leur unité."
+   ]
   }
- ]
+ ],
+ "etapes": [
+  "Lancement",
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Découverte du dossier : plan de situation et plan de masse",
+  "situation": "Assistant(e) en architecture, vous recevez le dossier de la Villa Camacho. Avant toute lecture technique, vous devez vous repérer : où est le terrain et comment le bâtiment s'implante-t-il sur la parcelle ?",
+  "problematique": "Comment situer un projet et lire son implantation à partir du plan de situation et du plan de masse ?",
+  "objectif": "À la fin de cette activité, vous serez capable de localiser un terrain sur un plan de situation et de lire un plan de masse : orientation, parcelle, courbes de niveau et réseaux.",
+  "ressources": [
+   [
+    "Plan de situation de la Villa Camacho",
+    "PDF / image"
+   ],
+   [
+    "Plan de masse de la Villa Camacho",
+    "PDF / image"
+   ],
+   [
+    "Cours — Le dossier graphique (étape 2)",
+    "en ligne"
+   ]
+  ],
+  "indicateurs": {
+   "CC1.2.1": "Les informations du plan de situation sont trouvées et justes.",
+   "CC2.1.1": "Le plan de masse est lu correctement (orientation, parcelle, réseaux).",
+   "CC4.1.1": "Chaque document est classé dans le bon type de pièce graphique."
+  },
+  "etape": 3
+ }
 }

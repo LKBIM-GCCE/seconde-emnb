@@ -27,7 +27,7 @@ for a in ACTS.values():
     if not sy or any(b["id"] == "synthese" for b in a["blocs"]):
         continue
     a["blocs"].append({
-        "id": "synthese", "type": "exercice", "titre": "Synthèse de la séance", "duree": "10 min", "verbe": "Résumer", **({"etape": 5} if a.get("etapes") else {}),
+        "id": "synthese", "type": "exercice", "titre": "Synthèse de la séance", "duree": "10 min", "verbe": "Résumer", **({"etape": a["etapes"].index("Synthèse") + 1} if a.get("etapes") and "Synthèse" in a["etapes"] else {}),
         "consigne": "Non notée. Vous construisez vous-même la synthèse de la séance, en 3 temps, au rythme de votre professeur.",
         "parties": [
             {"type": "carte", "titre": "1. Carte mentale · 4 min — Construire la carte mentale de la séance",
@@ -140,10 +140,10 @@ GROUPES = {
     "CC3.6": "Effectuer des estimations, des calculs", "CC3.7": "Prévoir les moyens adaptés aux besoins",
     "CC4.1": "Ordonnancer et actualiser un dossier", "CC4.2": "Vérifier les matériels et la conformité des ouvrages",
 }
-NIVEAUX = [("NA", "Non acquis", "Je n'y arrive pas encore : on reprend ensemble.", "na"),
-           ("ECA", "En cours d'acquisition", "J'y arrive avec de l'aide ou je fais encore des erreurs.", "eca"),
-           ("A", "Acquis", "Je le fais seul(e), de façon juste et fiable.", "a"),
-           ("M", "Maîtrisé", "Je le fais seul(e), rapidement, et je sais l'expliquer aux autres.", "m")]
+NIVEAUX = [("< 25 %", "Aucune maîtrise", "Je n'y arrive pas encore : on reprend ensemble.", "na"),
+           ("< 50 %", "Peu de maîtrise", "J'y arrive avec de l'aide ou je fais encore beaucoup d'erreurs.", "eca"),
+           ("< 75 %", "Maîtrise partielle", "Je le fais seul(e), avec encore quelques erreurs.", "a"),
+           ("≥ 75 %", "Maîtrise totale", "Je le fais seul(e), de façon juste et fiable.", "m")]
 
 
 def puce_fam(code):
@@ -294,7 +294,7 @@ def page_seance(s, i):
     if act:
         nb = sum(1 for b in act["blocs"] if b["type"] != "cours")
         cta = f'''<a class="cta-seance" href="{x["id"]}-en-ligne.html"><span class="cta-play" aria-hidden="true">▶</span>
-<span><b>Faire la séance en ligne</b><small>{nb} activités corrigées tout de suite, puis votre certificat de fin de séance</small></span>
+<span><b>Faire la séance en ligne</b><small>{len(act.get("etapes") or []) or nb} étapes corrigées tout de suite (sans note), puis votre bilan de compétences</small></span>
 <span class="pas-etat" data-act="{act["id"]}" data-nb="{nb}"></span></a>'''
     prec = s["seances"][i - 1] if i > 0 else None
     suiv = s["seances"][i + 1] if i + 1 < len(s["seances"]) else None
@@ -369,9 +369,9 @@ def page_competences():
 
 <section class="bloc">
   <h2>Comment je suis évalué(e) ?</h2>
-  <p>Pour chaque compétence, votre professeur note votre niveau sur une grille de suivi :</p>
+  <p>Pas de note sur les activités en ligne : chaque question est rattachée à une compétence. À la fin de chaque séance, votre <b>bilan</b> indique votre niveau de maîtrise de chaque compétence, d'après votre 1er essai :</p>
   <ul class="niveaux">{niveaux}</ul>
-  <p class="aide">Les certificats des séances en ligne montrent votre travail ; la note vient de la grille, du travail rendu et de l'oral.</p>
+  <p class="aide">Les productions à rendre (captures, rédactions, oral) sont évaluées par votre professeur. Pour une évaluation sommative, la note vient de sa grille.</p>
 </section>
 
 <section class="bloc tableau">
@@ -389,7 +389,7 @@ NOTES = ("ordre", "indices", "associer", "grille", "vraifaux", "qcm", "saisie", 
 def competences_seance(a):
     """Compétences rattachées aux questions de la séance (champ cc du bloc ou de la partie), dans l'ordre du référentiel."""
     COMP = json.loads((RACINE / "data" / "progression.json").read_text(encoding="utf-8"))["competences"]
-    vus = {p.get("cc") or b.get("cc") for b in a["blocs"] for p in b.get("parties", []) if p["type"] in NOTES} - {None}
+    vus = {p.get("cc") or b.get("cc") for b in a["blocs"] for p in b.get("parties", []) if p["type"] in NOTES or (p["type"] == "tableau" and p.get("reponses"))} - {None}
     lib = lambda c: COMP[c]["libelle"] if isinstance(COMP.get(c), dict) else COMP.get(c, c)
     cle = lambda c: [int(x) for x in c[2:].split(".")]
     return [{"code": c, "nom": lib(c)} for c in sorted(vus, key=cle)]
@@ -424,7 +424,7 @@ def page_en_ligne(s, i, a):
 
 def page_verifier():
     contenu = '''
-<section class="titre-seance"><h1>Vérifier un certificat</h1><p class="chapo">Page réservée à l'enseignant : recopiez les informations lues sur le certificat.</p></section>
+<section class="titre-seance"><h1>Vérifier un bilan</h1><p class="chapo">Page réservée à l'enseignant : recopiez les informations lues sur le bilan de l'élève (ou son certificat).</p></section>
 <section class="bloc"><form id="v" class="verif">
 <label>Séance <select name="act">ACTS_OPTIONS</select></label>
 <label>Nom tel qu'écrit <input name="nom" required></label>
@@ -444,7 +444,7 @@ sel.onchange=champs;champs();
 document.getElementById("v").onsubmit=ev=>{ev.preventDefault();const f=new FormData(ev.target);const act=f.get("act");const L=IDS[act];
 const sc=(f.get("sc")||"").trim().split(/\\s+/);const ligne=Array.isArray(L)?L.map((id,k)=>id+":"+(sc[k]||"")).join(";"):L.cc.map(c=>c+":"+f.get("cc-"+c)).join(";");
 const ok=code(act+"|"+f.get("nom").trim()+"|"+ligne+"|"+f.get("date").trim())===f.get("code").trim().toUpperCase();
-const r=document.getElementById("vr");r.textContent=ok?"✔ Certificat authentique":"✘ Le code ne correspond pas : certificat modifié ou mal recopié";r.className="score "+(ok?"ok":"ko");};
+const r=document.getElementById("vr");r.textContent=ok?"✔ Bilan authentique":"✘ Le code ne correspond pas : bilan modifié ou mal recopié";r.className="score "+(ok?"ok":"ko");};
 </script>'''
     opts = "".join(f'<option value="{e(a["id"])}">{e(a["id"])} — {e(a["titre"])}</option>' for a in ACTS.values())
     ids = {a["id"]: ids_verif(a) for a in ACTS.values()}

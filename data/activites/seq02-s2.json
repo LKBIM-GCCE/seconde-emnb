@@ -3,7 +3,7 @@
  "sequence": "seq02",
  "seance": "s2",
  "titre": "Plans de niveaux et façades",
- "intro": "Le chef de projet vous demande de vérifier les plans de la Villa Camacho : nom des pièces, murs, dimensions, ouvertures, puis lecture des 4 façades.",
+ "intro": "Le chef de projet vous demande de vérifier les plans de la Villa Camacho : nom des pièces, murs, dimensions, ouvertures, puis lecture des 4 façades. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "blocs": [
   {
    "id": "defi",
@@ -52,12 +52,22 @@
      ]
     }
    ],
-   "verbe": "Localiser"
+   "verbe": "Localiser",
+   "etape": 1,
+   "cc": "CC2.1.1"
+  },
+  {
+   "id": "cours",
+   "type": "cours",
+   "titre": "Cours — Plans de niveaux et façades",
+   "duree": "10 min",
+   "fichier": "seq02-s2-cours.html",
+   "etape": 2
   },
   {
    "id": "niveaux",
    "type": "exercice",
-   "titre": "Activité A — Lire les plans de niveaux",
+   "titre": "Partie 1 — Lire les plans de niveaux",
    "duree": "25 min",
    "consigne": "Sur les plans ci-dessous, les noms des pièces ont été effacés. Retrouvez chaque pièce repérée par un numéro, puis lisez les informations du plan.",
    "parties": [
@@ -315,19 +325,18 @@
      ]
     }
    ],
-   "verbe": "Identifier"
-  },
-  {
-   "id": "cours",
-   "type": "cours",
-   "titre": "Cours — Plans de niveaux et façades",
-   "duree": "10 min",
-   "fichier": "seq02-s2-cours.html"
+   "verbe": "Identifier",
+   "etape": 3,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Chaque pièce numérotée est retrouvée.",
+    "Les dimensions sont lues avec leur unité."
+   ]
   },
   {
    "id": "facades",
    "type": "exercice",
-   "titre": "Activité B — Lire les façades",
+   "titre": "Partie 2 — Lire les façades",
    "duree": "20 min",
    "consigne": "Observez les 4 façades de la Villa Camacho, puis faites le lien avec le plan du RDC.",
    "parties": [
@@ -433,9 +442,53 @@
      "question": "Expliquez à quelqu'un qui n'a jamais vu de plans la différence entre un plan RDC et une façade.",
      "min": 60,
      "exemple": "Le plan RDC est une vue de dessus du bâtiment coupé à 1 m : il montre les pièces. La façade est une vue de l'extérieur : elle montre les ouvertures, les matériaux et les hauteurs."
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "titre": "Faire valider l'activité complète par votre professeur",
+     "texte": "Montrez votre travail à votre professeur. S'il le valide, il tape son code : vous pourrez alors valider cette dernière partie."
     }
    ],
-   "verbe": "Relier"
+   "verbe": "Relier",
+   "etape": 3,
+   "cc": "CC2.1.2",
+   "attendu": [
+    "Chaque façade est orientée et reliée au plan du RDC.",
+    "Votre réponse rédigée justifie vos repérages."
+   ]
   }
- ]
+ ],
+ "etapes": [
+  "Lancement",
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Plans de niveaux et façades",
+  "situation": "Le chef de projet vous demande de vérifier les plans de la Villa Camacho : nom des pièces, murs, dimensions, ouvertures, puis lecture des 4 façades.",
+  "problematique": "Comment lire un plan de niveau et une façade pour retrouver l'organisation et les dimensions d'un bâtiment ?",
+  "objectif": "À la fin de cette activité, vous serez capable de nommer les pièces d'un plan, de lire une cote et de relier chaque façade au plan du rez-de-chaussée.",
+  "ressources": [
+   [
+    "Plans RDC et Étage de la Villa Camacho",
+    "PDF / image"
+   ],
+   [
+    "Façades 1 à 4",
+    "PDF / image"
+   ],
+   [
+    "Cours — Plans de niveaux et façades (étape 2)",
+    "en ligne"
+   ]
+  ],
+  "indicateurs": {
+   "CC2.1.1": "Les pièces et espaces du plan sont identifiés.",
+   "CC2.1.2": "Les façades sont lues et reliées au plan (ouvertures, matériaux).",
+   "CC2.2.1": "Les dimensions nécessaires sont trouvées sur le plan."
+  },
+  "etape": 3
+ }
 }

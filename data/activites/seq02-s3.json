@@ -3,19 +3,20 @@
  "sequence": "seq02",
  "seance": "s3",
  "titre": "Les coupes et les échelles",
- "intro": "Comment connaît-on la hauteur d'un bâtiment ? Vous allez lire les coupes de la Villa Camacho, relever les hauteurs, puis apprendre à utiliser les échelles.",
+ "intro": "Comment connaît-on la hauteur d'un bâtiment ? Vous lisez les coupes de la Villa Camacho, relevez les hauteurs, puis apprenez à utiliser les échelles. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "blocs": [
   {
    "id": "cours",
    "type": "cours",
    "titre": "Cours — Coupes et échelles",
    "duree": "15 min",
-   "fichier": "seq02-s3-cours.html"
+   "fichier": "seq02-s3-cours.html",
+   "etape": 1
   },
   {
    "id": "traits",
    "type": "exercice",
-   "titre": "Activité 1 — Les traits de coupe",
+   "titre": "Partie 1 — Localiser les traits de coupe",
    "duree": "15 min",
    "consigne": "Localisez sur les plans les traits de coupe A-A et B-B.",
    "parties": [
@@ -91,12 +92,18 @@
      "exemple": "Ils indiquent où le bâtiment est coupé et dans quel sens on regarde la coupe."
     }
    ],
-   "verbe": "Localiser"
+   "verbe": "Localiser",
+   "etape": 2,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Les traits de coupe A-A et B-B sont localisés.",
+    "Le sens de lecture est expliqué."
+   ]
   },
   {
    "id": "coupeA",
    "type": "exercice",
-   "titre": "Activité 2 — Lire la coupe A-A",
+   "titre": "Partie 2 — Lire la coupe A-A",
    "duree": "20 min",
    "consigne": "Identifiez chaque élément repéré sur la coupe A-A.",
    "parties": [
@@ -174,12 +181,17 @@
      ]
     }
    ],
-   "verbe": "Identifier"
+   "verbe": "Identifier",
+   "etape": 2,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Chaque élément repéré sur la coupe est identifié."
+   ]
   },
   {
    "id": "hauteurs",
    "type": "exercice",
-   "titre": "Activité 3 — Relever les hauteurs",
+   "titre": "Partie 3 — Relever les hauteurs",
    "duree": "20 min",
    "consigne": "Relevez les cotes de hauteur sur la coupe A-A. Les cotes sont en centimètres : convertissez les valeurs en mètres.",
    "parties": [
@@ -260,12 +272,17 @@
      ]
     }
    ],
-   "verbe": "Relever"
+   "verbe": "Relever",
+   "etape": 2,
+   "cc": "CC3.2.1",
+   "attendu": [
+    "Les cotes sont relevées et converties en mètres."
+   ]
   },
   {
    "id": "echelles",
    "type": "exercice",
-   "titre": "Activité 4 — Les échelles",
+   "titre": "Partie 4 — Utiliser les échelles",
    "duree": "20 min",
    "consigne": "Associez chaque plan à son échelle habituelle, puis calculez. Rappel : mesure réelle = mesure plan × dénominateur ; mesure plan = mesure réelle ÷ dénominateur.",
    "parties": [
@@ -356,9 +373,51 @@
        "explication": "7,5 × 50 = 375 mm = 0,375 m : l'épaisseur du mur en brique monomur."
       }
      ]
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "titre": "Faire valider l'activité complète par votre professeur",
+     "texte": "Montrez votre travail à votre professeur. S'il le valide, il tape son code : vous pourrez alors valider cette dernière partie."
     }
    ],
-   "verbe": "Calculer"
+   "verbe": "Calculer",
+   "etape": 2,
+   "cc": "CC3.2.1",
+   "attendu": [
+    "Chaque plan est associé à son échelle.",
+    "Les calculs sont justes, avec l'unité."
+   ]
   }
- ]
+ ],
+ "etapes": [
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Les coupes et les échelles",
+  "situation": "Pour préparer le métré, le bureau d'études a besoin des hauteurs de la Villa Camacho. Vous lisez les coupes, relevez les hauteurs et vérifiez les mesures avec les échelles.",
+  "problematique": "Comment connaître les hauteurs d'un bâtiment et retrouver une mesure réelle à partir d'un plan ?",
+  "objectif": "À la fin de cette activité, vous serez capable de relier un trait de coupe à sa coupe, de lire des cotes de hauteur et de calculer une mesure réelle avec l'échelle.",
+  "ressources": [
+   [
+    "Plans et coupes A-A, B-B, C-C de la Villa Camacho",
+    "PDF / image"
+   ],
+   [
+    "Cours — Coupes et échelles (étape 1)",
+    "en ligne"
+   ],
+   [
+    "Règle Kutch",
+    "matériel"
+   ]
+  ],
+  "indicateurs": {
+   "CC2.2.1": "Les informations des coupes sont identifiées et lues correctement.",
+   "CC3.2.1": "Les mesures sont relevées, converties et calculées sans erreur."
+  },
+  "etape": 2
+ }
 }

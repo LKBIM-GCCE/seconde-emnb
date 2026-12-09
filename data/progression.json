@@ -57,7 +57,7 @@
      "competences": [
       "CC1.1.1"
      ],
-     "evaluation": "Formative",
+     "evaluation": "Formative par compétences (sans note) : bilan CC1.1.1",
      "objectifs": [
       "Découvrir les acteurs d'un projet à partir de leurs indices métier",
       "Relier chaque métier à son acteur",
@@ -110,62 +110,43 @@
      "id": "s1",
      "deroule": [
       {
-       "temps": "10 min",
-       "etape": "Mobiliser les représentations initiales des élèves sur les métiers du bâtiment",
+       "temps": "25 min",
+       "etape": "1. Introduction",
        "eleves": [
-        "Observer 3 photos de chantiers variés projetées.",
-        "Répondre oralement à la question : « Qui travaille sur ce projet ? »"
+        "Qui suis-je ? — Identifier les acteurs"
        ]
       },
       {
        "temps": "20 min",
-       "etape": "Découvrir les acteurs d'un projet de construction à travers leurs indices métier",
+       "etape": "2. Cours",
        "eleves": [
-        "En groupe et en vous aidant d'internet et de vos connaissances, retrouver les acteurs de constructions qui correspondent au cartes donnée."
+        "Cours — Les acteurs et leurs liaisons"
        ]
       },
       {
-       "temps": "15 min",
-       "etape": "Mémoriser les rôles et les relations entre acteurs",
+       "temps": "50 min",
+       "etape": "3. Activité complète",
        "eleves": [
-        "Écouter le mini-cours.",
-        "Prendre des notes pour la suite des activités."
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Comprendre les missions de chaque acteur et les métiers associés",
-       "eleves": [
-        "Relier chaque métier (architecte, ingénieur structure,",
-        "économiste…) à son acteur dans le projet.",
-        "« Et vous, vous voulez exercer quel métier ? »"
-       ]
-      },
-      {
-       "temps": "15 min",
-       "etape": "Comprendre les liaisons contractuelles et fonctionnelles entre acteurs",
-       "eleves": [
-        "Écouter le cours afin de comprendre les liaisons entre les différents acteurs."
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Restituer les liaisons entre acteurs à partir du cours",
-       "eleves": [
-        "Compléter le schéma vierge des liaisons :",
-        "— placer les acteurs dans les cases",
-        "— tracer les flèches",
-        "— indiquer la nature du lien (contractuel / fonctionnel)",
-        "Comparer avec le voisin."
+        "Partie 1 : Relier les métiers et les tâches",
+        "Partie 2 : Schématiser les liaisons entre acteurs",
+        "Faire valider l'activité complète par le professeur (code)"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Synthèse élèves",
+       "etape": "4. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Les acteurs d'un projet » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "5. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC1.1.1 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ]
@@ -177,7 +158,7 @@
       "CC1.1.1",
       "CC1.1.3"
      ],
-     "evaluation": "Formative (quiz 12 questions)",
+     "evaluation": "Formative par compétences (sans note) : bilan CC1.1.1, CC1.1.3",
      "objectifs": [
       "Ordonner les phases d'un projet selon la loi MOP",
       "Identifier une phase à partir d'indices de chantier",
@@ -224,56 +205,43 @@
      "deroule": [
       {
        "temps": "25 min",
-       "etape": "Ordonner les 8 phases d'un projet selon la loi MOP",
+       "etape": "1. Lancement",
        "eleves": [
-        "Par groupe, classer les 8 cartes-phases dans l'ordre chronologique.",
-        "Compléter la frise élève (8 cases vides).",
-        "Comparer avec les autres groupes."
+        "Remettre les phases dans l'ordre"
        ]
       },
       {
        "temps": "15 min",
-       "etape": "Comprendre le contenu et les enjeux des phases",
+       "etape": "2. Cours",
        "eleves": [
-        "Écouter le mini-cours.",
-        "Compléter la légende de la frise",
-        "(couleurs, noms, documents produits)."
+        "Cours 03 — Les phases d'un projet"
        ]
       },
       {
-       "temps": "20 min",
-       "etape": "Identifier une phase à partir d'indices de chantier",
+       "temps": "55 min",
+       "etape": "3. Activité complète",
        "eleves": [
-        "Travail individuel :",
-        "Lire les 3 indices de chaque dossier.",
-        "Identifier la phase correspondante et noter son nom.",
-        "Souligner l'indice le plus déterminant.",
-        "Reporter les 8 phases dans le bon ordre sur la frise vierge au verso."
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Croiser acteurs et phases : qui intervient à quel moment ?",
-       "eleves": [
-        "Recevoir la fiche avec les acteurs et les phases de la construction. Relier les bons acteurs avec les bonnes phases et les bonnes missions."
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Évaluer les acquis de la séance de manière formative",
-       "eleves": [
-        "Répondre individuellement à 12 questions",
-        "(acteurs + phases).",
-        "Self-correction à l'annonce des réponses."
+        "Partie 1 : Identifier la phase à partir d'indices",
+        "Partie 2 : Croiser acteurs et phases",
+        "Partie 3 : Vérifier ses acquis (quiz)",
+        "Faire valider l'activité complète par le professeur (code)"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Synthèse élèves",
+       "etape": "4. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Les phases d'un projet » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "5. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC1.1.1, CC1.1.3 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ]
@@ -285,7 +253,7 @@
       "CC1.1.1",
       "CC1.1.3"
      ],
-     "evaluation": "Formative",
+     "evaluation": "Formative par compétences (sans note) : bilan CC1.1.1, CC1.1.3",
      "objectifs": [
       "Mobiliser acteurs et phases face à un dysfonctionnement de chantier",
       "Remettre les documents d'un projet dans l'ordre chronologique",
@@ -295,70 +263,36 @@
      "id": "s3",
      "deroule": [
       {
-       "temps": "5 min",
-       "etape": "Lancement et consignes",
-       "eleves": [
-        "Lecture individuelle de la carte reçue.",
-        "Echange rapide au sein du groupe."
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Travail en groupe",
-       "eleves": [
-        "Discussion, argumentation en groupe.",
-        "Rédaction d'une réponse courte (3-4 lignes).",
-        "Désignation d'un porte-parole."
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Restitution commune",
-       "eleves": [
-        "Écoutez les autres groupes.",
-        "Peut réagir / compléter.",
-        "Notez les corrections sur sa fiche."
-       ]
-      },
-      {
-       "temps": "5 min",
-       "etape": "Présentation du dossier",
-       "eleves": [
-        "Reçoit le dossier, prend connaissance rapide des 4 documents."
-       ]
-      },
-      {
        "temps": "20 min",
-       "etape": "Tri et chronologie",
+       "etape": "1. Introduction",
        "eleves": [
-        "Tri des documents.",
-        "Complétion d'un tableau de positionnement (feuille guide)."
+        "Le bug sur le chantier"
        ]
       },
       {
-       "temps": "20 min",
-       "etape": "Mise en perspective métier",
+       "temps": "75 min",
+       "etape": "2. Activité complète",
        "eleves": [
-        "Complétez la fiche de synthèse documentaire.",
-        "Préparez la restitution orale du groupe."
-       ]
-      },
-      {
-       "temps": "30 min",
-       "etape": "Co-construction du tableau",
-       "eleves": [
-        "Répond aux questions du prof.",
-        "Notez les éléments validés sur leur propre matrice.",
-        "Participe aux ajustements."
+        "Partie 1 : Du besoin aux clés en main",
+        "Partie 2 : Le grand tableau croisé acteurs × phases",
+        "Faire valider l'activité complète par le professeur (code)"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Synthèse élèves",
+       "etape": "3. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Qui intervient, et quand ? » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "4. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC1.1.1, CC1.1.3 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ]
@@ -370,7 +304,7 @@
       "CC1.1.1",
       "CC1.1.3"
      ],
-     "evaluation": "Sommative (QCM numérique)",
+     "evaluation": "Sommative : bilan par compétences sur le site (sans note)",
      "objectifs": [
       "Endosser le rôle d'un acteur face à un imprévu",
       "Comprendre le passage de témoin conception → réalisation grâce au BIM",
@@ -380,78 +314,36 @@
      "id": "s4",
      "deroule": [
       {
-       "temps": "5 min",
-       "etape": "Attribution des rôles et scénario",
+       "temps": "45 min",
+       "etape": "1. Introduction",
        "eleves": [
-        "Prend connaissance du scénario.",
-        "Identifiez son rôle et ses responsabilités dans cette phase."
+        "Le tour de table — Jeu de rôle"
        ]
       },
       {
-       "temps": "15 min",
-       "etape": "Préparation en groupe",
+       "temps": "50 min",
+       "etape": "2. Activité complète",
        "eleves": [
-        "Rédigez ou préparez à l'oral la réaction de son acteur.",
-        "Consultez ses notes de cours (S01/S02/S03)."
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Restitution « Réunion de chantier »",
-       "eleves": [
-        "Présentez la réaction de son acteur.",
-        "Interagit avec les autres groupes.",
-        "Notez les impacts identifiés collectivement."
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Du plan 2D à la maquette 3D",
-       "eleves": [
-        "Observez et répond aux questions.",
-        "Notez la différence plan 2D / maquette 3D.",
-        "Identifiez un exemple concret d'erreur évitée grâce au BIM."
+        "Partie 1 : Du plan 2D à la maquette 3D",
+        "Partie 2 : Évaluation de la séquence (QCM individuel)"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Mise en commun « À quoi sert le BIM ? »",
-       "eleves": [
-        "Proposez une formulation.",
-        "Notez la définition validée dans son cours."
-       ]
-      },
-      {
-       "temps": "15 min",
-       "etape": "QCM numérique (individuel)",
-       "eleves": [
-        "Répond au QCM sur son poste / tablette / smartphone.",
-        "Travail individuel, sans notes."
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Correction et débrief rapide",
-       "eleves": [
-        "Prend note des corrections.",
-        "Identifiez ses propres erreurs."
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Synthèse élèves - Bilan de séquence",
+       "etape": "3. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Du projet au chantier, avec le BIM » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
-        "Valider (2 min) : la carte corrigée devient la synthèse"
+        "Valider (2 min) : la carte corrigée devient la synthèse",
+        "Rédiger : Ce que je retiens de la séquence"
        ]
       },
       {
        "temps": "5 min",
-       "etape": "Transition vers la suite",
+       "etape": "4. Bilan - Mes compétences",
        "eleves": [
-        "Notez la suite du programme.",
-        "Rangement."
+        "Afficher son bilan : niveau de maîtrise de CC1.1.1, CC1.1.3 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ]
@@ -477,7 +369,7 @@
       "CC2.1.1",
       "CC4.1.1"
      ],
-     "evaluation": "Formative (fiche défi)",
+     "evaluation": "Formative par compétences (sans note) : bilan CC1.2.1, CC2.1.1, CC4.1.1",
      "objectifs": [
       "Nommer les différents types de plans d'un dossier",
       "Localiser un terrain sur un plan de situation",
@@ -524,59 +416,43 @@
      "id": "s1",
      "deroule": [
       {
-       "temps": "15 min",
-       "etape": "Lancement",
-       "eleves": [
-        "Recevoir le dossier Villa Camacho (plans imprimés)",
-        "Observer et feuilleter les documents sans consigne précise",
-        "Répondre à la question : « Combien de documents différents ? Lesquels ? »"
-       ]
-      },
-      {
-       "temps": "25 min",
-       "etape": "Mission - Plan de situation",
-       "eleves": [
-        "Localiser la Villa Camacho sur le plan de situation : commune, quartier, voiries",
-        "Identifier les accès depuis la voie publique",
-        "Indiquer l'orientation du terrain à partir de la rose des vents",
-        "Compléter la fiche activité : plan de situation annoté"
-       ]
-      },
-      {
-       "temps": "15 min",
-       "etape": "Correction - Plan de situation",
-       "eleves": [
-        "Examiner la correction projetée du plan de situation",
-        "Identifier les éléments mal localisés ou mal nommés sur sa fiche",
-        "Indiquer les corrections sur la fiche défi"
-       ]
-      },
-      {
        "temps": "30 min",
-       "etape": "Mission - Plan de masse",
+       "etape": "1. Lancement",
        "eleves": [
-        "Identifier l'indicateur Nord sur le plan de masse",
-        "Reconnaître les symboles de la légende : limites de parcelle, emprise bâtiment, végétaux, accès",
-        "Localiser le bâtiment sur la parcelle (implantation)",
-        "Indiquer sur la fiche activité chaque élément repéré : plan de masse annoté"
-       ]
-      },
-      {
-       "temps": "15 min",
-       "etape": "Correction - Plan de masse",
-       "eleves": [
-        "Examiner la correction du plan de masse projetée",
-        "Citer les symboles de légende mal identifiés sur sa fiche",
-        "Indiquer les corrections nécessaires sur la fiche activité"
+        "Classer le dossier"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Synthèse élèves",
+       "etape": "2. Cours",
+       "eleves": [
+        "Cours — Le dossier graphique"
+       ]
+      },
+      {
+       "temps": "55 min",
+       "etape": "3. Activité complète",
+       "eleves": [
+        "Partie 1 : Lire le plan de situation",
+        "Partie 2 : Lire le plan de masse",
+        "Faire valider l'activité complète par le professeur (code)"
+       ]
+      },
+      {
+       "temps": "10 min",
+       "etape": "4. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Situer et implanter un projet » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "5. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC1.2.1, CC2.1.1, CC4.1.1 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ]
@@ -589,7 +465,7 @@
       "CC2.1.2",
       "CC2.2.1"
      ],
-     "evaluation": "Formative (grille TD02)",
+     "evaluation": "Formative par compétences (sans note) : bilan CC2.1.1, CC2.1.2, CC2.2.1",
      "objectifs": [
       "Identifier les types de lignes d'un plan",
       "Nommer les pièces et espaces représentés",
@@ -650,69 +526,43 @@
      "id": "s2",
      "deroule": [
       {
-       "temps": "10 min",
-       "etape": "Rappel + Lancement",
+       "temps": "15 min",
+       "etape": "1. Lancement",
        "eleves": [
-        "Citer 3 pièces graphiques vues en S1",
-        "Nommer la différence entre plan de situation et plan de masse",
-        "Identifier sur le schéma la zone coupée à 1 m (coupe horizontale)",
-        "Reconnaître les plans RDC et Étage dans le dossier Villa Camacho"
-       ]
-      },
-      {
-       "temps": "25 min",
-       "etape": "Mission - Plans de niveaux (RDC + Étage)",
-       "eleves": [
-        "Nommer chaque pièce sur le plan RDC : séjour, cuisine, chambre(s), SDB, WC",
-        "Identifier les éléments architecturaux : murs porteurs, cloisons, portes, fenêtres",
-        "Localiser la trémie d'escalier sur le plan RDC et sur le plan Étage",
-        "Indiquer sur la fiche activité l'emplacement de chaque pièce (ACTIVITE_PLAN_ETAGE.pdf)"
+        "Défi — Vous venez d'emménager !"
        ]
       },
       {
        "temps": "15 min",
-       "etape": "Correction - RDC + Étage",
+       "etape": "2. Cours",
        "eleves": [
-        "Examiner la correction projetée (RDC puis Étage)",
-        "Citer les éléments mal nommés ou mal identifiés sur sa fiche",
-        "Indiquer la différence entre mur porteur (épais) et cloison (fin)"
+        "Cours — Plans de niveaux et façades"
+       ]
+      },
+      {
+       "temps": "65 min",
+       "etape": "3. Activité complète",
+       "eleves": [
+        "Partie 1 : Lire les plans de niveaux",
+        "Partie 2 : Lire les façades",
+        "Faire valider l'activité complète par le professeur (code)"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Lancement - Découverte des façades",
-       "eleves": [
-        "Nommer les 4 façades du bâtiment : Nord, Sud, Est, Ouest",
-        "Identifier l'indicateur Nord sur le plan de masse",
-        "Reconnaître chaque façade dans le dossier Villa Camacho"
-       ]
-      },
-      {
-       "temps": "25 min",
-       "etape": "Mission - Lire et orienter les façades",
-       "eleves": [
-        "Identifier les ouvertures (baies, portes-fenêtres) sur chaque façade",
-        "Localiser le RDC et l'Étage sur les représentations de façade",
-        "Nommer les matériaux représentés sur les façades de la Villa Camacho",
-        "Indiquer l'orientation de chaque façade à partir de l'indicateur Nord (ACTIVITE_LES_FACADES.pdf)"
-       ]
-      },
-      {
-       "temps": "15 min",
-       "etape": "Correction - Façades",
-       "eleves": [
-        "Examiner la correction des 4 orientations projetée",
-        "Citer les éléments identifiés sur chaque façade : ouvertures, matériaux, niveaux",
-        "Indiquer les erreurs d'orientation corrigées sur sa fiche activité"
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Synthèse élèves",
+       "etape": "4. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Plans de niveaux et façades » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "5. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC2.1.1, CC2.1.2, CC2.2.1 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ]
@@ -724,7 +574,7 @@
       "CC2.2.1",
       "CC3.2.1"
      ],
-     "evaluation": "Formative (tableau de relevé)",
+     "evaluation": "Formative par compétences (sans note) : bilan CC2.2.1, CC3.2.1",
      "objectifs": [
       "Expliquer à quoi sert une coupe",
       "Relier un trait de coupe à la coupe correspondante",
@@ -771,67 +621,38 @@
      "id": "s3",
      "deroule": [
       {
-       "temps": "10 min",
-       "etape": "Lancement défi",
-       "eleves": [
-        "Identifier le trait de coupe A-A sur le plan RDC",
-        "Décrire oralement 2 éléments supposés visibles sur la coupe A-A",
-        "Nommer la direction de coupe à partir des flèches et des lettres"
-       ]
-      },
-      {
        "temps": "15 min",
-       "etape": "Mission - Localiser les traits de coupe",
+       "etape": "1. Cours",
        "eleves": [
-        "Localiser les traits de coupe A-A, B-B, C-C sur le plan RDC",
-        "Identifier les conventions : lettres aux extrémités, flèches de sens de regard",
-        "Indiquer sur la fiche repérage la direction de chaque coupe"
+        "Cours — Coupes et échelles"
        ]
       },
       {
-       "temps": "20 min",
-       "etape": "Mission - Lire la coupe A-A",
+       "temps": "80 min",
+       "etape": "2. Activité complète",
        "eleves": [
-        "Identifier sur la coupe A-A : RDC, Étage, plancher, toiture, fondations, vide sanitaire",
-        "Localiser le niveau de référence ± 0.00 sur la coupe",
-        "Nommer chaque élément sur la fiche activité S3-A annotée"
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Mission - Cotes de hauteur",
-       "eleves": [
-        "Repérer les cotes de hauteur sur les coupes A-A, B-B et C-C",
-        "Indiquer dans le tableau : HSP RDC, HSP Étage, épaisseur plancher, hauteur faîtage",
-        "Identifier la cohérence : HSP + épaisseur plancher = hauteur d'étage"
-       ]
-      },
-      {
-       "temps": "15 min",
-       "etape": "Correction - Coupes",
-       "eleves": [
-        "Examiner le tableau de hauteurs corrigé projeté",
-        "Identifier les cotes mal lues ou mal renseignées sur sa fiche",
-        "Citer le rôle du niveau ± 0.00 comme référence du bâtiment"
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Découverte - Échelles",
-       "eleves": [
-        "Localiser le cartouche sur le plan RDC et identifier l'échelle",
-        "Citer la formule : mesure réelle = mesure plan × dénominateur",
-        "Indiquer la mesure réelle de 2 pièces calculées à partir du plan RDC",
-        "Compléter l'exercice d'introduction aux échelles"
+        "Partie 1 : Localiser les traits de coupe",
+        "Partie 2 : Lire la coupe A-A",
+        "Partie 3 : Relever les hauteurs",
+        "Partie 4 : Utiliser les échelles",
+        "Faire valider l'activité complète par le professeur (code)"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Synthèse élèves",
+       "etape": "3. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Coupes et échelles » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "4. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC2.2.1, CC3.2.1 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ]
@@ -843,7 +664,7 @@
       "CC2.1.1",
       "CC2.2.1"
      ],
-     "evaluation": "Sommative — CC2.1.1 (3 pts) · CC2.2.1 (7 pts)",
+     "evaluation": "Sommative : bilan par compétences sur le site (sans note) ; note du professeur : CC2.1.1 (3 pts) · CC2.2.1 (7 pts)",
      "objectifs": [
       "Identifier la phase d'un document à partir de son niveau de détail",
       "Repérer les différences entre un plan Esquisse et un plan APD",
@@ -875,66 +696,37 @@
      "id": "s4",
      "deroule": [
       {
-       "temps": "10 min",
-       "etape": "Lancement - Les phases de conception",
-       "eleves": [
-        "Identifier les 4 phases sur le schéma projeté : Esquisse, APS, APD, PC",
-        "Nommer le rôle de chaque phase",
-        "Reconnaître la phase d'un plan à partir des informations du cartouche"
-       ]
-      },
-      {
        "temps": "20 min",
-       "etape": "Mission - Lire le plan Esquisse",
+       "etape": "1. Cours",
        "eleves": [
-        "Identifier les pièces représentées sur le plan Esquisse",
-        "Nommer les informations du cartouche : phase, échelle, date, indice de révision",
-        "Indiquer le niveau de détail sur la fiche comparaison Esquisse / APD"
+        "Cours — Les plans évoluent avec le projet"
        ]
       },
       {
-       "temps": "20 min",
-       "etape": "Mission - Lire le plan APD et comparer",
+       "temps": "75 min",
+       "etape": "2. Activité complète",
        "eleves": [
-        "Identifier les évolutions sur le plan APD par rapport à l'Esquisse",
-        "Localiser les éléments ajoutés, supprimés ou modifiés : pièces, cotes, ouvertures",
-        "Indiquer les différences sur la fiche comparaison : colonne 2"
-       ]
-      },
-      {
-       "temps": "15 min",
-       "etape": "Correction - Comparaison Esquisse / APD",
-       "eleves": [
-        "Examiner la correction projetée des 2 plans côte à côte",
-        "Citer les 3 principales différences identifiées",
-        "Indiquer pourquoi les plans évoluent au cours de la conception"
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Découverte BIM - Plan / Maquette",
-       "eleves": [
-        "Reconnaître dans la maquette 3D : RDC, Étage, façade Sud, coupe A-A",
-        "Identifier dans la maquette un élément vu sur le plan papier (ex. : séjour, trémie)",
-        "Indiquer les réponses aux 4 questions de la fiche découverte BIM"
-       ]
-      },
-      {
-       "temps": "15 min",
-       "etape": "Exploration BIM - Repérage guidé",
-       "eleves": [
-        "Localiser dans la maquette : RDC, Étage, toiture, façade Sud",
-        "Identifier 3 éléments visibles en 3D non lisibles sur le plan 2D",
-        "Indiquer les réponses sur la fiche découverte BIM (suite)"
+        "Partie 1 : À quelle phase appartient ce plan ?",
+        "Partie 2 : APS ou APD ?",
+        "Partie 3 : Quiz de la séquence 02"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Synthèse élèves - Bilan de séquence",
+       "etape": "3. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Les plans au fil des phases » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
-        "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur"
+        "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur",
+        "Rédiger : Ce que je retiens"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "4. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC2.1.1, CC2.2.1 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ]
@@ -960,7 +752,7 @@
       "CC1.3.2",
       "CC2.1.1"
      ],
-     "evaluation": "Formative (certificat Mission IFC)",
+     "evaluation": "Formative par compétences (sans note) : bilan CC1.2.1, CC1.3.2, CC2.1.1",
      "objectifs": [
       "Expliquer pourquoi l'agence transmet un fichier IFC plutôt qu'un fichier Revit",
       "Identifier la classe IFC d'un objet (IfcWall, IfcDoor, IfcSlab…)",
@@ -971,64 +763,44 @@
      "id": "s1",
      "deroule": [
       {
-       "temps": "10 min",
-       "etape": "Rappel des prérequis - Questions flash",
-       "eleves": [
-        "Répondre à l'oral aux 10 questions flash (diaporama) : acteurs, phases, types de plans, lecture d'un plan",
-        "Citer les acteurs qui auront besoin des informations du projet"
-       ]
-      },
-      {
        "temps": "15 min",
-       "etape": "Lancement - Le fichier illisible (en groupe)",
+       "etape": "1. Lancement",
        "eleves": [
-        "Découvrir la situation : la cellule BIM Desk de l'agence Atelier Équerre et le message du gérant",
-        "Répondre aux 2 questions, puis rédiger l'hypothèse du groupe : une solution, 2 arguments, une limite",
-        "Présenter l'hypothèse en 30 s ; voter pour la meilleure solution"
+        "Le fichier illisible"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Cours - Le format IFC",
+       "etape": "2. Cours",
        "eleves": [
-        "Lire le cours en ligne",
-        "Comparer avec l'hypothèse du groupe : qu'aviez-vous trouvé ?"
+        "Cours — Le format IFC"
        ]
       },
       {
-       "temps": "30 min",
-       "etape": "Mission IFC - Le jeu",
+       "temps": "70 min",
+       "etape": "3. Activité complète",
        "eleves": [
-        "Jouer les 4 missions : Explorer, Chasse aux objets, Arborescence, Propriétés",
-        "Tenir le carnet de bord : 3 découvertes",
-        "Recopier son score final"
-       ]
-      },
-      {
-       "temps": "25 min",
-       "etape": "Transfert - Du plan à la maquette (en groupe)",
-       "eleves": [
-        "Identifier la classe IFC de 12 repères sur les plans RDC et R+1 de la maison du jeu",
-        "Indiquer le niveau où la maquette range 5 objets ; répondre à 3 questions plan / maquette",
-        "Produire le tableau de correspondance plan → maquette pour 6 objets",
-        "Défi expert : identifier la classe de 7 objets moins courants"
+        "Partie 1 : Jouer à Mission IFC",
+        "Partie 2 : Du plan à la maquette",
+        "Partie 3 : Mise en commun et mini-oral",
+        "Faire valider l'activité complète par le professeur (code)"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Mise en commun et mini-oral",
-       "eleves": [
-        "Faire le bloc « Mise en commun : les 3 notions »",
-        "Mini-oral en binôme : expliquer au « client » en 1 min pourquoi on lui envoie un IFC"
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Synthèse élèves",
+       "etape": "4. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « La maquette IFC » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "5. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC1.2.1, CC1.3.2, CC2.1.1 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ],
@@ -1045,7 +817,7 @@
       "CC2.1.1",
       "CC2.2.1"
      ],
-     "evaluation": "Formative (fiche d'identité + tickets)",
+     "evaluation": "Formative par compétences (sans note) : bilan CC2.1.1, CC2.2.1",
      "objectifs": [
       "Naviguer dans une maquette IFC : niveaux, coupes, pièces",
       "Compléter la fiche d'identité du projet avec la maquette et les plans PDF",
@@ -1057,88 +829,53 @@
      "deroule": [
       {
        "temps": "10 min",
-       "etape": "Rappel - Quiz Wayground S1",
+       "etape": "1. Lancement",
        "eleves": [
-        "Répondre au quiz Wayground de la séance 1 (projeté)",
-        "Répondre aux 3 questions flash en ligne"
+        "Rappel — Quiz Wayground S1 et questions flash"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Lancement - Rôles et prise en main de la visionneuse",
+       "etape": "2. Introduction",
        "eleves": [
-        "Choisir le projet du groupe et répartir les rôles : pilote, lecteur des plans, secrétaire, porte-parole",
-        "Reproduire les gestes du jeu : niveau, coupe, pièces, inspecteur, arborescence",
-        "Répondre au vrai / faux sur la maquette du groupe"
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Mission - Fiche d'identité du projet (document à rendre)",
-       "eleves": [
-        "Compléter la fiche : usage, toiture, pièces et portes (maquette) ; cotes, échelle, cartouche (plan PDF)",
-        "Comparer une surface entre plan et maquette",
-        "Joindre une capture et rédiger la présentation du projet en 3 phrases"
+        "Rôles et prise en main de la visionneuse"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Cours - Trouver une information",
+       "etape": "3. Cours",
        "eleves": [
-        "Lire le cours en ligne",
-        "Repérer les 6 zones de l'inspecteur"
+        "Cours — Trouver une information dans la maquette"
+       ]
+      },
+      {
+       "temps": "65 min",
+       "etape": "4. Activité complète",
+       "eleves": [
+        "Partie 1 : La fiche d'identité du projet",
+        "Partie 2 : Trouver une information",
+        "Partie 3 : Croiser plusieurs informations",
+        "Partie 4 : Calculer et vérifier",
+        "Partie 5 : Écrire des tickets pour un autre groupe",
+        "Partie 6 : Présenter le projet au client",
+        "Faire valider l'activité complète par le professeur (code)"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Tickets ★ - Trouver une information",
-       "eleves": [
-        "Saisir les réponses aux tickets 1 à 4 : matériau de façade, dimensions des portes, niveau d'une pièce, épaisseur du dallage",
-        "Indiquer la source de chaque réponse",
-        "Faire valider par le professeur (code) pour passer au niveau ★★"
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Tickets ★★ - Croiser plusieurs informations",
-       "eleves": [
-        "Changer de rôles",
-        "Traiter les tickets 6 et 7 : une pièce et sa surface, un type d'objet et son nombre",
-        "Faire valider par le professeur pour passer au niveau ★★★"
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Tickets ★★★ - Calculer et vérifier",
-       "eleves": [
-        "Changer de rôles",
-        "Ticket 8 : calculer une surface totale ; ticket 5 : repérer une donnée fausse",
-        "Expliquer son calcul au client en 2 phrases"
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Rotation inversée - Écrire des tickets",
-       "eleves": [
-        "Écrire 2 tickets sur son projet : question, réponse attendue, source",
-        "Échanger avec un autre groupe, répondre à ses tickets ; le groupe auteur corrige"
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Oral - Présenter le projet au client",
-       "eleves": [
-        "Le porte-parole présente le projet en 2 min à partir de la fiche d'identité et de la capture",
-        "Répondre à la question du client (le professeur)"
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Synthèse élèves",
+       "etape": "5. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Trouver une information dans la maquette » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "6. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC2.1.1, CC2.2.1 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ],
@@ -1231,7 +968,7 @@
       "CC2.2.1",
       "CC2.2.3"
      ],
-     "evaluation": "Sommative /20 — CC2.2.1 (6 pts) · CC2.2.3 (14 pts)",
+     "evaluation": "Sommative : bilan par compétences sur le site (sans note) ; note du professeur /20 : CC2.2.1 (6 pts) · CC2.2.3 (14 pts)",
      "objectifs": [
       "Identifier les données nécessaires à chaque demande",
       "Retrouver seul les informations dans une maquette inconnue",
@@ -1242,63 +979,47 @@
      "deroule": [
       {
        "temps": "5 min",
-       "etape": "Rappel des prérequis - Révision",
+       "etape": "1. Lancement",
        "eleves": [
-        "Répondre au quiz de révision Wayground (10 questions S1 → S3)",
-        "Repérer sur les fiches synthèse S1 à S3 ce qu'il faut revoir"
+        "Votre mission et ce qu'on attend de vous"
        ]
       },
       {
-       "temps": "5 min",
-       "etape": "Lancement - Consignes de l'évaluation",
+       "temps": "15 min",
+       "etape": "2. Introduction",
        "eleves": [
-        "Lire l'ordre de mission : l'agence a acheté un bâtiment pour y installer ses bureaux",
-        "Prendre connaissance des 6 tickets et de la grille d'évaluation"
+        "Découvrir le projet"
        ]
       },
       {
-       "temps": "10 min",
-       "etape": "Évaluation - Découverte du projet",
+       "temps": "75 min",
+       "etape": "3. Activité complète",
        "eleves": [
-        "Explorer la maquette : niveaux, locaux, terrasses",
-        "Compléter l'en-tête de la fiche réponse : nombre de niveaux et de locaux"
-       ]
-      },
-      {
-       "temps": "30 min",
-       "etape": "Évaluation - Tickets information",
-       "eleves": [
-        "Traiter les tickets 1 à 3 : façades (composition, épaisseur, finition), acrotère (hauteur m/TN, nombre), pièce n° 43 (usage, niveau, surface)",
-        "Ticket vigilance : vérifier le nom de la pièce n° 37 et signaler la faute",
-        "Indiquer pour chacun la réponse et la source"
-       ]
-      },
-      {
-       "temps": "40 min",
-       "etape": "Évaluation - Tickets quantitatifs et graphique",
-       "eleves": [
-        "Ticket 4 : surfaces des locaux par niveau puis total (vigilance : terrasse à exclure)",
-        "Ticket 5 : capture légendée de la terrasse et des toitures terrasses",
-        "Ticket 6 : volume de béton du plancher bas et membrane d'étanchéité (+10 %)",
-        "Oral au professeur (2 min) pendant que les autres terminent"
+        "Partie 1 : Ticket 1 : les façades",
+        "Partie 2 : Ticket 2 : l'acrotère",
+        "Partie 3 : Ticket 3 : la pièce n° 43",
+        "Partie 4 : Ticket 4 : la surface des locaux",
+        "Partie 5 : Ticket 5 : la capture légendée",
+        "Partie 6 : Ticket 6 : les quantités du métreur",
+        "Partie 7 : Préparer l'oral au client"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Correction collective",
-       "eleves": [
-        "Examiner le corrigé projeté sans modifier sa copie",
-        "Expliquer pourquoi les terrasses ne sont pas des locaux clos"
-       ]
-      },
-      {
-       "temps": "10 min",
-       "etape": "Synthèse élèves - Bilan de séquence",
+       "etape": "4. Synthèse",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Répondre à un client avec la maquette » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse",
         "Compléter l'auto-évaluation des compétences"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "5. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC2.2.1, CC2.2.3 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ],

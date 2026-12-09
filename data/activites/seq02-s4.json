@@ -3,19 +3,20 @@
  "sequence": "seq02",
  "seance": "s4",
  "titre": "Analyser l'évolution des plans : de l'esquisse à l'APD",
- "intro": "Un plan d'esquisse et un plan de permis de construire, c'est la même chose ? Vous allez comparer la maquette APS et les plans APD de la Villa Camacho, puis faire le bilan de la séquence.",
+ "intro": "Un plan d'esquisse et un plan de permis de construire, c'est la même chose ? Vous comparez la maquette APS et les plans APD de la Villa Camacho, puis faites le bilan de la séquence. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "blocs": [
   {
    "id": "cours",
    "type": "cours",
    "titre": "Cours — Les plans évoluent avec le projet",
    "duree": "15 min",
-   "fichier": "seq02-s4-cours.html"
+   "fichier": "seq02-s4-cours.html",
+   "etape": 1
   },
   {
    "id": "phase",
    "type": "exercice",
-   "titre": "Activité 1 — À quelle phase appartient ce plan ?",
+   "titre": "Partie 1 — À quelle phase appartient ce plan ?",
    "duree": "10 min",
    "consigne": "Identifiez la phase de chaque plan décrit, à partir de son niveau de détail.",
    "parties": [
@@ -74,12 +75,17 @@
      ]
     }
    ],
-   "verbe": "Identifier"
+   "verbe": "Identifier",
+   "etape": 2,
+   "cc": "CC2.1.1",
+   "attendu": [
+    "La phase de chaque plan est identifiée à partir de son niveau de détail."
+   ]
   },
   {
    "id": "etude",
    "type": "exercice",
-   "titre": "Activité 2 — Étude 01 : APS ou APD ?",
+   "titre": "Partie 2 — APS ou APD ?",
    "duree": "30 min",
    "consigne": "Le maître d'œuvre vous remet la maquette APS de la Villa Camacho et les plans APD. Comparez-les, puis indiquez quelles évolutions ont réellement eu lieu. (Le TP noté reste à faire sur papier, avec DR1 et DR2.)",
    "parties": [
@@ -181,12 +187,18 @@
      ]
     }
    ],
-   "verbe": "Comparer"
+   "verbe": "Comparer",
+   "etape": 2,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Les évolutions entre APS et APD sont repérées.",
+    "Les affirmations vrai/faux sont justes."
+   ]
   },
   {
    "id": "quiz",
    "type": "exercice",
-   "titre": "Bilan — Quiz de la séquence 02",
+   "titre": "Partie 3 — Quiz de la séquence 02",
    "duree": "15 min",
    "consigne": "Faites le point sur toute la séquence : situation, masse, niveaux, façades, coupes, échelles et phases.",
    "parties": [
@@ -316,7 +328,12 @@
      ]
     }
    ],
-   "verbe": "Répondre"
+   "verbe": "Répondre",
+   "etape": 2,
+   "cc": "CC2.1.1",
+   "attendu": [
+    "Réponses données seul, sur toute la séquence."
+   ]
   },
   {
    "id": "bilan",
@@ -330,7 +347,39 @@
      "min": 50
     }
    ],
-   "verbe": "Expliquer"
+   "verbe": "Expliquer",
+   "etape": 3,
+   "cc": "CC2.1.1"
   }
- ]
+ ],
+ "etapes": [
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Analyser l'évolution des plans : de l'Esquisse à l'APD",
+  "situation": "Le maître d'œuvre vous remet la maquette APS de la Villa Camacho et les plans APD. Il vous demande quelles évolutions ont réellement eu lieu entre les deux phases.",
+  "problematique": "Comment et pourquoi les plans d'un projet évoluent-ils d'une phase à l'autre ?",
+  "objectif": "À la fin de cette activité, vous serez capable d'identifier la phase d'un document à partir de son niveau de détail et de repérer les différences entre deux phases du projet.",
+  "ressources": [
+   [
+    "Maquette APS et plans APD de la Villa Camacho",
+    "image / PDF"
+   ],
+   [
+    "Cours — Les plans évoluent avec le projet (étape 1)",
+    "en ligne"
+   ],
+   [
+    "TP papier (DR1 et DR2)",
+    "papier"
+   ]
+  ],
+  "indicateurs": {
+   "CC2.1.1": "Le niveau de détail de chaque document est relié à sa phase.",
+   "CC2.2.1": "Les évolutions entre APS et APD sont repérées avec justesse."
+  },
+  "etape": 2
+ }
 }

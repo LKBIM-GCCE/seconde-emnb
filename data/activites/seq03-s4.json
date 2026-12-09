@@ -3,7 +3,7 @@
  "sequence": "seq03",
  "seance": "s4",
  "titre": "Évaluation : les futurs bureaux de l'agence",
- "intro": "Vous êtes assistant(e) à la cellule BIM Desk de l'agence Atelier Équerre. Le client, l'économiste et le conducteur de travaux vous envoient des questions (tickets) sur le projet des futurs bureaux. Vous devez y répondre seul(e), à partir de la maquette numérique IFC et des plans PDF.",
+ "intro": "Évaluation individuelle. L'agence Atelier Équerre a acheté un bâtiment pour y installer ses bureaux : vous répondez seul aux tickets du client, de l'économiste et du conducteur de travaux. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "grille": [
   {
    "code": "CC2.2.1",
@@ -79,12 +79,13 @@
    "type": "cours",
    "titre": "Votre mission et ce qu'on attend de vous",
    "duree": "5 min",
-   "fichier": "seq03-s4-cours.html"
+   "fichier": "seq03-s4-cours.html",
+   "etape": 1
   },
   {
    "id": "decouverte",
    "type": "exercice",
-   "titre": "Découverte du projet (non noté)",
+   "titre": "Découvrir le projet",
    "duree": "15 min",
    "verbe": "Explorer",
    "demandeur": "Vous",
@@ -113,12 +114,14 @@
       }
      ]
     }
-   ]
+   ],
+   "etape": 2,
+   "cc": "CC2.2.1"
   },
   {
    "id": "t1",
    "type": "exercice",
-   "titre": "Ticket 1 — Les façades",
+   "titre": "Partie 1 — Ticket 1 : les façades",
    "duree": "10 min",
    "verbe": "Identifier",
    "demandeur": "Client",
@@ -186,7 +189,8 @@
        "r": 5,
        "explication": "La maquette ne contient pas la teinte de l'enduit : il faut le plan."
       }
-     ]
+     ],
+     "cc": "CC2.2.1"
     },
     {
      "type": "nombre",
@@ -206,14 +210,20 @@
        "tolerance": 0,
        "unite": "u"
       }
-     ]
+     ],
+     "cc": "CC2.2.1"
     }
+   ],
+   "etape": 3,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Composition, épaisseur, nombre et finition du mur, avec la source de chacune."
    ]
   },
   {
    "id": "t2",
    "type": "exercice",
-   "titre": "Ticket 2 — L'acrotère",
+   "titre": "Partie 2 — Ticket 2 : l'acrotère",
    "duree": "10 min",
    "verbe": "Relever",
    "demandeur": "Conducteur de travaux",
@@ -246,7 +256,8 @@
        "r": 5,
        "explication": "La cote altimétrique « Acrotère … m/TN » est écrite sur les façades."
       }
-     ]
+     ],
+     "cc": "CC2.2.1"
     },
     {
      "type": "nombre",
@@ -259,7 +270,8 @@
        "unite": "m",
        "explication": "Cote « Acrotère 5,82 m/TN » sur les façades du permis de construire (dans la maquette : haut des murs « Acrotère 20 » du niveau Toiture terrasse)."
       }
-     ]
+     ],
+     "cc": "CC2.2.3"
     },
     {
      "type": "nombre",
@@ -279,14 +291,21 @@
        "unite": "m",
        "explication": "« Acrotère 20 » = 20 cm = 0,20 m."
       }
-     ]
+     ],
+     "cc": "CC2.2.3"
     }
+   ],
+   "etape": 3,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "La hauteur m/TN est trouvée sur le bon document.",
+    "Les acrotères sont comptés."
    ]
   },
   {
    "id": "t3",
    "type": "exercice",
-   "titre": "Ticket 3 — La pièce n° 43 (et un nom à vérifier)",
+   "titre": "Partie 3 — Ticket 3 : la pièce n° 43",
    "duree": "10 min",
    "verbe": "Localiser",
    "demandeur": "Client",
@@ -323,7 +342,8 @@
        "r": 1,
        "explication": ""
       }
-     ]
+     ],
+     "cc": "CC2.2.3"
     },
     {
      "type": "nombre",
@@ -337,7 +357,8 @@
        "unite": "m²",
        "explication": "Cotes › Surface : 30,497 m² ≈ 30,50 m²."
       }
-     ]
+     ],
+     "cc": "CC2.2.3"
     },
     {
      "type": "qcm",
@@ -366,14 +387,21 @@
        "r": 1,
        "explication": "On écrit le mot juste (accueil) et on signale l'erreur au modeleur. Une faute dans la maquette se retrouverait sur les plans et les panneaux."
       }
-     ]
+     ],
+     "cc": "CC2.2.3"
     }
+   ],
+   "etape": 3,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Réponse en phrase courte : nom, niveau, surface.",
+    "Le nom mal écrit est corrigé et signalé."
    ]
   },
   {
    "id": "t4",
    "type": "exercice",
-   "titre": "Ticket 4 — La surface des locaux",
+   "titre": "Partie 4 — Ticket 4 : la surface des locaux",
    "duree": "14 min",
    "verbe": "Calculer",
    "demandeur": "Économiste",
@@ -400,7 +428,8 @@
        "r": 1,
        "explication": "Un local clos et couvert = une pièce (IfcSpace). Une dalle compte aussi l'emprise des murs."
       }
-     ]
+     ],
+     "cc": "CC2.2.1"
     },
     {
      "type": "nombre",
@@ -426,7 +455,8 @@
        "explication": "139,88 + 48,33 = 188,21 m² (13 pièces). La terrasse n'est pas comptée."
       }
      ],
-     "titre": "Calculer les sous-totaux par niveau, puis le total"
+     "titre": "Calculer les sous-totaux par niveau, puis le total",
+     "cc": "CC2.2.3"
     },
     {
      "type": "qcm",
@@ -442,7 +472,8 @@
        "r": 1,
        "explication": "Lire ce que l'on additionne, pas seulement le total."
       }
-     ]
+     ],
+     "cc": "CC2.2.3"
     },
     {
      "type": "redaction",
@@ -451,12 +482,18 @@
      "min": 40,
      "exemple": "Surface des locaux clos et couverts : … m² (somme des IfcSpace du RDC et du R+1). Je n'ai pas compté …"
     }
+   ],
+   "etape": 3,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Sous-totaux et total justes, en m².",
+    "La terrasse est exclue et signalée."
    ]
   },
   {
    "id": "t5",
    "type": "exercice",
-   "titre": "Ticket 5 — La capture légendée",
+   "titre": "Partie 5 — Ticket 5 : la capture légendée",
    "duree": "12 min",
    "verbe": "Produire",
    "demandeur": "Conducteur de travaux",
@@ -472,7 +509,8 @@
      "type": "photo",
      "critere": "t5",
      "titre": "1. Produire la capture",
-     "consigne": "Choisissez une vue où l'on voit bien la terrasse et les toitures terrasses (vue de dessus, filtre Niveau R+1 ou Toiture terrasse, coupe). Cliquez sur une dalle pour la mettre en couleur si besoin, puis sur « 📷 Capture ». Joignez l'image ici (pas de logiciel de dessin : la légende s'écrit juste en dessous)."
+     "consigne": "Choisissez une vue où l'on voit bien la terrasse et les toitures terrasses (vue de dessus, filtre Niveau R+1 ou Toiture terrasse, coupe). Cliquez sur une dalle pour la mettre en couleur si besoin, puis sur « 📷 Capture ». Joignez l'image ici (pas de logiciel de dessin : la légende s'écrit juste en dessous).",
+     "cc": "CC2.2.3"
     },
     {
      "type": "retenir",
@@ -495,21 +533,29 @@
        "Destinataire",
        "ex : conducteur de travaux, pour l'étanchéité"
       ]
-     ]
+     ],
+     "cc": "CC2.2.3"
     },
     {
      "type": "redaction",
      "critere": "t5",
      "titre": "3. Justifier votre choix",
      "question": "En une ou deux phrases : pourquoi avez-vous choisi cette vue, et pourquoi une capture est-elle la bonne forme de réponse pour ce ticket ?",
-     "min": 30
+     "min": 30,
+     "cc": "CC2.2.3"
     }
+   ],
+   "etape": 3,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "La capture montre la terrasse et les toitures terrasses.",
+    "La légende est complète."
    ]
   },
   {
    "id": "t6",
    "type": "exercice",
-   "titre": "Ticket 6 — Les quantités du métreur",
+   "titre": "Partie 6 — Ticket 6 : les quantités du métreur",
    "duree": "15 min",
    "verbe": "Calculer",
    "demandeur": "Économiste",
@@ -545,7 +591,8 @@
        "unite": "u",
        "explication": "Par type d'objet › IfcSlab : 4 dalles « Toiture terrasse » (la dalle « Terrasse » est la terrasse accessible, à ne pas compter)."
       }
-     ]
+     ],
+     "cc": "CC2.2.1"
     },
     {
      "type": "nombre",
@@ -573,14 +620,20 @@
        "unite": "m²",
        "explication": "152,29 × 1,10 = 167,52 m². Les lés se chevauchent : on commande plus que la surface."
       }
-     ]
+     ],
+     "cc": "CC2.2.3"
     }
+   ],
+   "etape": 3,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Données relevées et calculs justes, avec leur unité."
    ]
   },
   {
    "id": "oral",
    "type": "exercice",
-   "titre": "Préparer l'oral au client",
+   "titre": "Partie 7 — Préparer l'oral au client",
    "duree": "5 min",
    "verbe": "Justifier",
    "demandeur": "Client",
@@ -591,29 +644,38 @@
      "critere": "oral",
      "titre": "1. Le ticket choisi et la demande",
      "question": "Quel ticket présentez-vous ? Qui l'a envoyé et que veut-il savoir ?",
-     "min": 20
+     "min": 20,
+     "cc": "CC2.2.3"
     },
     {
      "type": "redaction",
      "critere": "oral",
      "titre": "2. Ma réponse",
      "question": "Votre réponse : la valeur avec son unité, le nom ou ce que montre votre capture.",
-     "min": 15
+     "min": 15,
+     "cc": "CC2.2.3"
     },
     {
      "type": "redaction",
      "critere": "oral",
      "titre": "3. Ma source",
      "question": "Où avez-vous trouvé l'information ? (maquette : quel objet, quelle propriété ? ou plan : quelle planche ?)",
-     "min": 20
+     "min": 20,
+     "cc": "CC2.2.3"
     },
     {
      "type": "redaction",
      "critere": "oral",
      "titre": "4. Pourquoi cette forme de réponse",
      "question": "Pourquoi cette forme (valeur, phrase, capture) est-elle la plus utile pour ce demandeur ?",
-     "min": 20
+     "min": 20,
+     "cc": "CC2.2.3"
     }
+   ],
+   "etape": 3,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Votre oral est préparé : source et forme de réponse justifiées."
    ]
   }
  ],
@@ -623,5 +685,32 @@
   "maison-quartier": "plans/maison-quartier.pdf",
   "siege-social": "plans/siege-social.pdf",
   "agence-architecte": "plans/agence-architecte.pdf"
+ },
+ "etapes": [
+  "Lancement",
+  "Introduction",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Évaluation : les futurs bureaux de l'agence",
+  "situation": "L'agence Atelier Équerre a acheté un bâtiment de logements pour y installer ses bureaux. Seul(e), vous répondez aux tickets du client, de l'économiste et du conducteur de travaux avec la maquette IFC et les plans PDF.",
+  "problematique": "Comment répondre seul aux besoins d'information de chaque intervenant avec une maquette inconnue ?",
+  "objectif": "Vous montrez que vous savez identifier les données nécessaires à chaque demande, les retrouver seul dans une maquette inconnue, et choisir la bonne forme de réponse.",
+  "ressources": [
+   [
+    "Maquette IFC de l'agence (visionneuse du site)",
+    "IFC"
+   ],
+   [
+    "Plans PDF du projet (permis de construire)",
+    "PDF"
+   ]
+  ],
+  "indicateurs": {
+   "CC2.2.1": "Les données nécessaires à chaque ticket sont identifiées et retrouvées.",
+   "CC2.2.3": "Les valeurs, calculs et formes de réponse (phrase, total, capture) sont justes et adaptés."
+  },
+  "etape": 3
  }
 }

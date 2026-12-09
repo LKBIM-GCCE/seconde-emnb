@@ -511,7 +511,7 @@
       const cont = h("div");
       const refaire = () => { cont.innerHTML = ""; exercice(b, cont, { partage: true, refaire }); majNav(); majEval(); };
       droite.append(h("section", { class: "etude", id: "etude-" + b.id },
-        h("div", { class: "etude-tete" }, h("span", { class: "etude-num" }, "PARTIE " + String(k + 1).padStart(2, "0")), h("span", { class: "etude-titre" }, b.titre.split(" — ").slice(1).join(" — ") || b.titre), cc ? h("span", { class: "etude-cc" }, cc) : null),
+        h("div", { class: "etude-tete" }, titre === "Activité complète" ? h("span", { class: "etude-num" }, "PARTIE " + String(k + 1).padStart(2, "0")) : null, h("span", { class: "etude-titre" }, b.titre.split(" — ").slice(1).join(" — ") || b.titre), cc ? h("span", { class: "etude-cc" }, cc) : null),
         b.consigne ? h("div", { class: "etude-bloc" }, h("p", { class: "etude-lab" }, "ON VOUS DEMANDE :"), h("p", {}, b.consigne)) : null,
         b.attendu ? h("div", { class: "etude-bloc etude-attendu" }, h("p", { class: "etude-lab" }, "TRAVAIL ATTENDU :"), h("ul", {}, ...b.attendu.map(x => h("li", {}, x)))) : null,
         cont));

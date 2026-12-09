@@ -3,7 +3,7 @@
  "sequence": "seq03",
  "seance": "s2",
  "titre": "Lire la maquette du projet",
- "intro": "L'agence confie un vrai projet à votre groupe. Vous répartissez les rôles, prenez en main la maquette, produisez la fiche d'identité du projet, traitez les tickets en 3 niveaux validés par votre professeur, écrivez des tickets pour un autre groupe, puis présentez votre projet au client.",
+ "intro": "L'agence confie un vrai projet à votre groupe. Vous prenez en main la maquette, produisez la fiche d'identité du projet, traitez les tickets, écrivez des tickets pour un autre groupe, puis présentez votre projet au client. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "blocs": [
   {
    "id": "flash",
@@ -49,12 +49,14 @@
     }
    ],
    "verbe": "Répondre",
-   "consigne": "Faites d'abord le quiz Wayground de la séance 1 projeté par votre professeur, puis répondez aux 3 questions flash."
+   "consigne": "Faites d'abord le quiz Wayground de la séance 1 projeté par votre professeur, puis répondez aux 3 questions flash.",
+   "etape": 1,
+   "cc": "CC2.1.1"
   },
   {
    "id": "prise",
    "type": "exercice",
-   "titre": "Lancement — Rôles et prise en main de la visionneuse",
+   "titre": "Rôles et prise en main de la visionneuse",
    "duree": "10 min",
    "consigne": "Choisissez le projet de votre groupe. Faites tourner la maquette, choisissez un niveau, déplacez le curseur « Coupe » pour voir à l'intérieur, activez « Pièces », cliquez sur des objets. Ouvrez l'onglet Arborescence.",
    "parties": [
@@ -221,12 +223,22 @@
      ]
     }
    ],
-   "verbe": "Manipuler"
+   "verbe": "Manipuler",
+   "etape": 2,
+   "cc": "CC2.1.1"
+  },
+  {
+   "id": "cours",
+   "type": "cours",
+   "titre": "Cours — Trouver une information dans la maquette",
+   "duree": "10 min",
+   "fichier": "seq03-s2-cours.html",
+   "etape": 3
   },
   {
    "id": "identite",
    "type": "exercice",
-   "titre": "Mission — La fiche d'identité du projet (document à rendre)",
+   "titre": "Partie 1 — La fiche d'identité du projet",
    "duree": "20 min",
    "consigne": "Produisez la fiche d'identité de votre projet : certaines réponses sont dans la maquette, d'autres seulement dans le dossier de plans PDF. Joignez une capture et rédigez la présentation du projet : cette fiche sera dans votre dossier de séance PDF et servira à l'oral.",
    "parties": [
@@ -867,21 +879,20 @@
      "exemple": "C'est une maison individuelle de plain-pied de 12 pièces. Le séjour de 40 m² ouvre sur la cuisine, les 3 chambres sont regroupées côté nuit. Particularité : la maquette compte 11 fenêtres, toutes au RDC."
     }
    ],
-   "verbe": "Compléter"
-  },
-  {
-   "id": "cours",
-   "type": "cours",
-   "titre": "Cours — Trouver une information dans la maquette",
-   "duree": "10 min",
-   "fichier": "seq03-s2-cours.html"
+   "verbe": "Compléter",
+   "etape": 4,
+   "cc": "CC2.1.1",
+   "attendu": [
+    "Les informations de la fiche sont justes, avec leur source (maquette ou plan).",
+    "La capture et la présentation du projet sont jointes."
+   ]
   },
   {
    "id": "tickets",
    "type": "exercice",
-   "titre": "Tickets ★ — Trouver une information",
+   "titre": "Partie 2 — Trouver une information",
    "duree": "10 min",
-   "consigne": "Niveau ★ : une information = un objet. Pour chaque ticket, trouvez la réponse dans la maquette, puis indiquez votre source. Le ticket 5 (vigilance) passe au niveau ★★★.",
+   "consigne": "une information = un objet. Pour chaque ticket, trouvez la réponse dans la maquette, puis indiquez votre source.",
    "parties": [
     {
      "type": "projet",
@@ -1415,21 +1426,21 @@
      ]
     }
    ],
-   "verbe": "Identifier"
+   "verbe": "Identifier",
+   "etape": 4,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Chaque réponse est juste et sa source est indiquée."
+   ]
   },
   {
    "id": "tickets2",
    "type": "exercice",
-   "titre": "Tickets ★★ — Croiser plusieurs informations",
+   "titre": "Partie 3 — Croiser plusieurs informations",
    "duree": "10 min",
    "verbe": "Relever",
-   "consigne": "Niveau ★★ : il faut combiner deux recherches (une pièce et sa surface, un type et son nombre). Changez de rôles avant de commencer.",
+   "consigne": "il faut combiner deux recherches (une pièce et sa surface, un type et son nombre). Changez de rôles avant de commencer.",
    "parties": [
-    {
-     "type": "tampon",
-     "code": "ZXF1ZXJyZQ==",
-     "texte": "Montrez vos tickets ★ à votre professeur : s'il les valide, il tape son code pour débloquer le niveau ★★."
-    },
     {
      "type": "projet",
      "choix": [
@@ -1647,21 +1658,21 @@
       }
      ]
     }
+   ],
+   "etape": 4,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Deux recherches sont combinées sans erreur."
    ]
   },
   {
    "id": "tickets3",
    "type": "exercice",
-   "titre": "Tickets ★★★ — Calculer et vérifier",
+   "titre": "Partie 4 — Calculer et vérifier",
    "duree": "10 min",
    "verbe": "Calculer",
-   "consigne": "Niveau ★★★ : relevez plusieurs valeurs, calculez, puis vérifiez la cohérence. Un ticket de vigilance vous demande de repérer une donnée fausse. Changez encore de rôles.",
+   "consigne": "relevez plusieurs valeurs, calculez, puis vérifiez la cohérence. Un ticket de vigilance vous demande de repérer une donnée fausse. Changez encore de rôles.",
    "parties": [
-    {
-     "type": "tampon",
-     "code": "ZXF1ZXJyZQ==",
-     "texte": "Montrez vos tickets ★★ à votre professeur : s'il les valide, il tape son code pour débloquer le niveau ★★★."
-    },
     {
      "type": "projet",
      "choix": [
@@ -1837,12 +1848,17 @@
      "question": "Expliquez en 2 phrases comment vous avez obtenu le résultat du ticket 8 (quelles pièces, où vous avez lu les surfaces, comment vous avez vérifié).",
      "min": 60
     }
+   ],
+   "etape": 4,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Les calculs sont justes et la donnée fausse est repérée."
    ]
   },
   {
    "id": "rotation",
    "type": "exercice",
-   "titre": "Rotation inversée — Écrire des tickets pour un autre groupe",
+   "titre": "Partie 5 — Écrire des tickets pour un autre groupe",
    "duree": "10 min",
    "verbe": "Produire",
    "consigne": "Votre groupe devient le client : écrivez 2 tickets sur VOTRE projet (une question, la réponse attendue, la source). Échangez avec le groupe désigné par votre professeur, répondez à ses tickets, puis le groupe auteur corrige.",
@@ -1876,12 +1892,17 @@
       "Ticket B"
      ]
     }
+   ],
+   "etape": 4,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "2 tickets rédigés : question, réponse attendue, source."
    ]
   },
   {
    "id": "oral",
    "type": "exercice",
-   "titre": "Oral — Présenter le projet au client",
+   "titre": "Partie 6 — Présenter le projet au client",
    "duree": "10 min",
    "verbe": "Présenter",
    "consigne": "Le porte-parole présente le projet en 2 minutes, à partir de la fiche d'identité et de la capture. Le professeur (le client) pose une question ; tout le groupe peut répondre.",
@@ -1907,7 +1928,18 @@
        "Attention : …"
       ]
      ]
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "titre": "Faire valider l'activité complète par votre professeur",
+     "texte": "Montrez votre travail à votre professeur. S'il le valide, il tape son code : vous pourrez alors valider cette dernière partie."
     }
+   ],
+   "etape": 4,
+   "cc": "CC2.2.1",
+   "attendu": [
+    "Le projet est présenté en 2 minutes, à partir de la fiche d'identité."
    ]
   }
  ],
@@ -1917,5 +1949,37 @@
   "maison-quartier": "plans/maison-quartier.pdf",
   "siege-social": "plans/siege-social.pdf",
   "agence-architecte": "plans/agence-architecte.pdf"
+ },
+ "etapes": [
+  "Lancement",
+  "Introduction",
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Lire la maquette du projet",
+  "situation": "L'agence confie un vrai projet à votre groupe. Le client et l'économiste vous envoient des « tickets » : des questions précises auxquelles vous répondez avec la maquette IFC et les plans PDF.",
+  "problematique": "Comment retrouver une information fiable dans une maquette IFC et indiquer d'où elle vient ?",
+  "objectif": "À la fin de cette activité, vous serez capable de produire la fiche d'identité d'un projet et de répondre à des tickets d'information en indiquant la source de chaque réponse.",
+  "ressources": [
+   [
+    "Maquette IFC du projet (visionneuse du site)",
+    "IFC"
+   ],
+   [
+    "Plans du projet",
+    "PDF"
+   ],
+   [
+    "Cours — Trouver une information (étape 3)",
+    "en ligne"
+   ]
+  ],
+  "indicateurs": {
+   "CC2.1.1": "Le dossier (maquette + plans) est exploité pour décrire le projet.",
+   "CC2.2.1": "Les données utiles à chaque ticket sont identifiées et justes."
+  },
+  "etape": 4
  }
 }

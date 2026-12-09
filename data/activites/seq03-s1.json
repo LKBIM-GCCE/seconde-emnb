@@ -3,12 +3,12 @@
  "sequence": "seq03",
  "seance": "s1",
  "titre": "Pourquoi l'IFC ? Jeu Mission IFC",
- "intro": "Bienvenue à la cellule BIM Desk de l'agence Atelier Équerre ! Un partenaire n'arrive pas à ouvrir notre fichier Revit… Découvre pourquoi on échange les maquettes en IFC, puis jouez à Mission IFC.",
+ "intro": "Bienvenue à la cellule BIM Desk de l'agence Atelier Équerre ! Un partenaire n'arrive pas à ouvrir notre fichier Revit… Découvrez pourquoi on échange les maquettes en IFC, puis jouez à Mission IFC. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
  "blocs": [
   {
    "id": "lancement",
    "type": "exercice",
-   "titre": "Lancement — Le fichier illisible",
+   "titre": "Le fichier illisible",
    "duree": "15 min",
    "consigne": "Le gérant de l'agence vous écrit : « Le bureau d'études n'arrive pas à ouvrir notre maquette .rvt, il n'a pas Revit. Comment lui envoyer le projet ? » En groupe : répondez aux 2 questions, puis rédigez l'hypothèse de votre groupe avec 2 arguments. Chaque groupe la présente en 30 secondes, puis la classe vote pour la meilleure solution.",
    "parties": [
@@ -62,21 +62,24 @@
      ]
     }
    ],
-   "verbe": "Expliquer"
+   "verbe": "Expliquer",
+   "etape": 1,
+   "cc": "CC1.3.2"
   },
   {
    "id": "cours",
    "type": "cours",
    "titre": "Cours — Le format IFC",
    "duree": "10 min",
-   "fichier": "seq03-s1-cours.html"
+   "fichier": "seq03-s1-cours.html",
+   "etape": 2
   },
   {
    "id": "jeu",
    "type": "exercice",
-   "titre": "Mission IFC — Le jeu",
+   "titre": "Partie 1 — Jouer à Mission IFC",
    "duree": "30 min",
-   "consigne": "Jouez les 4 missions : Explorer, Chasse aux objets, Arborescence, Propriétés. Pendant le jeu, notez 3 découvertes dans votre carnet de bord. À la fin, recopiez votre score.",
+   "consigne": "Jouez les 4 missions : Explorer, Chasse aux objets, Arborescence, Propriétés. Pendant le jeu, notez 3 découvertes dans votre carnet de bord.",
    "parties": [
     {
      "type": "jeu",
@@ -103,17 +106,23 @@
     },
     {
      "type": "redaction",
-     "titre": "Indiquer votre résultat",
-     "question": "Indiquez votre score final et votre titre (ex. : 260 pts — Modeleur junior IFC).",
+     "titre": "Indiquer votre titre",
+     "question": "Indiquez le titre obtenu à la fin du jeu (ex. : Modeleur junior IFC).",
      "min": 3
     }
    ],
-   "verbe": "Explorer"
+   "verbe": "Explorer",
+   "etape": 3,
+   "cc": "CC2.1.1",
+   "attendu": [
+    "Les 4 missions sont jouées.",
+    "3 découvertes sont notées dans le carnet de bord."
+   ]
   },
   {
    "id": "plan",
    "type": "exercice",
-   "titre": "Du plan à la maquette",
+   "titre": "Partie 2 — Du plan à la maquette",
    "duree": "25 min",
    "consigne": "Voici les plans de la maison du jeu. Sur un plan, un objet est dessiné avec un symbole ; dans la maquette, c'est un objet IFC avec une classe. Pour chaque repère, retrouvez l'objet (rouvrez le jeu si besoin) et donne sa classe IFC.",
    "parties": [
@@ -384,12 +393,17 @@
      ]
     }
    ],
-   "verbe": "Identifier"
+   "verbe": "Identifier",
+   "etape": 3,
+   "cc": "CC1.2.1",
+   "attendu": [
+    "Chaque symbole du plan est relié à son objet et à sa classe IFC."
+   ]
   },
   {
    "id": "bilan",
    "type": "exercice",
-   "titre": "Mise en commun et mini-oral — Les 3 notions",
+   "titre": "Partie 3 — Mise en commun et mini-oral",
    "duree": "10 min",
    "consigne": "Vérifiez les trois notions, puis préparez votre mini-oral : en binôme, chacun explique au « client » (son voisin) en 1 minute pourquoi on lui envoie un IFC.",
    "parties": [
@@ -511,9 +525,53 @@
        "classe, niveau, propriétés"
       ]
      ]
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "titre": "Faire valider l'activité complète par votre professeur",
+     "texte": "Montrez votre travail à votre professeur. S'il le valide, il tape son code : vous pourrez alors valider cette dernière partie."
     }
    ],
-   "verbe": "Classer"
+   "verbe": "Classer",
+   "etape": 3,
+   "cc": "CC2.1.1",
+   "attendu": [
+    "Les 3 notions (classe, arborescence, propriété) sont vérifiées.",
+    "Le mini-oral explique pourquoi on envoie un IFC."
+   ]
   }
- ]
+ ],
+ "etapes": [
+  "Lancement",
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "td": {
+  "activite": "Pourquoi l'IFC ? Mission IFC",
+  "situation": "Vous rejoignez la cellule BIM Desk de l'agence Atelier Équerre. Un bureau d'études n'arrive pas à ouvrir la maquette Revit : vous découvrez le format IFC en jouant, puis vous faites le lien entre le plan et la maquette.",
+  "problematique": "Pourquoi échange-t-on les maquettes au format IFC, et comment y retrouver un objet ?",
+  "objectif": "À la fin de cette activité, vous serez capable d'identifier la classe IFC d'un objet, d'ordonner l'arborescence d'une maquette et de relier un symbole du plan à son objet IFC.",
+  "ressources": [
+   [
+    "Jeu Mission IFC",
+    "en ligne"
+   ],
+   [
+    "Plans de la maison du jeu",
+    "image"
+   ],
+   [
+    "Cours — Le format IFC (étape 2)",
+    "en ligne"
+   ]
+  ],
+  "indicateurs": {
+   "CC1.2.1": "Les informations sont retrouvées dans la bonne source (plan ou maquette).",
+   "CC1.3.2": "Le choix du format d'échange (IFC) est justifié.",
+   "CC2.1.1": "La maquette est comprise : classes, arborescence, propriétés."
+  },
+  "etape": 3
+ }
 }

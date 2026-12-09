@@ -422,12 +422,26 @@
 
   // ---------- navigation ----------
   const nav = $("#etapes"), zone = $("#zone");
-  const blocs = A.blocs.concat([{ id: "certificat", type: "certificat", titre: "Mon certificat" }]);
+  // mode « compétences » : la séance est découpée en étapes (6 au plus), sans note, avec un bilan par compétence
+  const MODE_CC = Array.isArray(A.etapes) && A.etapes.length > 0;
+  const ETAPES = MODE_CC ? A.etapes.concat(["Bilan"]) : [];
+  const blocs = A.blocs.concat([{ id: "certificat", type: "certificat", titre: MODE_CC ? "Bilan — Mes compétences" : "Mon certificat", etape: ETAPES.length }]);
   let courant = 0;
   const court = t => t.split(" — ")[0];
 
+  const dansEtape = n => blocs.map((b, i) => [b, i]).filter(([b]) => b.etape === n);
   function majNav() {
     nav.innerHTML = "";
+    if (MODE_CC) {
+      ETAPES.forEach((t, j) => {
+        const L = dansEtape(j + 1); if (!L.length) return;
+        const bilan = L[0][0].type === "certificat", fait = !bilan && L.every(([b]) => etat.res[b.id]);
+        const cible = (L.find(([b]) => !etat.res[b.id]) || L[0])[1];
+        nav.append(h("button", { class: "etape" + (blocs[courant].etape === j + 1 ? " actif" : "") + (fait ? " fait" : ""), onclick: () => ouvrir(cible) },
+          h("span", { class: "n" }, bilan ? "★" : String(j + 1)), h("span", { class: "t" }, t), fait ? h("span", { class: "b" }, "✓") : null));
+      });
+      return;
+    }
     blocs.forEach((b, i) => {
       const r = etat.res[b.id];
       const badge = b.type === "cours" ? (r ? "✓" : "") : r ? (r.max ? `${r.pts}/${r.max}` : "✓") : "";
@@ -441,6 +455,10 @@
     courant = i; majNav();
     const b = blocs[i];
     zone.innerHTML = "";
+    if (MODE_CC) {
+      const L = dansEtape(b.etape);
+      if (L.length > 1) zone.append(h("div", { class: "sous-etapes" }, ...L.map(([x, k]) => h("button", { class: "sous-etape" + (k === i ? " actif" : "") + (etat.res[x.id] ? " fait" : ""), onclick: () => ouvrir(k, false) }, court(x.titre), etat.res[x.id] ? " ✓" : ""))));
+    }
     zone.append(h("header", { class: "bloc-tete" }, h("h2", {}, b.titre), b.duree ? h("span", { class: "duree" }, "⏱ " + b.duree) : null));
     if (b.verbe) zone.append(h("p", { class: "ticket-tete" }, h("span", { class: "verbe" }, "🎯 " + b.verbe), b.demandeur ? h("span", { class: "demandeur" }, "Demandeur : " + b.demandeur) : null));
     if (b.consigne) zone.append(h("p", { class: "consigne" }, b.consigne));
@@ -480,7 +498,13 @@
     });
     BROU = fini ? null : () => { etat.brou = etat.brou || {}; etat.brou[b.id] = det; sauver(); };
     const pied = h("div", { class: "pied-bloc" });
-    if (fini) {
+    const suivant = () => { const s = blocs[courant + 1]; return !MODE_CC ? (courant + 1 < blocs.length - 1 ? "Activité suivante →" : "Mon certificat →") : s.type === "certificat" ? "Mon bilan →" : s.etape === b.etape ? "Suite de l'étape →" : "Étape suivante →"; };
+    if (fini && MODE_CC) {
+      if (res.max) pied.append(h("p", { class: "score " + (res.pts === res.max ? "ok" : "ko") }, res.pts === res.max ? "✓ Tout est juste." : "Les réponses en rouge sont à revoir."));
+      if (res.max && !CORR && res.pts < res.max) pied.append(h("p", { class: "aide" }, "Corrigez-les : la bonne réponse s'affichera après votre 2e essai. Votre bilan de compétences est calculé sur votre 1er essai."));
+      pied.append(h("button", { class: "btn sec", onclick: () => { etat.brou = etat.brou || {}; etat.brou[b.id] = res.detail; delete etat.res[b.id]; sauver(); ouvrir(courant, false); } }, res.max && res.pts < res.max ? "✎ Corriger mes réponses" : "↺ Recommencer"),
+        h("button", { class: "btn", onclick: () => ouvrir(courant + 1) }, suivant()));
+    } else if (fini) {
       const notees = (res.detailParts || []).map((x, k) => x[1] ? `${b.parties[k].titre ? court(b.parties[k].titre) : "Partie " + (k + 1)} : ${x[0]}/${x[1]}` : null).filter(Boolean);
       if (notees.length > 1) zone.append(h("p", { class: "detail-score" }, notees.join(" · ")));
       if (res.max) pied.append(h("p", { class: "score " + (res.pts / res.max >= .7 ? "ok" : "ko") }, `Résultat : ${res.pts} / ${res.max}`));
@@ -516,16 +540,28 @@
     for (const b of A.blocs) for (const p of (b.parties || [])) if (p.type === "projet") { const c = p.choix.find(x => x.id === pr); if (c) return c.nom.split(" — ").pop(); }
     return "";
   }
+  const NIV = ["Aucune maîtrise", "Peu de maîtrise", "Maîtrise partielle", "Maîtrise totale"];
+  // niveau de maîtrise de chaque compétence, calculé sur le 1er essai : <25 % / <50 % / <75 % / ≥75 %
+  function bilanCC() {
+    const acc = {};
+    for (const b of A.blocs) {
+      const res = etat.res[b.id]; if (!res) continue;
+      const r1 = etat.prem[b.id] && etat.prem[b.id].detailParts ? etat.prem[b.id] : res;
+      (b.parties || []).forEach((p, k) => { const cc = p.cc || b.cc, x = (r1.detailParts || [])[k]; if (!cc || !x || !x[1]) return; const s = acc[cc] = acc[cc] || [0, 0]; s[0] += x[0]; s[1] += x[1]; });
+    }
+    return (A.competences || []).map(c => { const s = acc[c.code]; const n = s ? (s[0] / s[1] < .25 ? 0 : s[0] / s[1] < .5 ? 1 : s[0] / s[1] < .75 ? 2 : 3) : null; return { ...c, n }; });
+  }
   function certificat() {
     const notes = A.blocs.filter(b => b.type !== "cours");
     const faits = notes.filter(b => etat.res[b.id]);
     const champ = h("input", { type: "text", class: "nom", placeholder: "Prénom + initiale du nom (ex : Léa M.)", value: etat.nom, maxlength: "40" });
     champ.oninput = () => { etat.nom = champ.value.trim(); sauver(); };
     zone.append(h("label", { class: "lab-nom" }, "Votre prénom et l'initiale de votre nom : ", champ));
-    const cible = h("div");
+    const cible = h("div", { class: "cible-certif" });
     zone.append(h("div", { class: "pied-bloc" }, h("button", { class: "btn", onclick: () => {
       if (!etat.nom || etat.nom.length < 2) return alerte("Écrivez votre prénom et l'initiale de votre nom.");
       const NT = "Non terminé"; // activité pas encore validée : le certificat reste disponible et l'indique
+      if (MODE_CC) return certificatCC(NT);
       const now = new Date(), date = now.toLocaleDateString("fr-FR"), heure = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
       const notees = faits.filter(b => etat.res[b.id].max);
       const R1 = b => etat.prem[b.id] || etat.res[b.id]; // D : le score retenu est celui du 1er essai
@@ -571,7 +607,36 @@
         h("div", { class: "pied-bloc" }, h("button", { class: "btn", onclick: ev => dossierPDF({ lignes, textes, total, pied: `${date} à ${heure}`, code: c }, ev.currentTarget) }, "⬇ Télécharger mon dossier de séance (PDF)"),
           h("button", { class: "btn sec", onclick: () => imageCertificat({ lignes, textes, total, pied: `${date} à ${heure}`, code: c }) }, "Certificat seul (image)"),
           h("span", { class: "aide" }, "Gardez-le : votre professeur vous dira comment le lui transmettre.")));
-    } }, "Afficher mon certificat")), cible);
+    } }, MODE_CC ? "Afficher mon bilan" : "Afficher mon certificat")), cible);
+  }
+
+  function certificatCC(NT) {
+    const now = new Date(), date = now.toLocaleDateString("fr-FR"), heure = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    const B = bilanCC();
+    const c = code(`${A.id}|${etat.nom}|${B.map(x => `${x.code}:${x.n == null ? "-" : x.n}`).join(";")}|${date}`);
+    const echelle = n => n == null ? "" : "●".repeat(n + 1) + "○".repeat(3 - n);
+    const lignes = [["Compétences visées", "", "", "h"]];
+    B.forEach(x => lignes.push([`${x.code} — ${x.nom}`, x.n == null ? "Non évaluée" : NIV[x.n], echelle(x.n), x.n == null ? "nt" : "n" + x.n]));
+    lignes.push(["Étapes de la séance", "", "", "h"]);
+    ETAPES.slice(0, -1).forEach((t, j) => { const L = dansEtape(j + 1); if (!L.length) return; const fait = L.every(([b]) => etat.res[b.id]);
+      lignes.push([`${j + 1}. ${t}`, fait ? "fait ✓" : "—", fait ? "" : NT, fait ? "" : "nt"]); });
+    const notes = A.blocs.filter(b => b.type !== "cours"), faits = notes.filter(b => etat.res[b.id]);
+    const textes = faits.flatMap(b => etat.res[b.id].textes || []);
+    const reste = notes.length - faits.length;
+    const total = (A.blocs.some(b => (b.parties || []).some(p => ["tableau", "photo", "redaction"].includes(p.type))) ? "Productions à rendre (tableau, capture, rédaction) : évaluées par le professeur." : "")
+      + (reste ? ` ${reste} activité${reste > 1 ? "s" : ""} non terminée${reste > 1 ? "s" : ""}.` : "");
+    const cible = zone.querySelector(".cible-certif"); cible.innerHTML = "";
+    const d = { lignes, textes, total: total.trim(), pied: `${date} à ${heure}`, code: c };
+    cible.append(h("div", { class: "certif" },
+      h("p", { class: "certif-sur" }, "Seconde EMNB · Lycée des métiers Urbain Vitry"), h("h3", {}, "Bilan de compétences"),
+      h("p", { class: "certif-seance" }, A.titre + (projetNom() ? " — " + projetNom() : "")), h("p", { class: "certif-nom" }, etat.nom),
+      h("table", {}, ...lignes.map(([t, s, e, hd]) => hd === "h" ? h("tr", { class: "certif-comp" }, h("td", { colspan: "3" }, t)) : h("tr", { class: hd === "nt" ? "certif-nt" : hd ? "certif-" + hd : "" }, h("td", {}, t), h("td", { class: "sc" }, s), h("td", { class: "ess" }, e)))),
+      textes.length ? h("div", { class: "certif-textes" }, ...textes.map(t => h("p", {}, "« " + t + " »"))) : null,
+      d.total ? h("p", { class: "certif-total" }, d.total) : null,
+      h("p", { class: "certif-pied" }, `${date} à ${heure} · Code de contrôle : `, h("b", {}, c))),
+      h("div", { class: "pied-bloc" }, h("button", { class: "btn", onclick: ev => dossierPDF(d, ev.currentTarget) }, "⬇ Télécharger mon dossier de séance (PDF)"),
+        h("button", { class: "btn sec", onclick: () => imageCertificat(d) }, "Bilan seul (image)"),
+        h("span", { class: "aide" }, "Gardez-le : votre professeur vous dira comment le lui transmettre.")));
   }
 
   function imageCertificat(d, retour) {
@@ -591,15 +656,15 @@
     x.fillStyle = "#c4521f"; x.beginPath(); x.roundRect ? x.roundRect(W / 2 - 34, 78, 68, 68, 12) : x.rect(W / 2 - 34, 78, 68, 68); x.fill();
     txt("2de", 30, 124, { p: 800, c: "#fff" });
     txt("SECONDE EMNB · LYCÉE DES MÉTIERS URBAIN VITRY", 20, 186, { p: 600, c: "#5d6670" });
-    txt("Certificat de séance", 52, 252, { p: 800, c: "#c4521f" });
+    txt(MODE_CC ? "Bilan de compétences" : "Certificat de séance", 52, 252, { p: 800, c: "#c4521f" });
     txt(A.titre + (projetNom() ? " — " + projetNom() : ""), 28, 298, { p: 600 });
     txt(etat.nom, 60, 388, { p: 800 });
     let y = 460; x.strokeStyle = "#dedad0"; x.lineWidth = 1.5;
     d.lignes.forEach(([t, s, e, hd]) => { if (hd === "h") { x.fillStyle = "#e6ecf7"; x.fillRect(130, y - 34, W - 260, 46); txt(t.length > 70 ? t.slice(0, 68) + "…" : t, 22, y, { a: "left", x: 140, p: 800, c: "#1f3a68" }); y += 56; return; }
-      txt(t.length > 52 ? t.slice(0, 50) + "…" : t, 24, y, { a: "left", x: 140 }); txt(s, 26, y, { a: "right", x: 900, p: 700 }); txt(e, 18, y, { a: "right", x: W - 140, c: hd === "nt" ? "#b3261e" : "#5d6670", p: hd === "nt" ? 700 : 400 });
+      { const lim = MODE_CC ? 44 : 52; txt(t.length > lim ? t.slice(0, lim - 2) + "…" : t, 24, y, { a: "left", x: 140 }); } txt(s, 26, y, { a: "right", x: 900, p: 700 }); txt(e, 18, y, { a: "right", x: W - 140, c: hd === "nt" ? "#b3261e" : "#5d6670", p: hd === "nt" ? 700 : 400 });
       x.beginPath(); x.moveTo(140, y + 20); x.lineTo(W - 140, y + 20); x.stroke(); y += 56; });
     blocsTxt.forEach(b => { y += 14; b.forEach(l => { txt(l, 20, y + 10, { c: "#24527a" }); y += 28; }); });
-    if (d.total) txt(d.total, 34, y + 46, { p: 800 });
+    if (d.total) { const tl = couper(d.total, MODE_CC ? 22 : 34, W - 280); tl.forEach((l, k) => txt(l, MODE_CC ? 22 : 34, y + 46 + k * (MODE_CC ? 30 : 42), { p: MODE_CC ? 600 : 800 })); y += (tl.length - 1) * (MODE_CC ? 30 : 42); }
     txt(`${d.pied}  ·  Code de contrôle : ${d.code}`, 22, y + 100, { c: "#5d6670" });
     if (retour) return cv;
     const fichier = `certificat_${A.id}_${norm(etat.nom).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.png`;
@@ -726,7 +791,7 @@
       ecrire(couper(b.titre, 23, W - 2 * M - 470, 800)[0], 23, M + 76, y + 38, { p: 800, c: "#fff" });
       let xp = W - M - 14;
       xp -= pastille(`${n} essai${n > 1 ? "s" : ""}`, xp, y + 37, "#2c4a85", "#fff", 15) + 8;
-      if (res.max) { xp -= pastille(`Final ${res.pts}/${res.max}`, xp, y + 37, res.pts === res.max ? "#ddf3e8" : "#fde9dc", res.pts === res.max ? VERT : ORANGE, 15) + 8;
+      if (res.max && !MODE_CC) { xp -= pastille(`Final ${res.pts}/${res.max}`, xp, y + 37, res.pts === res.max ? "#ddf3e8" : "#fde9dc", res.pts === res.max ? VERT : ORANGE, 15) + 8;
         if (multi) pastille(`1er essai ${pr.pts}/${pr.max}`, xp, y + 37, "#e9edf5", BLEU, 15); }
       y += 76;
       b.parties.forEach((p, k) => {

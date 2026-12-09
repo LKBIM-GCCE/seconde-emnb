@@ -1155,7 +1155,7 @@
       "CC2.2.2",
       "CC2.2.3"
      ],
-     "evaluation": "Formative (tableau de quantités + capture légendée)",
+     "evaluation": "Formative par compétences (sans note) : bilan CC2.2.1, CC2.2.2, CC2.2.3 + tableau et capture légendée",
      "objectifs": [
       "Compter des objets par classe et par niveau",
       "Relever des longueurs, surfaces et volumes dans la maquette",
@@ -1167,7 +1167,7 @@
      "deroule": [
       {
        "temps": "10 min",
-       "etape": "Rappel - Quiz Wayground S2 et calculs flash",
+       "etape": "1. Lancement - Quiz Wayground S2 et calculs flash",
        "eleves": [
         "Répondre au quiz Wayground S2 (projeté)",
         "Faire 3 calculs flash sans calculatrice : 3 500 mm en m ; 4 m × 3 m ; arrondir 40,271 m²"
@@ -1175,7 +1175,7 @@
       },
       {
        "temps": "10 min",
-       "etape": "Lancement - Numérique ou graphique ? (en groupe)",
+       "etape": "2. Introduction - Numérique ou graphique ? (en groupe)",
        "eleves": [
         "Répartir les rôles : pilote, lecteur des plans, secrétaire, porte-parole",
         "Choisir la forme de réponse adaptée à l'économiste et au conducteur de travaux",
@@ -1184,56 +1184,37 @@
       },
       {
        "temps": "10 min",
-       "etape": "Cours - Graphique ou numérique ?",
+       "etape": "3. Cours - Graphique ou numérique ?",
        "eleves": [
         "Lire le cours en ligne : unités, arrondis, forme de réponse"
        ]
       },
       {
-       "temps": "15 min",
-       "etape": "Mission ★ - Compter les objets",
+       "temps": "65 min",
+       "etape": "4. Activité complète - Missions ★ à ★★★★",
        "eleves": [
-        "Compter portes, fenêtres, pièces ou poteaux par niveau (Arborescence › Par type d'objet)",
-        "Compter les murs du RDC et les types de portes différents",
-        "Faire valider par le professeur (code) pour passer au niveau ★★"
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Mission ★★ - Relever et totaliser",
-       "eleves": [
-        "Changer de rôles",
-        "Relever les surfaces de plusieurs pièces et calculer leur total",
-        "Relever une longueur de murs de façade (ou compter des menuiseries) et le périmètre de la dalle",
-        "Faire valider par le professeur pour passer au niveau ★★★"
-       ]
-      },
-      {
-       "temps": "15 min",
-       "etape": "Mission ★★★ - Calculer et vérifier",
-       "eleves": [
-        "Changer de rôles",
-        "Calculer le volume de béton de la dalle du RDC (surface × épaisseur) et le comparer à la maquette",
-        "Repérer une erreur d'unité ; calculer une quantité de carrelage avec 5 % de chutes",
-        "Faire valider par le professeur pour passer au niveau ★★★★"
-       ]
-      },
-      {
-       "temps": "20 min",
-       "etape": "Mission ★★★★ - Transmettre (documents à rendre)",
-       "eleves": [
-        "Produire le tableau de quantités pour l'économiste : reprendre les comptages, trouver surface des pièces, surface brute de la toiture et volume de béton des fondations (additionner plusieurs objets)",
-        "Joindre une capture des portes du RDC mises en couleur (🎨 dans l'arborescence) et écrire sa légende",
-        "Expliquer le choix de chaque forme de réponse"
+        "★ Compter les objets par classe et par niveau, les murs du RDC et les types de portes",
+        "★★ Relever des surfaces et calculer leur total ; relever une longueur de murs et le périmètre de la dalle",
+        "★★★ Calculer le volume de béton de la dalle, repérer une erreur d'unité, calculer le carrelage avec 5 % de chutes",
+        "★★★★ Produire le tableau de quantités et la capture légendée des portes du RDC, puis expliquer ses choix",
+        "Changer de rôles à chaque mission ; faire valider l'étape 4 par le professeur (code)"
        ]
       },
       {
        "temps": "10 min",
-       "etape": "Synthèse élèves",
+       "etape": "5. Synthèse élèves",
        "eleves": [
         "Carte mentale (4 min), sur le site : construire la carte mentale « Quantifier avec la maquette » en plaçant chaque réponse sous la bonne question (attention aux pièges)",
         "Tous ensemble (4 min) : la carte est projetée, la classe propose et justifiez le placement de chaque étiquette",
         "Valider (2 min) : la carte corrigée devient la synthèse et se compare à la fiche synthèse du professeur"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "6. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC2.2.1, CC2.2.2 et CC2.2.3 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
        ]
       }
      ],

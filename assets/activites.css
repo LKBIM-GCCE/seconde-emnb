@@ -382,3 +382,11 @@ body.large main { max-width: 1440px; }
 .certif td.ess { white-space: nowrap; }
 .certif tr.certif-nt td.ess { color: #b3261e; font-weight: 700; }
 .certif tr.certif-nt td { opacity: .85; }
+/* mode compétences : sous-étapes et niveaux de maîtrise */
+.sous-etapes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.sous-etape { border: 1px solid var(--trait, #c9d3e3); background: transparent; color: inherit; border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: .9em; }
+.sous-etape.actif { background: var(--bandeau, #0f2c6e); border-color: var(--bandeau, #0f2c6e); color: #fff; }
+.sous-etape.fait:not(.actif) { border-color: #2e8b57; }
+.certif tr.certif-n0 td.sc { color: #b3261e; } .certif tr.certif-n1 td.sc { color: #c05a00; }
+.certif tr.certif-n2 td.sc { color: #2a62a8; } .certif tr.certif-n3 td.sc { color: #2e8b57; }
+.certif tr[class^="certif-n"] td.ess { letter-spacing: 2px; }

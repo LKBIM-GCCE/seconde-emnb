@@ -3,7 +3,7 @@
  "sequence": "seq03",
  "seance": "s3",
  "titre": "Répondre à l'économiste : tickets quantitatifs",
- "intro": "L'économiste de l'agence a besoin de quantités sur votre projet. En groupe, vous comptez, relevez et totalisez des quantités, vérifiez leur cohérence, puis transmettez vos résultats sous la bonne forme : un tableau de quantités et une capture légendée, relus par un autre groupe.",
+ "intro": "L'économiste de l'agence a besoin de quantités sur votre projet. En groupe, vous comptez, relevez et totalisez des quantités, vérifiez leur cohérence, puis transmettez vos résultats sous la bonne forme : un tableau de quantités et une capture légendée.",
  "blocs": [
   {
    "id": "rappel",
@@ -40,7 +40,9 @@
       }
      ]
     }
-   ]
+   ],
+   "etape": 1,
+   "cc": "CC2.2.3"
   },
   {
    "id": "defi",
@@ -109,14 +111,17 @@
     }
    ],
    "verbe": "Distinguer",
-   "consigne": "Répartissez les rôles, puis décidez en groupe quelle forme de réponse convient à chaque demandeur. Justifiez votre choix : vous le présenterez en 30 secondes."
+   "consigne": "Répartissez les rôles, puis décidez en groupe quelle forme de réponse convient à chaque demandeur. Justifiez votre choix : vous le présenterez en 30 secondes.",
+   "etape": 2,
+   "cc": "CC2.2.3"
   },
   {
    "id": "cours",
    "type": "cours",
    "titre": "Cours — Graphique ou numérique ?",
    "duree": "10 min",
-   "fichier": "seq03-s3-cours.html"
+   "fichier": "seq03-s3-cours.html",
+   "etape": 3
   },
   {
    "id": "compter",
@@ -331,9 +336,12 @@
        "r": 1,
        "explication": "L'arborescence range les objets par niveau et par type : on y lit le nombre d'objets."
       }
-     ]
+     ],
+     "cc": "CC2.2.2"
     }
-   ]
+   ],
+   "etape": 4,
+   "cc": "CC2.2.1"
   },
   {
    "id": "relever",
@@ -343,11 +351,6 @@
    "verbe": "Relever",
    "consigne": "Le secrétaire note chaque valeur avec son unité, le pilote les cherche, le lecteur des plans vérifie sur le PDF. Arrondissez à 2 décimales.",
    "parties": [
-    {
-     "type": "tampon",
-     "code": "ZXF1ZXJyZQ==",
-     "texte": "Montrez vos comptages ★ à votre professeur : s'il les valide, il tape son code pour débloquer le niveau ★★."
-    },
     {
      "type": "projet",
      "choix": [
@@ -664,7 +667,9 @@
       "siege-social"
      ]
     }
-   ]
+   ],
+   "etape": 4,
+   "cc": "CC2.2.1"
   },
   {
    "id": "verifier",
@@ -674,11 +679,6 @@
    "verbe": "Calculer",
    "consigne": "Calculez un volume de béton de deux façons et comparez, vérifiez la cohérence des valeurs, puis calculez une quantité à commander avec des chutes.",
    "parties": [
-    {
-     "type": "tampon",
-     "code": "ZXF1ZXJyZQ==",
-     "texte": "Montrez vos relevés ★★ à votre professeur : s'il les valide, il tape son code pour débloquer le niveau ★★★."
-    },
     {
      "type": "projet",
      "choix": [
@@ -897,7 +897,8 @@
        "r": 1,
        "explication": ""
       }
-     ]
+     ],
+     "cc": "CC2.2.2"
     },
     {
      "type": "nombre",
@@ -987,7 +988,9 @@
       "siege-social"
      ]
     }
-   ]
+   ],
+   "etape": 4,
+   "cc": "CC2.2.3"
   },
   {
    "id": "transmettre",
@@ -997,11 +1000,6 @@
    "verbe": "Produire",
    "consigne": "Vous transmettez vos résultats sous deux formes. Pour l'économiste, qui va chiffrer : un tableau de quantités. Reprenez vos comptages de la mission ★, puis cherchez dans la maquette 3 nouvelles valeurs : surface des pièces, surface de la toiture, volume de béton (additionnez si plusieurs objets). Pour le conducteur de travaux, qui demande « Où sont les portes du RDC ? » : une capture de la maquette avec sa légende.",
    "parties": [
-    {
-     "type": "tampon",
-     "code": "ZXF1ZXJyZQ==",
-     "texte": "Montrez vos résultats ★★★ à votre professeur : s'il les valide, il tape son code pour débloquer le niveau ★★★★."
-    },
     {
      "type": "projet",
      "choix": [
@@ -1175,8 +1173,16 @@
      "question": "Expliquez pourquoi le tableau convient à l'économiste et la capture légendée au conducteur de travaux.",
      "min": 60,
      "exemple": "L'économiste va chiffrer : il lui faut des quantités avec leurs unités. Le conducteur doit localiser les portes : une image légendée se comprend sans explication."
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "texte": "Montrez votre tableau et votre capture légendée à votre professeur. S'il valide votre travail, il tape son code : vous pourrez alors valider l'étape 4.",
+     "titre": "5. Faire valider l'étape 4 par votre professeur"
     }
-   ]
+   ],
+   "etape": 4,
+   "cc": "CC2.2.3"
   }
  ],
  "plans": {
@@ -1185,5 +1191,12 @@
   "maison-quartier": "plans/maison-quartier.pdf",
   "siege-social": "plans/siege-social.pdf",
   "agence-architecte": "plans/agence-architecte.pdf"
- }
+ },
+ "etapes": [
+  "Lancement",
+  "Introduction",
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ]
 }

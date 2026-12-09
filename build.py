@@ -27,7 +27,7 @@ for a in ACTS.values():
     if not sy or any(b["id"] == "synthese" for b in a["blocs"]):
         continue
     a["blocs"].append({
-        "id": "synthese", "type": "exercice", "titre": "Synthèse de la séance", "duree": "10 min", "verbe": "Résumer",
+        "id": "synthese", "type": "exercice", "titre": "Synthèse de la séance", "duree": "10 min", "verbe": "Résumer", **({"etape": 5} if a.get("etapes") else {}),
         "consigne": "Non notée. Vous construisez vous-même la synthèse de la séance, en 3 temps, au rythme de votre professeur.",
         "parties": [
             {"type": "carte", "titre": "1. Carte mentale · 4 min — Construire la carte mentale de la séance",
@@ -386,8 +386,19 @@ def VIS(a):
 
 
 NOTES = ("ordre", "indices", "associer", "grille", "vraifaux", "qcm", "saisie", "nombre", "schema")
+def competences_seance(a):
+    """Compétences rattachées aux questions de la séance (champ cc du bloc ou de la partie), dans l'ordre du référentiel."""
+    COMP = json.loads((RACINE / "data" / "progression.json").read_text(encoding="utf-8"))["competences"]
+    vus = {p.get("cc") or b.get("cc") for b in a["blocs"] for p in b.get("parties", []) if p["type"] in NOTES} - {None}
+    lib = lambda c: COMP[c]["libelle"] if isinstance(COMP.get(c), dict) else COMP.get(c, c)
+    cle = lambda c: [int(x) for x in c[2:].split(".")]
+    return [{"code": c, "nom": lib(c)} for c in sorted(vus, key=cle)]
+
+
 def ids_verif(a):
     """Ordre des scores contrôlés par le code du certificat (même liste côté page et côté vérification)."""
+    if a.get("etapes"):
+        return {"cc": [c["code"] for c in competences_seance(a)]}
     if a.get("grille"):
         auto = {p["critere"] for b in a["blocs"] for p in b.get("parties", []) if p.get("critere") and p["type"] in NOTES}
         return [c["id"] for g in a["grille"] for c in g["criteres"] if c["id"] in auto]
@@ -397,7 +408,7 @@ def ids_verif(a):
 def page_en_ligne(s, i, a):
     x = s["seances"][i]
     meta = {"_seq": {"numero": s["numero"], "titre": s["titre"], "seance": f"S{i+1:02d}", "seanceTitre": x["titre"], "annee": SITE.get("annee", ""), "etab": SITE.get("etablissement", ""), "prof": SITE.get("enseignant", "")}}
-    donnees = json.dumps({**{k: v for k, v in a.items() if k != "_cours"}, **meta, "verif": ids_verif(a)}, ensure_ascii=False).replace("</", "<\\/")
+    donnees = json.dumps({**{k: v for k, v in a.items() if k != "_cours"}, **meta, "verif": ids_verif(a), **({"competences": competences_seance(a)} if a.get("etapes") else {})}, ensure_ascii=False).replace("</", "<\\/")
     contenu = f'''
 <section class="titre-seance en-ligne"><p class="numero-seq">{e(s["numero"])} · séance {i+1} en ligne</p><h1>{e(x["titre"])}</h1>
 <p class="chapo">{e(a["intro"])}</p>{(f'<p><a class="lien-grille" href="{x["id"]}.html#grille">📋 Lire la grille d\'évaluation avant de commencer</a></p>' if bloc_grille(s, x) else "")}</section>
@@ -418,14 +429,20 @@ def page_verifier():
 <label>Séance <select name="act">ACTS_OPTIONS</select></label>
 <label>Nom tel qu'écrit <input name="nom" required></label>
 <label>Date (jj/mm/aaaa) <input name="date" required placeholder="29/10/2026"></label>
-<label>Scores dans l'ordre, séparés par des espaces <input name="sc" required placeholder="7/8 15/16 - 11/12"> <small>(tapez « - » pour une activité non terminée)</small></label>
+<label id="l-sc">Scores dans l'ordre, séparés par des espaces <input name="sc" placeholder="7/8 15/16 - 11/12"> <small>(tapez « - » pour une activité non terminée)</small></label>
+<div id="l-cc"></div>
 <label>Code lu sur le certificat <input name="code" required placeholder="AB-12CD"></label>
 <button class="btn">Vérifier</button></form><p id="vr" class="score"></p></section>
 <script>
 const IDS = ACTS_IDS;
 function code(t){let x=2166136261;for(const ch of t+"|emnb-urbain-vitry"){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)>>>0;}const s=x.toString(36).toUpperCase().padStart(7,"0");return s.slice(0,2)+"-"+s.slice(2,6);}
-document.getElementById("v").onsubmit=ev=>{ev.preventDefault();const f=new FormData(ev.target);const act=f.get("act");
-const sc=f.get("sc").trim().split(/\\s+/);const ligne=IDS[act].map((id,k)=>id+":"+(sc[k]||"")).join(";");
+const NIV=["Aucune maîtrise","Peu de maîtrise","Maîtrise partielle","Maîtrise totale"];
+const sel=document.querySelector("[name=act]");
+function champs(){const L=IDS[sel.value],cc=!Array.isArray(L);document.getElementById("l-sc").hidden=cc;
+document.getElementById("l-cc").innerHTML=cc?L.cc.map(c=>`<label>${c} — niveau lu sur le bilan <select name="cc-${c}"><option value="-">Non évaluée</option>${NIV.map((n,k)=>`<option value="${k}">${n}</option>`).join("")}</select></label>`).join(""):"";}
+sel.onchange=champs;champs();
+document.getElementById("v").onsubmit=ev=>{ev.preventDefault();const f=new FormData(ev.target);const act=f.get("act");const L=IDS[act];
+const sc=(f.get("sc")||"").trim().split(/\\s+/);const ligne=Array.isArray(L)?L.map((id,k)=>id+":"+(sc[k]||"")).join(";"):L.cc.map(c=>c+":"+f.get("cc-"+c)).join(";");
 const ok=code(act+"|"+f.get("nom").trim()+"|"+ligne+"|"+f.get("date").trim())===f.get("code").trim().toUpperCase();
 const r=document.getElementById("vr");r.textContent=ok?"✔ Certificat authentique":"✘ Le code ne correspond pas : certificat modifié ou mal recopié";r.className="score "+(ok?"ok":"ko");};
 </script>'''

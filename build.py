@@ -491,9 +491,12 @@ var c=document.querySelector('.mj-compteur');if(c){c.querySelector('b').textCont
 <figcaption><span class="mj-maison-hint">👆 Touche une pastille jaune, ou choisissez un jeu dans la liste plus bas.</span>Astuce : chaque jeu a jusqu'à 3 étapes — <b>Découvrir</b> (explorer les planches), <b>S'entraîner</b> (questions qui changent à chaque partie), <b>Se défier</b> (un défi pour aller plus loin).</figcaption></figure>
 <section><h2 class="titre-section">Tous les jeux {cote(f"{len(entrees)} thèmes")}</h2><ul class="mj-cartes">{cartes}</ul></section>
 <section class="mj-bonus"><h2 class="titre-section">En plus : préparez votre stage {cote("soutien au parcours")}</h2>
-<a class="mj-bonus-carte" href="jeux/orientation/cible-ton-stage.html"><span class="mj-emo" aria-hidden="true">🎯</span>
-<div><h3>Cible votre stage</h3><p>Où travaille un technicien d'études du bâtiment ? Triez les structures, conseille des élèves, puis trouvez les 3 types d'entreprises à démarcher pour votre PFMP.</p>
-<span class="mj-etape">▶ Jouer · 3 planches</span></div></a></section>
+<div class="mj-bonus-liste"><a class="mj-bonus-carte" href="jeux/orientation/cible-ton-stage.html" ><span class="mj-emo" aria-hidden="true">🎯</span>
+<div><h3>1. Ciblez votre stage</h3><p>Où travaille un technicien d'études du bâtiment ? Triez les structures, conseillez des élèves, puis trouvez les 3 types d'entreprises à démarcher pour votre PFMP.</p>
+<span class="mj-etape">▶ Jouer · 3 planches</span></div></a>
+<a class="mj-bonus-carte" href="jeux/orientation/decroche-ton-stage.html"><span class="mj-emo" aria-hidden="true">📞</span>
+<div><h3>2. Décrochez votre stage</h3><p>Appels, répondeur, visite à l'accueil, mail de relance, mini-entretien : entraînez-vous à convaincre une entreprise, puis générez votre propre script de présentation.</p>
+<span class="mj-etape">▶ Jouer · 6 missions + mon script</span></div></a></div></section>
 {script}""", fil=[("Accueil", "index.html"), ("Jeux", None)], classe="p-accueil")
 
 

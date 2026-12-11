@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cible votre stage</title>
+<title>Ciblez votre stage — Seconde EMNB</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout : une planche de plan avec cartouche en tête ; chaque niveau = une planche. Mono = annotations de plan. */
 :root{
-  --paper:#f3f4f0; --sheet:#fbfbf8; --ink:#1d2a3a; --muted:#5d6876; --line:#c9cdc6; --grid:#e4e6e0;
-  --ee:#b0601c; --ee-soft:#f4e3d2; --aa:#2c5f8d; --aa-soft:#dbe6f1; --both:#5b4a86; --both-soft:#e6e1f0;
-  --ok:#2f7d4f; --ok-soft:#dcefe3; --ko:#b23a3a; --ko-soft:#f6dede;
-  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
-  --f-body:"Barlow","Segoe UI",system-ui,sans-serif;
+  --paper:#eef3f9; --sheet:#ffffff; --ink:#13223f; --muted:#55637e; --line:#cfd9e8; --grid:rgba(31,85,214,.07);
+  --ee:#c4521f; --ee-soft:#fde7da; --aa:#1f55d6; --aa-soft:#dfe8fb; --both:#5b4a86; --both-soft:#e9e4f5;
+  --ok:#1f8a5b; --ok-soft:#ddf3e8; --ko:#c62828; --ko-soft:#fdecea; --nav:#0f2c6e; --y:#ffc52e; --or:#f2600f;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#141a22; --sheet:#1b222c; --ink:#e7ebf0; --muted:#9aa5b2; --line:#33404e; --grid:#222b36;
-  --ee:#e39352; --ee-soft:#3a2a1c; --aa:#7fb0dd; --aa-soft:#1d2e40; --both:#ab9be0; --both-soft:#2b2640;
-  --ok:#6cc391; --ok-soft:#1c3326; --ko:#ea7d7d; --ko-soft:#3a2020; color-scheme:dark}}
+  --paper:#0b1630; --sheet:#12213f; --ink:#e7eefb; --muted:#9fb0cc; --line:#2a3c62; --grid:rgba(127,166,255,.07);
+  --ee:#ff8a47; --ee-soft:#3b2416; --aa:#7fa6ff; --aa-soft:#1b2f57; --both:#ab9be0; --both-soft:#2b2640;
+  --ok:#6cc391; --ok-soft:#123425; --ko:#ea7d7d; --ko-soft:#3a1712; --nav:#1e3a7a; --or:#ff8a47; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#141a22; --sheet:#1b222c; --ink:#e7ebf0; --muted:#9aa5b2; --line:#33404e; --grid:#222b36;
-  --ee:#e39352; --ee-soft:#3a2a1c; --aa:#7fb0dd; --aa-soft:#1d2e40; --both:#ab9be0; --both-soft:#2b2640;
-  --ok:#6cc391; --ok-soft:#1c3326; --ko:#ea7d7d; --ko-soft:#3a2020; color-scheme:dark}
+  --paper:#0b1630; --sheet:#12213f; --ink:#e7eefb; --muted:#9fb0cc; --line:#2a3c62; --grid:rgba(127,166,255,.07);
+  --ee:#ff8a47; --ee-soft:#3b2416; --aa:#7fa6ff; --aa-soft:#1b2f57; --both:#ab9be0; --both-soft:#2b2640;
+  --ok:#6cc391; --ok-soft:#123425; --ko:#ea7d7d; --ko-soft:#3a1712; --nav:#1e3a7a; --or:#ff8a47; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
@@ -41,7 +41,7 @@ p{margin:0}
 .mono{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
 /* Cartouche */
-.cartouche{background:var(--sheet);border:2px solid var(--ink);display:grid;grid-template-columns:1fr auto}
+.cartouche{background:var(--sheet);border:2px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 6px 0 var(--y);display:grid;grid-template-columns:1fr auto}
 .cart-main{padding:18px 20px;border-right:2px solid var(--ink);display:flex;flex-direction:column;gap:8px;min-width:0}
 .cart-side{display:grid;grid-template-rows:repeat(3,1fr);min-width:150px}
 .cart-side div{padding:8px 14px;border-bottom:1px solid var(--ink);display:flex;flex-direction:column;justify-content:center}
@@ -127,18 +127,27 @@ p{margin:0}
 .total .mono{display:block}
 .footer{font-size:.8rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.card,.feedback,.result{animation:in .25s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
+/* barre de navigation des jeux (comme les autres jeux du site) */
+.jeux-barre{max-width:960px;margin:12px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px;font-family:var(--f-body)}
+.jeux-barre a{text-decoration:none;font-weight:700}
+.jeux-retour{background:#0f2c6e;color:#fff;padding:7px 12px;border-radius:8px}
+.jeux-retour:hover{background:var(--or)}
+.jeux-theme{font-family:var(--f-display);font-weight:800;color:var(--ink)}
+.jeux-etapes{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.jeux-etapes a{color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);padding:5px 10px;border-radius:20px;font-size:14px}
+.jeux-etapes a[aria-current=page]{background:var(--y);border-color:var(--y);color:#13223f}
+@media(max-width:600px){.jeux-etapes{margin-left:0}}
 </style>
 </head>
 <body>
-<nav style="max-width:960px;margin:12px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;font:600 15px/1 var(--f-body)">
-<a href="../../jeux.html" style="background:var(--ink);color:var(--sheet);text-decoration:none;padding:8px 12px">🏠 La maison des jeux</a>
-<a href="../../index.html" style="color:var(--ink);padding:8px 4px">Accueil du site</a></nav>
+<nav class="jeux-barre" aria-label="Navigation des jeux"><a class="jeux-retour" href="../../jeux.html">🏠 La maison des jeux</a><span class="jeux-theme">Préparer votre stage</span><span class="jeux-etapes"><a href="cible-ton-stage.html" aria-current="page">🎯 Ciblez votre stage</a><a href="decroche-ton-stage.html">📞 Décrochez votre stage</a></span></nav>
+<script>(function(){try{var k="emnb-jeux-vus",v=JSON.parse(localStorage.getItem(k)||"[]");if(v.indexOf("orientation/cible")<0){v.push("orientation/cible");localStorage.setItem(k,JSON.stringify(v))}}catch(e){}})()</script>
 
 <div class="wrap">
   <header class="cartouche">
     <div class="cart-main">
       <span class="mono">Seconde EMNB · Soutien au parcours · Recherche de PFMP</span>
-      <h1>Cible votre stage</h1>
+      <h1>Ciblez votre stage</h1>
       <p class="lede">Où travaille un technicien d'études du bâtiment ? Triez les structures, aidez des élèves à choisir, puis trouvez les 3 types d'entreprises que vous allez démarcher.</p>
     </div>
     <div class="cart-side">
@@ -176,7 +185,7 @@ p{margin:0}
         <div><span class="mono">Planche 02 · Mises en situation</span><h2>Le bon endroit</h2></div>
         <span class="mono" id="c2">1 / 10</span>
       </div>
-      <p class="consigne">Ces élèves de seconde cherchent leur stage. Conseille à chacun la structure la plus adaptée à son projet.</p>
+      <p class="consigne">Ces élèves de seconde cherchent leur stage. Conseillez à chacun la structure la plus adaptée à son projet.</p>
       <div class="progress" id="pg2"></div>
       <div id="z2"></div>
     </section>

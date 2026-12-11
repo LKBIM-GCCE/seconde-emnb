@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Décrochez votre stage — Seconde EMNB</title>
+<meta name="claude:search" content="Jeu de rôle pour préparer la recherche de stage (seconde EMNB) : appels, visites, mail, mini-entretien, mise en valeur et script de présentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f9;--ink:#13223f;--blue:#0f2c6e;--y:#ffc52e;--or:#f2600f;--card:#fff;--mute:#55637e;--ok:#1f8a5b;--mid:#c77700;--ko:#c62828;--line:#cfd9e8;--ctx:#dfe8fb;--g-bg:#ddf3e8;--m-bg:#fdf0dd;--k-bg:#fdecea}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1630;--ink:#e7eefb;--blue:#1e3a7a;--card:#12213f;--mute:#9fb0cc;--line:#2a3c62;--or:#ff8a47;--ctx:#1b2f57;--g-bg:#123425;--m-bg:#3a2c10;--k-bg:#3a1712}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1630;--ink:#e7eefb;--blue:#1e3a7a;--card:#12213f;--mute:#9fb0cc;--line:#2a3c62;--or:#ff8a47;--ctx:#1b2f57;--g-bg:#123425;--m-bg:#3a2c10;--k-bg:#3a1712}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:0 8px;background:var(--bg);background-image:linear-gradient(rgba(31,85,214,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,85,214,.07) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;min-height:44px;border-radius:14px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* barre de navigation des jeux (comme les autres jeux du site) */
+.jeux-barre{max-width:860px;margin:10px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px}
+.jeux-barre a{text-decoration:none;font-weight:700}
+.jeux-retour{background:#0f2c6e;color:#fff;padding:7px 12px;border-radius:8px}
+.jeux-retour:hover{background:var(--or)}
+.jeux-theme{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--ink)}
+.jeux-etapes{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.jeux-etapes a{color:var(--ink);background:var(--card);border:1.5px solid var(--line);padding:5px 10px;border-radius:20px;font-size:14px}
+.jeux-etapes a[aria-current=page]{background:var(--y);border-color:var(--y);color:#13223f}
+@media(max-width:600px){.jeux-etapes{margin-left:0}}
+main{padding-top:22px}
+</style>
+</head>
+<body>
+<style>
+header.top{background:var(--blue);color:#fff;border-radius:10px 10px 0 0;margin-top:10px;max-width:860px;margin-inline:auto;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding:18px 16px}
+header.top h1{font-size:clamp(28px,6vw,44px);cursor:pointer}
+header.top h1 span{color:var(--y)}
+header.top .sc{margin-left:auto;background:var(--y);color:#13223b;font-weight:600;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.tape{max-width:860px;margin:0 auto;height:12px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,#13223b 18px 36px)}
+</style>
+<nav class="jeux-barre" aria-label="Navigation des jeux"><a class="jeux-retour" href="../../jeux.html">🏠 La maison des jeux</a><span class="jeux-theme">Préparer votre stage</span><span class="jeux-etapes"><a href="cible-ton-stage.html">🎯 Ciblez votre stage</a><a href="decroche-ton-stage.html" aria-current="page">📞 Décrochez votre stage</a></span></nav>
+<script>(function(){try{var k="emnb-jeux-vus",v=JSON.parse(localStorage.getItem(k)||"[]");if(v.indexOf("orientation/decroche")<0){v.push("orientation/decroche");localStorage.setItem(k,JSON.stringify(v))}}catch(e){}})()</script>
+<header class="top"><div class="wrap"><h1 id="home">Décrochez <span>votre stage</span></h1><div class="sc" id="score">0 pt</div></div></header>
+<div class="tape"></div>
+
+<style>
+main{padding:22px 0 48px}
+.intro{font-size:17px;color:var(--mute);margin:0 0 18px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.mc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.mc:hover{transform:translateY(-3px);border-color:var(--or)}
+.mc h3{font-size:24px}
+.mc p{margin:0;color:var(--mute);font-size:15px}
+.mc .n{font-family:"Bricolage Grotesque";font-weight:800;background:var(--y);color:#13223b;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+.stars{color:var(--y);font-size:20px;letter-spacing:2px;-webkit-text-stroke:1px #a77a00}
+.tips{margin-top:26px;background:var(--card);border-left:6px solid var(--or);border-radius:14px;padding:16px 18px}
+.tips h2{font-size:24px;margin-bottom:6px}
+.tips ul{margin:0;padding-left:20px}
+.tips li{margin:4px 0}
+</style>
+
+<style>
+.scene{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:end;margin:8px 0 18px}
+@media(max-width:520px){.scene{grid-template-columns:72px 1fr}}
+.av svg{width:100%;height:auto;display:block}
+.bub{background:var(--card);border:2px solid var(--line);border-radius:20px 20px 20px 4px;padding:14px 16px;font-size:17px;position:relative}
+.bub small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.ctx{font-size:14px;color:var(--mute);background:var(--ctx);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.prog{display:flex;gap:6px;margin:6px 0 4px}
+.prog i{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.prog i.d{background:var(--y)}
+.mh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mh h2{font-size:clamp(26px,5vw,36px)}
+.back{background:transparent;color:var(--mute);padding:0 10px;margin-left:auto;text-decoration:underline}
+.opts{display:grid;gap:10px}
+.opt{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:left;padding:12px 16px;font-size:16px;display:flex;gap:12px;align-items:flex-start}
+.opt b{font-family:"Bricolage Grotesque";background:var(--blue);color:#fff;border-radius:8px;min-width:30px;height:30px;display:grid;place-items:center;flex:none}
+.opt:hover:not(:disabled){border-color:var(--or)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.g{opacity:1;border-color:var(--ok);background:var(--g-bg)}
+.opt.m{opacity:1;border-color:var(--mid);background:var(--m-bg)}
+.opt.k{opacity:1;border-color:var(--ko);background:var(--k-bg)}
+.fb{margin-top:14px;border-radius:16px;padding:14px 16px;color:#fff;animation:pop .25s}
+.fb.g{background:var(--ok)}.fb.m{background:var(--mid)}.fb.k{background:var(--ko)}
+.fb h3{font-size:22px;margin-bottom:4px}
+.fb p{margin:0}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.nx{margin-top:14px;background:var(--y);color:#13223b;font-weight:600;padding:0 22px;font-size:17px}
+.end{text-align:center;background:var(--card);border-radius:22px;padding:26px 18px;border:2px solid var(--line)}
+.end .big{font-family:"Bricolage Grotesque";font-weight:800;font-size:56px;color:var(--or)}
+.end .stars{font-size:40px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--ink);padding:0 18px}
+</style>
+
+<style>
+.pf{display:grid;gap:12px;background:var(--card);border-radius:18px;padding:18px;border:2px solid var(--line)}
+.pf label{font-weight:600;font-size:15px;display:grid;gap:4px}
+.pf input,.pf select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);border:2px solid var(--line);color:var(--ink);padding:0 14px;border-radius:99px;min-height:40px;font-size:15px}
+.chip.on{background:var(--y);border-color:var(--y);color:#13223b;font-weight:600}
+.out{background:#0f2c6e;color:#fff;border-radius:18px;padding:18px;margin-top:14px;white-space:pre-wrap;font-size:16px}
+.out h3{font-size:22px;color:var(--y);margin-bottom:6px}
+</style>
+
+<main class="wrap" id="app"></main>
+
+<script>
+{
+const AV={
+patron:`<svg viewBox="0 0 100 120"><rect x="18" y="72" width="64" height="48" rx="18" fill="#163a6b"/><path d="M42 72l8 14 8-14" fill="#fff"/><circle cx="50" cy="44" r="26" fill="#e9b48a"/><path d="M24 40c2-18 16-24 26-24s24 6 26 24c-6-8-14-10-26-10s-20 2-26 10z" fill="#3b2a20"/><rect x="33" y="40" width="14" height="10" rx="3" fill="none" stroke="#13223b" stroke-width="2.5"/><rect x="53" y="40" width="14" height="10" rx="3" fill="none" stroke="#13223b" stroke-width="2.5"/><path d="M47 45h6" stroke="#13223b" stroke-width="2.5"/><path d="M42 60q8 5 16 0" stroke="#7a3d26" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="70" y="56" width="10" height="20" rx="3" fill="#13223b"/></svg>`,
+accueil:`<svg viewBox="0 0 100 120"><rect x="18" y="72" width="64" height="48" rx="18" fill="#c8371e"/><circle cx="50" cy="44" r="26" fill="#b97c55"/><path d="M22 52c-4-26 12-36 28-36s32 10 28 36c-2-12-8-20-28-22-20 2-26 10-28 22z" fill="#1d1410"/><circle cx="41" cy="45" r="3" fill="#13223b"/><circle cx="59" cy="45" r="3" fill="#13223b"/><path d="M42 58q8 6 16 0" stroke="#5a2a18" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+moi:`<svg viewBox="0 0 100 120"><rect x="18" y="72" width="64" height="48" rx="18" fill="#f5b700"/><circle cx="50" cy="44" r="26" fill="#d9a074"/><path d="M24 38c4-16 16-20 26-20s22 4 26 20c-8-6-16-6-26-6s-18 0-26 6z" fill="#13223b"/><circle cx="41" cy="46" r="3" fill="#13223b"/><circle cx="59" cy="46" r="3" fill="#13223b"/><path d="M43 58q7 5 14 0" stroke="#7a3d26" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M26 30l48 0" stroke="#f5b700" stroke-width="7" stroke-linecap="round"/></svg>`
+};
+
+const FO="seconde EMNB, études et modélisation numérique du bâtiment, au lycée Urbain Vitry";
+const M=[
+{id:"qui",t:"Qui fait quoi ?",d:"Architecte, économiste, maître d'œuvre, bureau d'études : savez-vous ce que fait chacun ?",av:"moi",who:"Quiz métiers",s:[
+{q:"Qui conçoit le bâtiment avec le client et dépose le permis de construire ?",o:[
+["L'architecte",2,"Oui. L'architecte imagine le projet, dessine les plans et monte le dossier de permis de construire. Pour un particulier, il est obligatoire au-delà de 150 m² de surface de plancher."],
+["Le bureau d'études",1,"Il participe aux études techniques, mais c'est l'architecte ou le maître d'œuvre qui conçoit le projet et dépose le permis."],
+["L'économiste de la construction",0,"Non, lui s'occupe du coût du projet. C'est l'architecte qui conçoit et dépose le permis."]]},
+{q:"Qui calcule le coût du bâtiment, fait les métrés et rédige les pièces écrites (CCTP, DPGF) ?",o:[
+["L'économiste de la construction",2,"Exactement. Il mesure, estime, chiffre et rédige les documents que les entreprises utilisent pour répondre."],
+["Le maître d'œuvre",1,"Il peut faire des estimations, mais le spécialiste des coûts et des pièces écrites, c'est l'économiste."],
+["Le maçon",0,"Le maçon construit. Le chiffrage du projet entier, c'est le travail de l'économiste de la construction."]]},
+{q:"Qui conçoit souvent des maisons individuelles et coordonne les entreprises sur le chantier, sans être architecte ?",o:[
+["Le maître d'œuvre",2,"Oui. Il conçoit les petits projets, consulte les entreprises et suit le chantier jusqu'à la réception."],
+["L'architecte",1,"L'architecte peut aussi le faire. Mais celui qui fait ce travail sans être architecte, c'est le maître d'œuvre."],
+["L'économiste de la construction",0,"Non, l'économiste s'occupe des coûts, pas de la conception."]]},
+{q:"Qui calcule les poutres, les fondations, le chauffage ou la ventilation ?",o:[
+["Le bureau d'études",2,"Exactement. Structure, thermique, fluides : les bureaux d'études font les calculs techniques et les plans d'exécution."],
+["L'architecte",1,"Il donne la forme du bâtiment, mais les calculs techniques sont confiés à un bureau d'études."],
+["L'économiste de la construction",0,"Non, il chiffre, il ne dimensionne pas."]]},
+{q:"Dans ces 4 structures, qu'allez-vous sûrement faire pendant votre stage ?",o:[
+["Observer, redessiner des plans, faire des métrés simples, classer des documents, aller sur chantier si possible.",2,"C'est ça. Vous découvrez le métier en participant à de petites tâches. Proposez votre aide !"],
+["Seulement regarder les autres travailler.",1,"Vous allez observer, oui, mais aussi participer. Plus vous posez de questions, plus on vous confie de choses."],
+["Dessiner seul un projet complet.",0,"En seconde, vous venez apprendre : personne ne vous confiera un projet entier, et c'est normal."]]}
+]},
+{id:"tel",t:"Au téléphone",d:"Vous appelez un cabinet d'architecture : accueil, répondeur, le patron… et l'adresse mail.",av:"patron",who:"Cabinet d'architecture",s:[
+{c:"Ça sonne… quelqu'un décroche.",q:"Cabinet Durand Architecture, bonjour !",o:[
+["Bonjour madame, je m'appelle Lina Martin, je suis élève en seconde EMNB au lycée Urbain Vitry. Pourrais-je parler à la personne qui s'occupe des stages, s'il vous plaît ?",2,"Parfait. Prénom, nom, qui vous êtes, ce que vous voulez : en une phrase, la personne sait tout."],
+["Bonjour, vous prenez des stagiaires ?",1,"Poli, mais la personne ne sait pas qui vous êtes. Commencez toujours par vous présenter."],
+["Allô ? C'est pour un stage.",0,"« Allô » sans bonjour ni présentation : mauvaise première impression. On ne vous connaît pas encore, soyez formel."]]},
+{c:"La secrétaire vous répond.",q:"Monsieur Durand est en rendez-vous. C'est à quel sujet ?",o:[
+["Je cherche un stage de quelques semaines dans le cadre de ma formation. J'ai les dates exactes avec moi si besoin.",2,"Très bien. Avoir ses dates sous les yeux pendant l'appel, c'est rassurant pour vous et pour l'entreprise."],
+["C'est pour un stage, mais je sais plus trop les dates.",0,"Préparez toujours votre fiche avant d'appeler : dates, durée, nom du lycée, nom du prof référent."],
+["C'est personnel.",0,"Ce n'est pas personnel, c'est professionnel. Expliquez simplement que vous cherchez un stage."]]},
+{c:"Elle ne peut pas vous passer le responsable.",q:"Rappelez plus tard.",o:[
+["D'accord. À quel moment puis-je le joindre ? Et pouvez-vous me rappeler son nom, s'il vous plaît ?",2,"Excellent réflexe. Vous repartez avec un nom et un créneau : votre prochain appel sera bien plus facile."],
+["Je peux vous envoyer mon CV par mail en attendant ?",1,"Bonne idée, mais demandez aussi quand rappeler et le nom du responsable. Notez tout !"],
+["Ok, au revoir.",0,"Vous raccrochez sans rien obtenir. Demandez toujours : un nom, un créneau ou une adresse mail."]]},
+{c:"Jeudi, 10h. Vous rappelez… et vous tombez sur le répondeur.",q:"« Vous êtes bien chez Durand Architecture. Laissez-nous un message après le bip. »",o:[
+["Bonjour, Lina Martin, élève en seconde EMNB au lycée Urbain Vitry. Je souhaite vous parler d'un stage. Vous pouvez me joindre au 06… Je rappellerai demain matin. Merci, bonne journée.",2,"Message parfait : court, clair, avec votre numéro et le moment où vous rappellez. Préparez-le à l'écrit avant d'appeler."],
+["Je raccroche sans rien dire.",1,"Pas grave, mais un message court laisse une trace : on peut vous rappeler, et on se souviendra de votre nom."],
+["Euh… c'est pour un stage… voilà… au revoir.",0,"Sans nom ni numéro, personne ne peut vous rappeler. Écrivez votre message à l'avance."]]},
+{c:"Le lendemain, M. Durand décroche.",q:"Oui bonjour. Pourquoi vous voulez faire votre stage chez nous ?",o:[
+["J'ai vu sur votre site que vous faites des maisons et des rénovations. J'aimerais découvrir comment on passe du croquis aux plans.",2,"Vous montrez que vous vous êtes renseigné. C'est ce qui fait la différence avec les autres candidats."],
+["Parce que c'est près de chez moi.",1,"C'est honnête et utile, mais ajoutez une raison liée au métier : ce que l'entreprise fait et qui vous intéresse."],
+["Je sais pas, j'ai appelé tout le monde.",0,"Même si c'est vrai, ne le dites pas ! Prenez 2 minutes pour regarder leur site avant d'appeler."]]},
+{q:"Et vous savez faire quoi, en seconde ?",o:[
+["Je commence à dessiner des plans et à modéliser en 3D au lycée. Je suis ponctuel, curieux et j'aime le travail soigné. Je suis là pour apprendre.",2,"Vous parlez de ce que vous savez faire ET de vos qualités. Un patron ne demande pas un expert, il veut quelqu'un de motivé et fiable."],
+["Je suis motivé.",1,"Bien, mais trop court. Prouvez-le : ce que vous apprenez au lycée, une ou deux qualités."],
+["Rien, je suis qu'en seconde.",0,"Ne vous dévalorisez jamais ! Vous savez déjà des choses : lire un plan, modéliser, être à l'heure…"]]},
+{q:"Bon, envoyez-moi votre CV et je regarde.",o:[
+["Très bien, à quelle adresse mail ? Je vous l'envoie aujourd'hui. Merci beaucoup pour votre temps, bonne journée !",2,"Bravo : vous notez l'adresse, vous vous engagez sur un délai et vous remerciez. Envoyez-le vraiment aujourd'hui !"],
+["Merci, au revoir.",1,"Poli, mais vous n'avez pas demandé l'adresse mail. Comment allez-vous envoyer le CV ?"],
+["Ok.",0,"Trop sec. Terminez toujours par un merci et une formule de politesse."]]}
+]},
+{id:"phy",t:"En personne",d:"Vous déposez votre CV dans un bureau d'études : tenue, accueil, documents, rebond après un refus.",av:"accueil",who:"Accueil du bureau d'études",s:[
+{c:"Avant de partir : vous choisissez votre tenue.",q:"Comment vous habillez-vous pour déposer votre CV ?",o:[
+["Tenue propre et simple : jean propre, haut correct, chaussures propres.",2,"Exactement. Pas besoin de costume : propre et soigné, ça suffit."],
+["Jogging et capuche, c'est juste pour déposer un papier.",0,"Vous pourriez croiser le patron à l'accueil. La première impression se fait en quelques secondes."],
+["Costume-cravate.",1,"Pas faux, mais un peu trop pour un stage de seconde. Une tenue propre et simple est plus naturelle."]]},
+{c:"Vous entrez. Vous avez encore vos écouteurs.",q:"(La personne de l'accueil lève les yeux vers vous.)",o:[
+["J'enlève mes écouteurs, je la regarde et je dis : « Bonjour madame. »",2,"Parfait : écouteurs rangés, regard, bonjour. Les trois gestes qui comptent."],
+["J'attends qu'elle me parle.",0,"C'est à vous de saluer en premier : c'est vous qui venez demander quelque chose."],
+["« Bonjour » en gardant un écouteur.",1,"Le bonjour est bien, mais rangez complètement les écouteurs et le téléphone avant d'entrer."]]},
+{q:"Bonjour ! Je peux vous aider ?",o:[
+["Je m'appelle Yanis Benali, je suis en seconde EMNB au lycée Urbain Vitry. Je cherche un stage et je viens déposer mon CV. Est-il possible de rencontrer le responsable ?",2,"Super présentation. Et demander à rencontrer le responsable, c'est montrer votre motivation."],
+["C'est pour un stage.",1,"Présentez-vous d'abord : prénom, nom, formation. On se souvient d'un nom, pas d'un « c'est pour un stage »."],
+["Mon prof m'a dit de venir.",0,"Vous montrez que ce n'est pas votre choix. Montrez que c'est VOTRE démarche."]]},
+{c:"Elle vous demande votre CV.",q:"Vous avez un CV ?",o:[
+["Je sors mon CV imprimé d'une pochette, avec une fiche qui indique les dates du stage.",2,"Document propre, dates claires : c'est professionnel. La pochette évite le CV plié et taché."],
+["Je sors mon CV plié en quatre de ma poche.",1,"Le CV est là, mais froissé. Rangez-le dans une pochette."],
+["Non, je vous l'enverrai par mail.",0,"Si vous vous déplacez, venez avec votre CV imprimé. Sinon, la visite ne sert à rien."]]},
+{c:"Le responsable passe dans le couloir et s'arrête.",q:"Vous savez ce qu'on fait ici, au moins ?",o:[
+["Oui, vous faites les études de structure et de thermique des bâtiments. J'ai regardé votre site avant de venir.",2,"Excellent ! Vous renseigner avant de venir, c'est la preuve que vous êtes motivé."],
+["Des plans, je crois ?",1,"Pas faux, mais vague. Regardez toujours le site de l'entreprise avant d'y aller."],
+["Non, pas trop.",0,"Aïe. Deux minutes sur leur site suffisent pour savoir ce qu'ils font."]]},
+{c:"Mauvaise nouvelle…",q:"Désolé, on ne prend pas de stagiaire cette année.",o:[
+["Je comprends, merci. Connaîtriez-vous une entreprise qui pourrait en accueillir ?",2,"Le meilleur réflexe ! Un refus peut vous donner un nouveau contact. Les entreprises se connaissent entre elles."],
+["S'il vous plaît, j'ai vraiment besoin d'un stage…",1,"On comprend votre situation, mais insister met mal à l'aise. Demandez plutôt un autre contact."],
+["Je repars sans rien dire.",0,"Même après un refus, on dit merci et au revoir. Vous pourriez revenir l'an prochain !"]]}
+]},
+{id:"mail",t:"Mail et relance",d:"Vous écrivez à un économiste de la construction, puis vous relancez quand il ne répond pas.",av:"moi",who:"Votre boîte mail",s:[
+{c:"Vous devez envoyer votre CV à un cabinet d'économiste de la construction.",q:"Depuis quelle adresse mail ?",o:[
+["prenom.nom@…",2,"Une adresse avec votre prénom et votre nom fait sérieux et se retrouve facilement."],
+["l'adresse de ma mère",1,"Ça dépanne, mais créez votre propre adresse : l'entreprise doit pouvoir vous répondre directement."],
+["dark.sniper31@…",0,"Gardez ce pseudo pour les jeux. Pour une entreprise : prénom.nom."]]},
+{q:"Quel objet pour votre mail ?",o:[
+["Demande de stage – Seconde EMNB – Lina Martin",2,"Parfait : en une ligne, on sait ce que vous voulez et qui vous êtes."],
+["stage",1,"Trop vague : l'entreprise reçoit beaucoup de mails. Précisez votre formation et votre nom."],
+["(pas d'objet)",0,"Un mail sans objet finit souvent dans les indésirables ou n'est jamais ouvert."]]},
+{q:"Comment commencez-vous votre mail ?",o:[
+["Bonjour Monsieur Roux, (le nom que la secrétaire vous a donné)",2,"Utiliser le nom de la personne montre que vous avez déjà fait le premier pas par téléphone."],
+["Madame, Monsieur,",1,"Correct si vous ne connaissez pas le nom. Mais si vous l'avez, utilisez-le !"],
+["Salut,",0,"Trop familier. On ne tutoie pas et on ne dit pas « salut » à une entreprise."]]},
+{q:"Votre CV en pièce jointe s'appelle…",o:[
+["CV_Lina_Martin.pdf",2,"Un PDF à votre nom : il s'ouvre sur tous les ordinateurs et ne se perd pas."],
+["CV.docx",1,"Ça marche, mais mettez votre nom dans le fichier et enregistrez-le en PDF."],
+["IMG_2045.jpg (une photo du CV)",0,"Une photo de feuille est souvent floue et mal cadrée. Exportez votre CV en PDF."]]},
+{c:"Une semaine plus tard : pas de réponse.",q:"Que faites-vous ?",o:[
+["Je rappelle poliment pour savoir si mon CV a bien été reçu.",2,"Le bon réflexe : au téléphone, on vous répond tout de suite, et on voit que vous êtes motivé."],
+["Je renvoie un court mail de relance.",1,"Bien, mais un appel est souvent plus efficace."],
+["J'attends, ils finiront bien par répondre.",0,"Souvent, ils ne répondent pas. Sans relance, votre candidature est oubliée."]]},
+{c:"Vous rappelez. On vous passe l'économiste.",q:"Oui, j'ai votre CV. Mais vous savez ce que fait un économiste de la construction ?",o:[
+["Vous estimez le coût des projets, vous faites les métrés et vous rédigez les documents pour les entreprises, comme les CCTP.",2,"Bravo ! Vous connaissez le métier : il voit que votre demande est réfléchie."],
+["Vous faites des devis ?",1,"C'est une partie du métier. Ajoutez les métrés et les pièces écrites."],
+["Vous êtes comptable ?",0,"Non ! L'économiste de la construction calcule le coût des bâtiments, pas les comptes d'une entreprise."]]}
+]},
+{id:"ent",t:"Le mini-entretien",d:"Un maître d'œuvre vous reçoit dans son bureau. Six questions classiques à préparer.",av:"patron",who:"Maître d'œuvre",s:[
+{c:"Vous avez décroché un rendez-vous !",q:"Asseyez-vous. Présentez-vous en quelques mots.",o:[
+["Je m'appelle Yanis, je suis en seconde EMNB à Urbain Vitry. J'apprends à dessiner des plans et à modéliser en 3D. Je cherche un stage pour découvrir la conception de maisons.",2,"Présentation complète en 20 secondes : qui vous êtes, ce que vous apprenez, ce que vous cherchez. Apprenez la vôtre par cœur."],
+["Je suis en seconde, je cherche un stage.",1,"Correct, mais trop court. Ajoutez votre nom, ce que vous apprenez et ce qui vous intéresse."],
+["Ben… je suis Yanis.",0,"Préparez votre présentation à l'avance : 3 phrases suffisent."]]},
+{q:"Pourquoi le bâtiment ?",o:[
+["J'aime voir comment un projet passe du dessin à la réalité, et j'aime travailler sur ordinateur en 3D.",2,"Une vraie raison, personnelle et liée au métier : c'est convaincant."],
+["Je sais pas trop encore.",1,"C'est honnête, mais trouvez au moins une chose qui vous plaît dans la formation."],
+["C'est pas moi qui ai choisi.",0,"Même si ce n'était pas votre premier choix, parlez de ce qui vous intéresse aujourd'hui."]]},
+{q:"Quel est votre principal défaut ?",o:[
+["Je suis parfois un peu timide, mais j'écoute beaucoup et je progresse.",2,"Sincère, et vous montrez que vous travaillez dessus. C'est exactement ce qu'on attend."],
+["Je suis perfectionniste.",1,"Réponse très classique, les recruteurs l'entendent tout le temps. Soyez sincère et montrez que vous progressez."],
+["Je n'ai pas de défaut.",0,"Tout le monde en a ! Cette réponse paraît prétentieuse."]]},
+{q:"On est à 40 minutes de chez vous. Comment vous venez ?",o:[
+["J'ai regardé : bus puis métro, 40 minutes. Je peux être là à 8h30.",2,"Vous avez vérifié le trajet : le patron sait que vous serez à l'heure."],
+["Mes parents m'emmèneront peut-être.",1,"Vérifiez avant le rendez-vous : le patron veut être sûr que vous viendrez chaque jour."],
+["Je verrai le jour même.",0,"Le trajet se prépare avant. Un retard le premier jour, ça marque."]]},
+{q:"Vous avez des questions ?",o:[
+["Oui : quels seront mes horaires, et est-ce que je pourrai aller sur un chantier avec vous ?",2,"Poser une question montre votre intérêt pour le travail."],
+["On a une pause à quelle heure ?",1,"Question légitime, mais pas la première ! Commencez par une question sur le travail."],
+["Non.",0,"Préparez toujours une ou deux questions : horaires, tâches, chantier…"]]},
+{q:"Très bien, je vous recontacte la semaine prochaine.",o:[
+["Merci beaucoup de m'avoir reçu. Je reste disponible. Bonne journée !",2,"Parfait : merci, disponibilité, politesse. Et serrez-lui la main en le regardant."],
+["Vous allez me prendre, alors ?",1,"On comprend l'impatience, mais laissez-lui le temps. Remerciez et restez poli."],
+["Ok, salut !",0,"Trop familier. On termine un entretien par un merci et « bonne journée »."]]}
+]},
+{id:"val",t:"Mettez-vous en valeur",d:"Ce que vous faites en dehors du lycée cache des qualités. À vous de les trouver.",av:"moi",who:"Ce que je fais",s:[
+{c:"Ce que vous dites",q:"« Je joue au foot en club depuis 4 ans. »",o:[
+["Esprit d'équipe, régularité : je vais aux entraînements chaque semaine.",2,"Oui ! 4 ans en club, c'est la preuve que vous êtes régulier et que vous savez travailler avec d'autres."],
+["Je suis sportif.",1,"Vrai, mais en quoi c'est utile au travail ? Traduisez en qualité : équipe, régularité."],
+["Ça n'a rien à voir avec le stage.",0,"Si ! Tout ce que vous faites montre des qualités. Il faut juste les traduire."]],k:"esprit d'équipe"},
+{c:"Ce que vous dites",q:"« J'aide mon oncle à faire des travaux chez lui. »",o:[
+["J'ai une première expérience du bâtiment : je sais utiliser des outils et suivre des consignes.",2,"Excellent : c'est une vraie expérience à mettre dans votre CV et à dire au téléphone."],
+["Je bricole un peu.",1,"Trop modeste ! Dites ce que vous avez fait concrètement : peinture, placo, carrelage…"],
+["Ce n'est pas un vrai travail, je n'en parle pas.",0,"C'est une expérience du terrain ! Les professionnels du bâtiment adorent ça."]],k:"habile de mes mains"},
+{c:"Ce que vous dites",q:"« Je garde souvent mes petits frères et sœurs. »",o:[
+["Je suis responsable et on me fait confiance.",2,"Exactement. Garder des enfants, c'est une vraie responsabilité."],
+["Je suis patient.",1,"Bonne qualité ! Ajoutez « responsable » : c'est ce que les entreprises recherchent."],
+["Rien à dire, c'est normal.",0,"C'est normal pour vous, mais c'est une preuve de sérieux. Valorisez-le."]],k:"responsable"},
+{c:"Ce que vous dites",q:"« Je construis des bâtiments dans des jeux vidéo. »",o:[
+["J'aime imaginer des espaces en 3D, c'est pour ça que la modélisation numérique m'intéresse.",2,"Bien joué : vous reliez votre passion à votre formation. Ça montre une vraie motivation."],
+["J'aime créer des choses.",1,"Bonne piste ! Précisez : imaginer des espaces, des bâtiments en 3D."],
+["Je joue beaucoup aux jeux vidéo.",0,"Dit comme ça, ça ne vous sert pas. Parlez de ce que ça vous apporte : la vision en 3D."]],k:"à l'aise en 3D"},
+{c:"Ce que vous dites",q:"« Je suis timide. »",o:[
+["Je suis à l'écoute et j'observe avant d'agir.",2,"Bravo ! La timidité cache souvent de vraies qualités : écoute, attention, observation."],
+["Je ne parle pas beaucoup.",1,"Pas faux, mais présenté comme un défaut. Retournez-le en qualité : « je suis à l'écoute »."],
+["Je suis nul pour parler, désolé.",0,"Ne commencez jamais par vous excuser ! Être timide n'est pas un défaut au travail."]],k:"à l'écoute"},
+{c:"Ce que vous dites",q:"« Je dessine beaucoup sur mon temps libre. »",o:[
+["Je suis précis et j'ai le sens du détail.",2,"Parfait pour un futur technicien d'études : le dessin demande précision et patience."],
+["J'aime l'art.",1,"Reliez-le au métier : précision, sens du détail, lecture de plans."],
+["C'est juste un loisir.",0,"Un loisir qui montre une compétence ! Le dessin est au cœur de votre futur métier."]],k:"précis"},
+{c:"Ce que vous dites",q:"« Je parle une autre langue à la maison. »",o:[
+["Je parle deux langues, c'est un atout pour échanger avec des clients ou des collègues.",2,"Oui ! Parler deux langues est une vraie compétence, à écrire sur votre CV."],
+["Je me débrouille un peu.",1,"Soyez plus affirmé : « je parle deux langues » est une vraie qualité."],
+["Ça ne sert à rien ici.",0,"Si : des clients et des ouvriers parlent d'autres langues. C'est un atout."]],k:"je parle deux langues"}
+]}
+];
+
+const ST={};let score=0;
+try{Object.assign(ST,JSON.parse(localStorage.getItem("dts")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("dts",JSON.stringify(ST))}catch(e){}};
+const max=m=>m.s.length*2;
+const total=()=>M.reduce((a,m)=>a+(ST[m.id]?.best||0),0);
+const stars=(p,mx)=>{const n=p>=mx*.85?3:p>=mx*.55?2:p>0?1:0;return"★".repeat(n)+"☆".repeat(3-n)};
+const app=document.getElementById("app");
+const upd=()=>{document.getElementById("score").textContent=total()+" / "+M.reduce((a,m)=>a+max(m),0)+" pts"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function home(){
+upd();
+app.innerHTML=`<p class="intro">Six missions, environ 30 minutes, à faire dans l'ordre, seul et sans pression. Choisissez la meilleure réponse, lisez le conseil, puis créez votre script pour appeler les architectes, économistes, maîtres d'œuvre et bureaux d'études.</p>
+<div class="grid">${M.map((m,i)=>`<button class="mc" data-m="${i}"><span class="n">${i+1}</span><h3>${m.t}</h3><p>${m.d}</p><span class="stars">${stars(ST[m.id]?.best||0,max(m))}</span></button>`).join("")}
+<button class="mc" data-p="1"><span class="n">${M.length+1}</span><h3>Mon script</h3><p>Générez votre présentation pour le téléphone et en personne, avec vos qualités.</p></button></div>
+<p class="intro" style="margin-top:18px"><b>Et après ?</b> On cherche ensemble au tableau les entreprises près de chez vous. Gardez votre script ouvert !</p>
+<div class="tips"><h2>Anti-trac : 6 astuces</h2><ul>
+<li>Gardez votre script sous les yeux pendant l'appel : personne ne le voit.</li>
+<li>Appelez debout et souriez : ça s'entend dans la voix.</li>
+<li>Appelez entre 9h et 11h ou entre 14h et 16h, jamais à midi.</li>
+<li>Notez tout de suite le nom de la personne et ce qu'elle vous dit.</li>
+<li>Un refus n'est pas contre vous : demandez un autre contact et passez au suivant.</li>
+<li>Entraînez-vous d'abord avec un camarade ou un proche.</li></ul></div>`;
+app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>play(+b.dataset.m));
+app.querySelector("[data-p]").onclick=pitch;
+}
+
+function play(mi){
+const m=M[mi];let i=0,pts=0;const picks=[];
+const step=()=>{
+const s=m.s[i];const ord=[0,1,2].sort(()=>Math.random()-.5);
+app.innerHTML=`<div class="mh"><h2>${m.t}</h2><button class="back" id="bk">Retour aux missions</button></div>
+<div class="prog">${m.s.map((_,j)=>`<i class="${j<i?"d":""}"></i>`).join("")}</div>
+<div class="scene"><div class="av">${AV[m.av]}</div><div>${s.c?`<div class="ctx">${s.c}</div>`:""}<div class="bub"><small>${m.who}</small>${s.q}</div></div></div>
+<div class="opts">${ord.map((k,n)=>`<button class="opt" data-k="${k}"><b>${"ABC"[n]}</b><span>${s.o[k][0]}</span></button>`).join("")}</div><div id="fb"></div>`;
+document.getElementById("bk").onclick=home;
+app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+const k=+b.dataset.k,[,p,f]=s.o[k];pts+=p;if(p===2&&s.k)picks.push(s.k);
+const best=s.o.findIndex(o=>o[1]===2);
+app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;const kk=+x.dataset.k;if(kk===best)x.classList.add("g");else if(kk===k)x.classList.add(p?"m":"k")});
+const c=p===2?"g":p?"m":"k";
+document.getElementById("fb").innerHTML=`<div class="fb ${c}"><h3>${p===2?"Excellent ! +2":p?"Pas mal… +1":"Aïe… +0"}</h3><p>${f}</p></div><button class="nx" id="nx">${i<m.s.length-1?"Suivant":"Voir mon résultat"}</button>`;
+const nx=document.getElementById("nx");nx.focus({preventScroll:true});nx.scrollIntoView({behavior:"smooth",block:"nearest"});
+nx.onclick=()=>{i++;i<m.s.length?step():end()};
+});
+};
+const end=()=>{
+const o=ST[m.id]||{};o.best=Math.max(o.best||0,pts);if(m.id==="val"&&picks.length)o.q=picks;ST[m.id]=o;save();upd();
+const mx=max(m),r=pts/mx;
+app.innerHTML=`<div class="end"><h2>${m.t} : terminé</h2><div class="big">${pts} / ${mx}</div><div class="stars">${stars(pts,mx)}</div>
+<p>${r>=.85?"Vous êtes prêt ! Vous savez exactement quoi dire.":r>=.55?"Bon travail. Relisez les conseils en orange et rejouez pour décrocher 3 étoiles.":"Ce n'est qu'un entraînement : rejouez la mission, vous allez vite progresser."}</p>
+<div class="row"><button class="nx" id="rj">Rejouer</button>${mi<M.length-1?`<button class="nx" id="nm">Mission suivante</button>`:`<button class="nx" id="ps">Créer mon script</button>`}<button class="ghost" id="hm">Missions</button></div></div>`;
+document.getElementById("rj").onclick=()=>play(mi);
+document.getElementById("hm").onclick=home;
+const nm=document.getElementById("nm");if(nm)nm.onclick=()=>play(mi+1);
+const ps=document.getElementById("ps");if(ps)ps.onclick=pitch;
+};
+step();
+}
+
+const QUAL=["ponctuel","sérieux","curieux","motivé","esprit d'équipe","responsable","à l'écoute","précis","habile de mes mains","à l'aise en 3D","organisé","persévérant","je parle deux langues"];
+const STRUC=[["un cabinet d'architecture","architecte","vous concevez des maisons et des logements"],["un économiste de la construction","économiste de la construction","vous chiffrez des projets de logements et d'écoles"],["un maître d'œuvre","maître d'œuvre","vous concevez des maisons et suivez les chantiers"],["un bureau d'études","technicien de bureau d'études","vous faites les études de structure des bâtiments"]];
+function pitch(){
+upd();
+const sel=new Set((ST.val&&ST.val.q)||[]);const P=ST.p||{};
+app.innerHTML=`<div class="mh"><h2>Mon script</h2><button class="back" id="bk">Retour aux missions</button></div>
+<p class="intro">Remplissez, choisissez 2 ou 3 qualités, et votre script apparaît. Recopiez-le sur votre fiche ou gardez-le sur votre téléphone pendant l'appel.</p>
+<div class="pf">
+<label>Prénom et nom<input id="nm" autocomplete="off" value="${esc(P.nm||"")}"></label>
+<label>J'appelle<select id="st">${STRUC.map((x,i)=>`<option value="${i}"${+P.st===i?" selected":""}>${x[0]}</option>`).join("")}</select></label>
+<label>Ce qui m'intéresse chez eux (regardez leur site)<input id="in" value="${esc(P.in||"")}"></label>
+<label>Durée et dates du stage<input id="da" placeholder="ex. : 4 semaines, du 2 au 27 mars" value="${esc(P.da||"")}"></label>
+<div><b style="font-size:15px">Mes qualités (2 ou 3)</b><div class="chips" id="ch">${QUAL.map(q=>`<button class="chip${sel.has(q)?" on":""}" data-q="${q}">${q}</button>`).join("")}</div></div>
+</div><div id="out"></div>`;
+document.getElementById("bk").onclick=home;
+const g=id=>document.getElementById(id).value.trim();
+const gen=()=>{
+const S=STRUC[+g("st")]||STRUC[0];document.getElementById("in").placeholder="ex. : "+S[2];
+ST.p={nm:g("nm"),st:g("st"),in:g("in"),da:g("da")};ST.val=Object.assign(ST.val||{},{q:[...sel]});save();
+const n=g("nm")||"(votre prénom et nom)";
+const q=[...sel].slice(0,3).map(x=>x==="je parle deux langues"?"bilingue":x==="esprit d'équipe"?"j'ai l'esprit d'équipe":x);
+const ql=q.length?q.length>1?q.slice(0,-1).join(", ")+" et "+q.at(-1):q[0]:"motivé et sérieux";
+const it=g("in")?`J'ai vu que ${g("in")}, et c'est ce qui m'intéresse.`:`Je me suis renseigné sur votre activité et elle m'intéresse.`;
+const da=g("da")||"quelques semaines";
+const tel=`Bonjour madame / monsieur,\nJe m'appelle ${n}, je suis élève en ${FO}.\nJe recherche un stage de ${da}.\nPourrais-je parler à la personne qui s'occupe des stagiaires, s'il vous plaît ?\n\n→ Avec le responsable :\nLe métier de ${S[1]} m'intéresse et j'aimerais faire mon stage chez vous. ${it}\nJe suis ${ql}, et je suis là pour apprendre.\nPuis-je vous envoyer mon CV ? À quelle adresse mail ?\nMerci beaucoup pour votre temps, bonne journée !\n\n→ Si c'est non :\nJe comprends, merci. Connaîtriez-vous une entreprise qui pourrait m'accueillir ?\n\n→ Si je tombe sur le répondeur :\nBonjour, ${n}, élève en seconde EMNB au lycée Urbain Vitry. Je souhaite vous parler d'un stage. Vous pouvez me joindre au (mon numéro). Je rappellerai demain. Merci, bonne journée.`;
+const phy=`Bonjour madame / monsieur,\nJe m'appelle ${n}, je suis en ${FO}.\nJe cherche un stage de ${da} et je viens vous déposer mon CV.\nEst-il possible de rencontrer le responsable ?\n${it}\nJe suis ${ql}. Merci beaucoup, bonne journée !`;
+document.getElementById("out").innerHTML=`<div class="out"><h3>Au téléphone</h3><span id="t1"></span></div><button class="nx" id="c1">Copier le script téléphone</button>
+<div class="out"><h3>En personne</h3><span id="t2"></span></div><button class="nx" id="c2">Copier le script en personne</button>`;
+document.getElementById("t1").textContent=tel;document.getElementById("t2").textContent=phy;
+[["c1",tel],["c2",phy]].forEach(([id,t])=>{const b=document.getElementById(id);b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent="Copié !"}catch(e){b.textContent="Sélectionnez le texte pour le copier"}}});
+};
+app.querySelectorAll(".pf input,.pf select").forEach(x=>x.oninput=gen);
+app.querySelector("#st").onchange=gen;
+app.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const q=c.dataset.q;if(sel.has(q))sel.delete(q);else{if(sel.size>=3)return;sel.add(q)}c.classList.toggle("on");gen()});
+gen();
+}
+
+document.getElementById("home").onclick=home;
+home();
+}
+</script>
+</body>
+</html>

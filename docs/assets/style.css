@@ -366,3 +366,4 @@ table { border-collapse: collapse; }
 .niv-m { --n: #1f55d6; }
 .grille-eval td.g-bar, .grille-eval td.g-note { white-space: nowrap; text-align: center; font-weight: 600; }
 .grille-eval tr.g-total th, .grille-eval tr.g-total td { border-top: 2px solid var(--bandeau, #0f2c6e); font-weight: 700; }
+.mj-bonus-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }

@@ -127,6 +127,55 @@ p{margin:0}
 .total .mono{display:block}
 .footer{font-size:.8rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.card,.feedback,.result{animation:in .25s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
+
+/* ===== Harmonisation avec « Décrochez votre stage » et le site : cartes arrondies, bandeau, boutons ===== */
+body{font-size:17px}
+h1,h2{text-transform:none;letter-spacing:0}
+h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800}
+.wrap{max-width:860px;gap:18px}
+.mono{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:.85rem}
+.entete{display:flex;flex-direction:column}
+header.top{background:#0f2c6e;color:#fff;border-radius:10px 10px 0 0;padding:18px 16px;display:flex;align-items:center;gap:14px;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px}
+:root[data-theme=dark] header.top{background-color:#1e3a7a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) header.top{background-color:#1e3a7a}}
+header.top h1{font-size:clamp(28px,6vw,44px);font-weight:800;text-transform:none}
+header.top h1 span{color:var(--y)}
+header.top .sc{margin-left:auto;background:var(--y);color:#13223f;font-weight:700;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.tape{height:12px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,#13223f 18px 36px)}
+.intro{color:var(--muted);margin:0;max-width:62ch}
+.intro .src{display:block;font-size:.85rem;margin-top:4px}
+.leg,.sheet,.card,.col,.target{border-radius:18px;border:2px solid var(--line)}
+.leg{padding:14px 16px}
+.tag{border-radius:99px;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:.8rem;padding:3px 10px}
+.tabs{border-bottom:0;gap:8px}
+.tab{font:700 1rem var(--f-body);text-transform:none;letter-spacing:0;border:2px solid var(--line);border-radius:99px;margin:0;padding:8px 16px;background:var(--sheet);color:var(--ink);min-height:44px;align-items:center}
+.tab .n{font-family:var(--f-body);font-weight:800;background:var(--y);color:#13223f;border-radius:8px;padding:1px 7px;font-size:.8rem}
+.tab:hover{border-color:var(--or)}
+.tab[aria-selected="true"]{border-color:var(--or);background:var(--sheet)}
+.sheet{border-top:2px solid var(--line);padding:22px}
+.progress{gap:6px}
+.progress i{height:8px;border-radius:9px;border:0;background:var(--line)}
+.progress i.cur{background:var(--y)}
+.card{padding:20px 18px}
+.card .ref{border-radius:99px;padding:0 8px}
+.card .big{font-weight:800}
+.opt{border-radius:14px;border:2px solid var(--line);background:var(--sheet);min-height:56px;padding:12px 16px}
+.opt:hover:not(:disabled){border-color:var(--or)}
+.opt.ee,.opt.aa,.opt.both{border-left-width:6px}
+.feedback{border-radius:16px;border-left:0;padding:14px 16px;background:#1f8a5b;color:#fff}
+.feedback.bad{background:#c62828;color:#fff}
+.sheet[hidden]{display:none}
+.feedback b{text-transform:none;font-size:1.3rem}
+.feedback .metiers,.feedback small{color:#fff}
+.btn{font:700 17px var(--f-body);text-transform:none;letter-spacing:0;border-radius:14px;border:0;background:var(--y);color:#13223f;min-height:44px;padding:0 22px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.col{padding:14px}
+.col.ee,.col.aa,.col.both{border-top-width:6px}
+.score{font-weight:800;color:var(--or)}
+.copybox{border-radius:12px}
+.cartouche{display:none}
+.total{border-radius:18px;border:2px solid var(--line)!important;background:var(--sheet)}
 /* barre de navigation des jeux (comme les autres jeux du site) */
 .jeux-barre{max-width:960px;margin:12px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px;font-family:var(--f-body)}
 .jeux-barre a{text-decoration:none;font-weight:700}
@@ -144,18 +193,11 @@ p{margin:0}
 <script>(function(){try{var k="emnb-jeux-vus",v=JSON.parse(localStorage.getItem(k)||"[]");if(v.indexOf("orientation/cible")<0){v.push("orientation/cible");localStorage.setItem(k,JSON.stringify(v))}}catch(e){}})()</script>
 
 <div class="wrap">
-  <header class="cartouche">
-    <div class="cart-main">
-      <span class="mono">Seconde EMNB · Soutien au parcours · Recherche de PFMP</span>
-      <h1>Ciblez votre stage</h1>
-      <p class="lede">Où travaille un technicien d'études du bâtiment ? Triez les structures, aidez des élèves à choisir, puis trouvez les 3 types d'entreprises que vous allez démarcher.</p>
-    </div>
-    <div class="cart-side">
-      <div><span class="mono">Planches</span><b>3</b></div>
-      <div><span class="mono">Source</span><b>ONISEP</b></div>
-      <div><span class="mono">Score</span><b id="scoreTop">0 / 21</b></div>
-    </div>
-  </header>
+  <div class="entete">
+    <header class="top"><h1>Ciblez <span>votre stage</span></h1><div class="sc"><span id="scoreTop">0 / 21</span> pts</div></header>
+    <div class="tape"></div>
+  </div>
+  <p class="intro">Où travaille un technicien d'études du bâtiment ? Triez les structures, aidez des élèves à choisir, puis trouvez les 3 types d'entreprises que vous allez démarcher. <span class="src">3 planches · source : ONISEP</span></p>
 
   <section class="legend" aria-label="Légende">
     <div class="leg"><span class="tag t-ee">TEB-EE</span><h3>Études et économie</h3><p>Métreur, assistant de l'économiste, assistant du chef de chantier, dessinateur BTP (CAO).</p></div>

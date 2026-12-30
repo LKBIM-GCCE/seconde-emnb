@@ -1,9 +1,19 @@
-<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Calculatrice, pile de parpaings et symbole euro">
-<rect x="40" y="26" width="70" height="104" rx="8" fill="var(--carte)" stroke="var(--encre)" stroke-width="2.5"/><rect x="50" y="36" width="50" height="22" rx="3" fill="color-mix(in srgb, var(--plan) 18%, var(--carte))" stroke="var(--plan)" stroke-width="1.5"/>
-<text x="96" y="52" text-anchor="end" font-size="12" font-weight="700" fill="var(--plan-fonce)">1 280 €</text>
-<g fill="var(--plan)"><rect x="50" y="66" width="12" height="10" rx="2"/><rect x="69" y="66" width="12" height="10" rx="2"/><rect x="88" y="66" width="12" height="10" rx="2" fill="var(--chantier)"/>
-<rect x="50" y="84" width="12" height="10" rx="2"/><rect x="69" y="84" width="12" height="10" rx="2"/><rect x="88" y="84" width="12" height="10" rx="2" fill="var(--chantier)"/>
-<rect x="50" y="102" width="12" height="10" rx="2"/><rect x="69" y="102" width="12" height="10" rx="2"/><rect x="88" y="102" width="12" height="10" rx="2" fill="var(--signal)"/></g>
-<g stroke="var(--encre)" stroke-width="2" fill="color-mix(in srgb, var(--encre) 10%, var(--carte))"><rect x="128" y="108" width="40" height="20"/><rect x="170" y="108" width="40" height="20"/><rect x="149" y="86" width="40" height="20"/><rect x="149" y="64" width="40" height="20"/></g>
-<circle cx="200" cy="44" r="22" fill="var(--signal)" stroke="var(--encre)" stroke-width="2.5"/><text x="200" y="53" text-anchor="middle" font-size="26" font-weight="800" fill="var(--encre)">€</text>
+<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Croquis coté d'une pièce sur une planchette, un mètre ruban et un télémètre laser">
+<rect x="22" y="18" width="112" height="118" rx="6" fill="color-mix(in srgb, var(--encre) 12%, var(--carte))" stroke="var(--encre)" stroke-width="2.5"/>
+<rect x="56" y="12" width="44" height="12" rx="4" fill="var(--plan-fonce)"/>
+<rect x="32" y="30" width="92" height="98" rx="2" fill="var(--carte)" stroke="var(--encre)" stroke-width="1.5"/>
+<path d="M46 56 L108 54 L110 112 L48 114 Z" fill="none" stroke="var(--encre)" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M66 113 q8 -10 16 0" fill="none" stroke="var(--encre)" stroke-width="1.5"/>
+<g stroke="var(--chantier)" stroke-width="1.5"><path d="M46 46 L108 44"/><path d="M46 42 v8 M108 40 v8"/><path d="M118 54 L120 112"/><path d="M114 54 h8 M116 112 h8"/></g>
+<text x="77" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chantier)">4,20</text>
+<text x="121" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chantier)" transform="rotate(-90 121 86)">3,50</text>
+<circle cx="182" cy="96" r="30" fill="var(--signal)" stroke="var(--encre)" stroke-width="2.5"/>
+<circle cx="182" cy="96" r="11" fill="var(--carte)" stroke="var(--encre)" stroke-width="2"/>
+<path d="M182 126 L150 132 L150 140 L182 134" fill="var(--signal)" stroke="var(--encre)" stroke-width="2"/>
+<g stroke="var(--encre)" stroke-width="1.2"><path d="M156 132 v4 M162 131 v4 M168 130 v4 M174 129 v4"/></g>
+<rect x="160" y="22" width="56" height="30" rx="6" fill="var(--plan)" stroke="var(--encre)" stroke-width="2"/>
+<rect x="168" y="29" width="30" height="14" rx="2" fill="var(--carte)"/>
+<text x="183" y="40" text-anchor="middle" font-size="9" font-weight="800" fill="var(--plan-fonce)">2,47</text>
+<circle cx="207" cy="37" r="4" fill="var(--chantier)"/>
+<path d="M160 37 L136 37" stroke="var(--chantier)" stroke-width="2" stroke-dasharray="3 3"/>
 </svg>

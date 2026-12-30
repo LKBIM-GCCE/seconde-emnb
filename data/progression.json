@@ -1042,11 +1042,11 @@
   {
    "id": "seq04",
    "numero": "SEQ04",
-   "titre": "Économie de la construction",
-   "problematique": "",
-   "periode": "À venir",
-   "duree": "",
-   "contexte": "",
+   "titre": "Le relevé architectural",
+   "problematique": "Comment relever un espace existant pour pouvoir le redessiner sans y retourner ?",
+   "periode": "Décembre",
+   "duree": "8 h",
+   "contexte": "En équipe, vous relevez une partie du bâtiment 13 du lycée : croquis à main levée, mesures contrôlées, données saisies et vérifiées.",
    "statut": "a_venir",
    "seances": [],
    "ressources_sequence": []
@@ -1054,11 +1054,11 @@
   {
    "id": "seq05",
    "numero": "SEQ05",
-   "titre": "Synthèse et projet",
-   "problematique": "",
-   "periode": "À venir",
-   "duree": "",
-   "contexte": "",
+   "titre": "Le détail technique",
+   "problematique": "Comment représenter la composition d'un ouvrage pour qu'elle soit comprise par tous ?",
+   "periode": "Décembre – Janvier",
+   "duree": "8 h",
+   "contexte": "À partir de votre relevé du bâtiment 13, vous élaborez à main levée un détail constructif coté et légendé.",
    "statut": "a_venir",
    "seances": [],
    "ressources_sequence": []

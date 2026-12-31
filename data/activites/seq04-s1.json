@@ -275,6 +275,16 @@
        "texte": "La somme des cotes partielles d'un mur doit donner sa cote totale.",
        "reponse": true,
        "explication": "C'est le premier contrôle d'un relevé."
+      },
+      {
+       "texte": "Avec seulement la longueur des 4 murs, on peut redessiner exactement la pièce.",
+       "reponse": false,
+       "explication": "Non : la pièce pourrait être « penchée ». Il faut aussi une diagonale (triangulation)."
+      },
+      {
+       "texte": "Si les deux diagonales d'une pièce sont égales, ses angles sont droits.",
+       "reponse": true,
+       "explication": "Diagonales égales = rectangle : c'est le contrôle des angles par triangulation."
       }
      ]
     }

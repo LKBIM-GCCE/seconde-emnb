@@ -208,14 +208,14 @@
     {
      "type": "controle",
      "mode": "diagonale",
-     "titre": "Contrôle de la diagonale",
+     "titre": "Contrôle des angles par triangulation (diagonale)",
      "champs": [
       "Longueur de la salle",
       "Largeur de la salle",
       "Diagonale mesurée au télémètre"
      ],
      "tol": 0.06,
-     "aide": "Si l'écart est grand, la salle n'est peut-être pas rectangulaire… ou une mesure est fausse : remesurez."
+     "aide": "La diagonale découpe la salle en 2 triangles : si elle vaut √(L² + l²), les angles sont droits. Sinon, la salle n'est pas tout à fait rectangulaire… ou une mesure est fausse : remesurez. Bonus : mesurez les 2 diagonales, elles doivent être égales."
     },
     {
      "type": "controle",

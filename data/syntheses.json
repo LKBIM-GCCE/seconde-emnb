@@ -530,9 +530,9 @@
     ]
    },
    {
-    "titre": "Comment vérifier que la pièce est rectangulaire ?",
+    "titre": "Comment vérifier que les angles sont droits ?",
     "etiquettes": [
-     "Diagonale ≈ √(L² + l²)"
+     "Triangulation : 2 diagonales égales"
     ]
    },
    {

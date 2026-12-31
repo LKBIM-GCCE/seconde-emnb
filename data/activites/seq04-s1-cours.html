@@ -20,6 +20,33 @@
 <tr><td><b>4. Contrôler</b></td><td>Vérifier que la somme des cotes partielles égale la cote totale, mesurer les diagonales, comparer avec son binôme</td></tr>
 <tr><td><b>5. Mettre au propre</b></td><td>Redessiner le plan au bureau, à l'échelle ou sur ordinateur</td></tr>
 </tbody></table></div>
+<h3>Contrôler les angles : la triangulation</h3>
+<p>Mesurer les 4 murs ne suffit pas : avec les mêmes longueurs, la pièce peut être rectangulaire… ou « penchée ». Pour fixer la forme, on mesure aussi une <b>diagonale</b> : elle découpe la pièce en <b>2 triangles</b>, et un triangle, lui, ne peut pas se déformer.</p>
+<figure class="schema-cours demo-triangulation"><svg viewBox="0 0 720 348" role="img" aria-label="Animation : à gauche, une pièce aux 4 murs de même longueur se déforme et ses diagonales changent ; à droite, la diagonale découpe la pièce en 2 triangles qu'on redessine au compas">
+<g font-family="var(--titre)" font-weight="700">
+<text x="180" y="22" text-anchor="middle" font-size="15" fill="var(--plan-fonce)">① 4 murs seulement : la forme bouge</text>
+<polygon fill="color-mix(in srgb, var(--plan) 10%, transparent)" stroke="var(--encre)" stroke-width="6" stroke-linejoin="round" points="40,280 280,280 280,100 40,100">
+<animate attributeName="points" dur="7s" repeatCount="indefinite" keyTimes="0;0.3;0.5;0.8;1" values="40,280 280,280 280,100 40,100;40,280 280,280 280,100 40,100;40,280 280,280 340,121 100,121;40,280 280,280 340,121 100,121;40,280 280,280 280,100 40,100"/></polygon>
+<line stroke="var(--chantier)" stroke-width="2.5" stroke-dasharray="7 5" x1="40" y1="280" x2="280" y2="100"><animate attributeName="x2" dur="7s" repeatCount="indefinite" keyTimes="0;0.3;0.5;0.8;1" values="280;280;340;340;280"/><animate attributeName="y2" dur="7s" repeatCount="indefinite" keyTimes="0;0.3;0.5;0.8;1" values="100;100;121;121;100"/></line>
+<line stroke="var(--plan)" stroke-width="2.5" stroke-dasharray="7 5" x1="280" y1="280" x2="40" y2="100"><animate attributeName="x2" dur="7s" repeatCount="indefinite" keyTimes="0;0.3;0.5;0.8;1" values="40;40;100;100;40"/><animate attributeName="y2" dur="7s" repeatCount="indefinite" keyTimes="0;0.3;0.5;0.8;1" values="100;100;121;121;100"/></line>
+<text x="160" y="300" text-anchor="middle" font-size="13" fill="var(--encre)">4,00</text><text x="20" y="195" text-anchor="middle" font-size="13" fill="var(--encre)">3,00</text>
+<g font-size="13" fill="var(--chantier)" text-anchor="middle"><g><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.4;0.45;0.9;0.95;1" values="1;1;0;0;1;1"/><text x="180" y="320">Diagonales 5,00 et 5,00</text><text x="180" y="338">→ égales : angles droits ✓</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.4;0.45;0.9;0.95;1" values="0;0;1;1;0;0"/><text x="180" y="320">Diagonales 5,66 et 4,00</text><text x="180" y="338">→ différentes : pièce penchée ✗</text></g></g>
+<line x1="360" y1="40" x2="360" y2="300" stroke="var(--trait)" stroke-width="2"/>
+<text x="545" y="22" text-anchor="middle" font-size="15" fill="var(--plan-fonce)">② + 1 diagonale : 2 triangles, forme fixée</text>
+<path d="M425 100 V280 H665" fill="none" stroke="var(--encre)" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="425,280 665,280 665,100" fill="color-mix(in srgb, var(--signal) 40%, transparent)" stroke="var(--encre)" stroke-width="5" stroke-linejoin="round" opacity="0"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.62;0.95;1" values="0;0;1;1;0"/></polygon>
+<polygon points="425,280 665,100 425,100" fill="color-mix(in srgb, var(--plan) 22%, transparent)" stroke="var(--encre)" stroke-width="5" stroke-linejoin="round" opacity="0"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.68;0.75;0.95;1" values="0;0;1;1;0"/></polygon>
+<line x1="425" y1="280" x2="665" y2="100" stroke="var(--chantier)" stroke-width="3" stroke-dasharray="4 4"/>
+<line x1="665" y1="280" x2="665" y2="100" stroke="var(--plan)" stroke-width="1.5" stroke-dasharray="3 4" opacity="0"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.15;0.2;0.95;1" values="0;0;1;1;0"/></line>
+<path d="M633.7 102.7 A180 180 0 0 1 696.3 102.7" fill="none" stroke="var(--plan)" stroke-width="3" stroke-dasharray="70" stroke-dashoffset="70"><animate attributeName="stroke-dashoffset" dur="7s" repeatCount="indefinite" keyTimes="0;0.15;0.35;0.95;1" values="70;70;0;0;70"/></path>
+<path d="M647.9 79.3 A300 300 0 0 1 682.2 125.5" fill="none" stroke="var(--chantier)" stroke-width="3" stroke-dasharray="70" stroke-dashoffset="70"><animate attributeName="stroke-dashoffset" dur="7s" repeatCount="indefinite" keyTimes="0;0.3;0.5;0.95;1" values="70;70;0;0;70"/></path>
+<circle cx="665" cy="100" r="7" fill="var(--chantier)" opacity="0"><animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.5;0.55;0.95;1" values="0;0;1;1;0"/></circle>
+<text x="545" y="300" text-anchor="middle" font-size="13" fill="var(--encre)">4,00</text><text x="405" y="195" text-anchor="middle" font-size="13" fill="var(--encre)">3,00</text>
+<text x="505" y="198" font-size="13" fill="var(--chantier)" transform="rotate(-37 505 198)">diagonale 5,00</text>
+<g font-size="13" fill="var(--doux)" text-anchor="middle"><text x="545" y="320">Au bureau : 2 arcs au compas (3,00 et 5,00)</text><text x="545" y="338">se croisent → le coin est retrouvé</text></g>
+</g></svg><figcaption><b>La triangulation</b> : on découpe la pièce en triangles en mesurant ses diagonales. Les triangles « bloquent » la forme : on peut redessiner la pièce exactement. Et si les 2 diagonales sont <b>égales</b>, les angles sont <b>droits</b>.</figcaption></figure>
+<div class="encadre retenir"><h4>À retenir — la triangulation</h4><p>4 murs ne suffisent pas : <b>mesurez au moins une diagonale</b>.<br>Pièce rectangulaire : les <b>2 diagonales sont égales</b> et valent √(L² + l²). Ex. : 4,00 × 3,00 → diagonale 5,00.<br>Diagonales différentes → la pièce n'a pas d'angles droits (ou une mesure est fausse : remesurez).</p></div>
 <figure class="schema-cours"><svg viewBox="0 0 720 300" role="img" aria-label="Croquis coté d'une pièce avec cotes partielles et cote totale sur le mur du haut">
 <g font-family="var(--titre)" text-anchor="middle">
 <rect x="150" y="80" width="420" height="180" fill="none" stroke="var(--encre)" stroke-width="10"/>

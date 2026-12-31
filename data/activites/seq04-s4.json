@@ -1,0 +1,270 @@
+{
+ "id": "seq04-s4",
+ "sequence": "seq04",
+ "seance": "s4",
+ "titre": "Évaluation : relever une façade du lycée",
+ "intro": "Évaluation en binôme. L'agence doit rénover une façade du lycée : vous en faites le relevé coté, vous contrôlez vos mesures et vous identifiez les ouvrages. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. On est en découverte : on attend un relevé lisible et cohérent, pas un relevé parfait. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
+ "etapes": [
+  "Lancement",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "blocs": [
+  {
+   "id": "mission",
+   "type": "cours",
+   "etape": 1,
+   "titre": "Votre mission et ce qu'on attend de vous",
+   "duree": "10 min",
+   "fichier": "seq04-s4-mission.html"
+  },
+  {
+   "id": "preparer",
+   "type": "exercice",
+   "etape": 2,
+   "cc": "CC3.2.1",
+   "titre": "Partie 1 — Préparer le relevé de la façade",
+   "duree": "10 min",
+   "verbe": "Préparer",
+   "consigne": "Avant de sortir : répartissez les rôles, vérifiez le matériel et réfléchissez à la façon de mesurer une façade.",
+   "attendu": [
+    "Les rôles et le matériel sont prêts.",
+    "Vous savez comment obtenir les hauteurs."
+   ],
+   "parties": [
+    {
+     "type": "retenir",
+     "titre": "Organiser le binôme",
+     "cases": [
+      [
+       "Mesureur",
+       "prénom"
+      ],
+      [
+       "Noteur",
+       "prénom"
+      ],
+      [
+       "Matériel vérifié",
+       "ex : ruban, télémètre chargé, planchette, A3, crayon"
+      ]
+     ]
+    },
+    {
+     "type": "qcm",
+     "questions": [
+      {
+       "q": "Comment obtenir la hauteur d'une fenêtre d'étage qu'on ne peut pas atteindre ?",
+       "choix": [
+        "On l'invente",
+        "Au télémètre, ou en comptant les rangs de briques ou de parpaings",
+        "On ne la relève pas",
+        "On la mesure en montant sur une chaise"
+       ],
+       "r": 1,
+       "explication": "On ne monte sur rien : télémètre, ou comptage des rangs × hauteur d'un rang."
+      },
+      {
+       "q": "Par quoi commence le relevé de la façade ?",
+       "choix": [
+        "Par mesurer la longueur totale",
+        "Par le croquis à main levée de la façade",
+        "Par la photo seulement",
+        "Par le calcul de la surface"
+       ],
+       "r": 1,
+       "explication": "Toujours le croquis d'abord, puis les mesures."
+      },
+      {
+       "q": "Un rang de parpaings fait 20 cm. Vous comptez 12 rangs jusqu'au bas de la fenêtre. Hauteur d'allège ?",
+       "choix": [
+        "1,20 m",
+        "2,40 m",
+        "2,00 m",
+        "0,24 m"
+       ],
+       "r": 1,
+       "explication": "12 × 0,20 = 2,40 m."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "croquis",
+   "type": "exercice",
+   "etape": 2,
+   "titre": "Partie 2 — Réaliser le croquis coté de la façade",
+   "duree": "35 min",
+   "verbe": "Représenter",
+   "cc": "CC3.2.1",
+   "consigne": "Sur la fiche A3, dessinez la façade à main levée (élévation) : contour, ouvertures, éléments visibles. Mesurez et reportez les cotes : longueur totale, cotes partielles, largeur et hauteur des ouvertures, hauteurs d'allège, hauteur totale.",
+   "attendu": [
+    "Le croquis est lisible et proportionné.",
+    "Les cotes sont complètes, en mètres."
+   ],
+   "parties": [
+    {
+     "type": "photo",
+     "titre": "Joindre la photo de votre croquis coté",
+     "consigne": "Photographiez votre fiche A3 bien à plat, en entier, et joignez l'image ici."
+    }
+   ]
+  },
+  {
+   "id": "mesures",
+   "type": "exercice",
+   "etape": 2,
+   "cc": "CC3.2.1",
+   "titre": "Partie 3 — Saisir et contrôler les mesures",
+   "duree": "25 min",
+   "verbe": "Vérifier",
+   "consigne": "Saisissez vos principales mesures, puis faites le contrôle de la somme sur la longueur de la façade.",
+   "attendu": [
+    "Les mesures sont saisies avec leur unité.",
+    "Le contrôle de la somme est cohérent."
+   ],
+   "parties": [
+    {
+     "type": "tableau",
+     "titre": "Mesures de la façade",
+     "colonnes": [
+      "Élément",
+      "Mesure",
+      "Unité",
+      "Outil"
+     ],
+     "lignes": [
+      "Longueur totale de la façade",
+      "Nombre d'ouvertures",
+      "Largeur de l'ouverture la plus grande",
+      "Hauteur de l'ouverture la plus grande",
+      "Hauteur d'allège",
+      "Hauteur totale (télémètre ou comptage)"
+     ],
+     "min": 6
+    },
+    {
+     "type": "controle",
+     "mode": "somme",
+     "titre": "Contrôle : longueur de la façade",
+     "parties": [
+      "Cote partielle 1",
+      "Cote partielle 2",
+      "Cote partielle 3",
+      "Cote partielle 4",
+      "Cote partielle 5"
+     ],
+     "total": "Longueur totale mesurée",
+     "tol": 0.05,
+     "aide": "Reprenez les cotes partielles de votre croquis le long de la façade ; 0 dans les cases en trop."
+    }
+   ]
+  },
+  {
+   "id": "ouvrages",
+   "type": "exercice",
+   "etape": 2,
+   "titre": "Partie 4 — Identifier les ouvrages de la façade",
+   "duree": "10 min",
+   "verbe": "Identifier",
+   "cc": "CC3.2.1",
+   "consigne": "Complétez la fiche d'identification : pour chaque ouvrage visible, son matériau et son état.",
+   "attendu": [
+    "Au moins 4 ouvrages identifiés, avec matériau et état."
+   ],
+   "parties": [
+    {
+     "type": "tableau",
+     "titre": "Fiche d'identification des ouvrages",
+     "colonnes": [
+      "Ouvrage",
+      "Matériau",
+      "État (bon, moyen, dégradé)"
+     ],
+     "lignes": [
+      "Mur de façade",
+      "Fenêtres",
+      "Porte",
+      "Toiture ou acrotère",
+      "Autre (descente d'eau, grille…)"
+     ],
+     "min": 4
+    }
+   ]
+  },
+  {
+   "id": "equipe",
+   "type": "exercice",
+   "etape": 2,
+   "cc": "CC1.1.2",
+   "titre": "Partie 5 — Le travail en binôme",
+   "duree": "5 min",
+   "verbe": "Expliquer",
+   "consigne": "Expliquez comment votre binôme s'est organisé.",
+   "attendu": [
+    "L'organisation du binôme est expliquée honnêtement."
+   ],
+   "parties": [
+    {
+     "type": "qcm",
+     "questions": [
+      {
+       "q": "Pendant le relevé, qui annonce la mesure ?",
+       "choix": [
+        "Le noteur",
+        "Le mesureur, et le noteur la répète",
+        "Personne",
+        "Le professeur"
+       ],
+       "r": 1,
+       "explication": "Le mesureur annonce, le noteur répète puis écrit."
+      },
+      {
+       "q": "Une mesure paraît bizarre (la fenêtre mesure 12 m).",
+       "choix": [
+        "Je la garde",
+        "On remesure ensemble avant de continuer",
+        "On la supprime sans rien dire",
+        "On divise par 10"
+       ],
+       "r": 1,
+       "explication": "On remesure ensemble : c'est le réflexe de contrôle de l'équipe."
+      }
+     ]
+    },
+    {
+     "type": "redaction",
+     "titre": "Expliquer l'organisation de votre binôme",
+     "question": "Qui a fait quoi ? Qu'est-ce qui a bien marché, et que changeriez-vous la prochaine fois ?",
+     "min": 60
+    }
+   ]
+  }
+ ],
+ "td": {
+  "etape": 2,
+  "activite": "Évaluation : relever une façade",
+  "situation": "L'agence doit rénover une façade du lycée. Avant de dessiner le projet, elle a besoin d'un relevé de l'existant : votre binôme en est chargé.",
+  "problematique": "Comment produire, en équipe, un relevé de façade lisible, complet et contrôlé ?",
+  "objectif": "Vous montrez que vous savez relever une façade en binôme : croquis coté, mesures contrôlées et identification des ouvrages.",
+  "ressources": [
+   [
+    "Fiche de relevé A3",
+    "papier"
+   ],
+   [
+    "Mètre ruban, télémètre, planchette",
+    "matériel"
+   ],
+   [
+    "Façade désignée par le professeur",
+    "sur place"
+   ]
+  ],
+  "indicateurs": {
+   "CC3.2.1": "Les mesures sont prises avec le bon outil, notées avec leur unité et contrôlées.",
+   "CC1.1.2": "Le binôme se répartit les rôles, relit les mesures à voix haute et s'entraide."
+  }
+ }
+}

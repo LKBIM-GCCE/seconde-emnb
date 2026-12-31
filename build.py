@@ -385,7 +385,7 @@ def VIS(a):
     return any(p["type"] == "visionneuse" for bl in a["blocs"] if bl["type"] != "cours" for p in bl["parties"])
 
 
-NOTES = ("ordre", "indices", "associer", "grille", "vraifaux", "qcm", "saisie", "nombre", "schema")
+NOTES = ("ordre", "indices", "associer", "grille", "vraifaux", "qcm", "saisie", "nombre", "schema", "controle")
 def competences_seance(a):
     """Compétences rattachées aux questions de la séance (champ cc du bloc ou de la partie), dans l'ordre du référentiel."""
     COMP = json.loads((RACINE / "data" / "progression.json").read_text(encoding="utf-8"))["competences"]

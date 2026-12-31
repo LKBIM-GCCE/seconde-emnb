@@ -240,6 +240,41 @@
     return { el: ol, manque: () => p.items.some((_, i) => isNaN(val(i))) ? "Écrivez un nombre dans chaque case (ex : 2,50)." : null, score: () => [p.items.filter((_, i) => ok(i)).length, p.items.length] };
   };
 
+  // controle : l'élève saisit SES mesures ; le site vérifie leur cohérence (pas de « bonne valeur » imposée).
+  // mode somme : cotes partielles = cote totale · diagonale : √(L² + l²) = diagonale · ecart : 2 mesures du même élément · produit : nb × hauteur = total
+  const CTRL = {
+    somme: p => ({ champs: [...p.parties, p.total], unite: p.unite || "m", tol: p.tol ?? 0.03,
+      calc: v => { const s = v.slice(0, -1).reduce((a, b) => a + b, 0); return [s, v.at(-1), `Somme des cotes partielles : ${fr(s)} ${p.unite || "m"} · cote totale : ${fr(v.at(-1))} ${p.unite || "m"}`]; } }),
+    diagonale: p => ({ champs: p.champs || ["Longueur", "Largeur", "Diagonale mesurée"], unite: p.unite || "m", tol: p.tol ?? 0.05,
+      calc: v => { const dth = Math.sqrt(v[0] * v[0] + v[1] * v[1]); return [dth, v[2], `Diagonale calculée √(L² + l²) : ${fr(dth)} ${p.unite || "m"} · diagonale mesurée : ${fr(v[2])} ${p.unite || "m"}`]; } }),
+    ecart: p => ({ champs: p.champs || ["Mesure de l'élève 1", "Mesure de l'élève 2"], unite: p.unite || "m", tol: p.tol ?? 0.02,
+      calc: v => [v[0], v[1], `Mesure 1 : ${fr(v[0])} ${p.unite || "m"} · mesure 2 : ${fr(v[1])} ${p.unite || "m"}`] }),
+    produit: p => ({ champs: p.champs || ["Nombre de contremarches", "Hauteur d'une marche (cm)", "Hauteur totale mesurée (cm)"], unite: p.unite || "cm", tol: p.tol ?? 3,
+      calc: v => [v[0] * v[1], v[2], `Calcul : ${fr(v[0])} × ${fr(v[1])} = ${fr(v[0] * v[1])} ${p.unite || "cm"} · hauteur mesurée : ${fr(v[2])} ${p.unite || "cm"}`] })
+  };
+  const fr = x => (Math.round(x * 100) / 100).toFixed(Number.isInteger(Math.round(x * 100) / 100) && Math.abs(x) >= 10 ? 0 : 2).replace(".", ",");
+  P.controle = (p, d, fini) => {
+    d.v = d.v || [];
+    const C = CTRL[p.mode](p);
+    const val = i => parseFloat(String(d.v[i] || "").replace(",", ".").replace(/[\s+]/g, ""));
+    const vals = () => C.champs.map((_, i) => val(i));
+    const ok = () => { const v = vals(); if (v.some(isNaN)) return false; const [a, b] = C.calc(v); return Math.abs(a - b) <= C.tol + 1e-9; };
+    const ol = h("ol", { class: "saisies" });
+    C.champs.forEach((lab, i) => {
+      const inp = h("input", { type: "text", inputmode: "decimal", class: "champ court", value: d.v[i] || "", disabled: fini, autocomplete: "off" });
+      inp.oninput = () => d.v[i] = inp.value;
+      ol.append(h("li", {}, h("label", {}, h("b", {}, lab), h("span", { class: "nb" }, inp, h("span", { class: "unite" }, p.mode === "produit" && i === 0 ? "" : C.unite)))));
+    });
+    let bilan = null;
+    if (fini) {
+      const v = vals(), [a, b, txt] = C.calc(v), e = Math.abs(a - b);
+      bilan = h("p", { class: "controle-bilan " + (ok() ? "juste" : "faux") }, `${txt} → écart ${fr(C.unite === "m" ? e * 100 : e)} cm ${ok() ? "✓ cohérent" : "✗ trop grand : remesurez"} (écart accepté : ${fr(C.unite === "m" ? C.tol * 100 : C.tol)} cm)`);
+    }
+    return { el: h("div", {}, p.aide ? h("p", { class: "aide" }, p.aide) : null, ol, bilan),
+      manque: () => vals().some(isNaN) ? "Écrivez vos mesures dans chaque case (ex : 4,25)." : null,
+      score: () => [ok() ? 1 : 0, 1] };
+  };
+
   // redaction : réponse personnelle, non notée, reprise sur le certificat
   P.redaction = (p, d, fini) => {
     const ta = h("textarea", { class: "champ zone-texte", rows: "4", maxlength: "400", disabled: fini, placeholder: "Rédigez votre réponse en phrases complètes…" });
@@ -561,7 +596,7 @@
       if (res.max) pied.append(h("p", { class: "score " + (res.pts === res.max ? "ok" : "ko") }, res.pts === res.max ? "✓ Tout est juste." : "Les réponses en rouge sont à revoir."));
       if (res.max && !CORR && res.pts < res.max) pied.append(h("p", { class: "aide" }, "Corrigez-les : la bonne réponse s'affichera après votre 2e essai. Votre bilan de compétences est calculé sur votre 1er essai."));
       pied.append(h("button", { class: "btn sec", onclick: () => { etat.brou = etat.brou || {}; etat.brou[b.id] = res.detail; delete etat.res[b.id]; sauver(); refaire(); } }, res.max && res.pts < res.max ? "✎ Corriger mes réponses" : "↺ Recommencer"),
-        opt.partage ? null : h("button", { class: "btn", onclick: () => ouvrir(courant + 1) }, suivant()));
+        ...(opt.partage ? [] : [h("button", { class: "btn", onclick: () => ouvrir(courant + 1) }, suivant())]));
     } else if (fini) {
       const notees = (res.detailParts || []).map((x, k) => x[1] ? `${b.parties[k].titre ? court(b.parties[k].titre) : "Partie " + (k + 1)} : ${x[0]}/${x[1]}` : null).filter(Boolean);
       if (notees.length > 1) zone.append(h("p", { class: "detail-score" }, notees.join(" · ")));
@@ -746,6 +781,9 @@
       case "vraifaux": p.items.forEach((it, i) => { const v = (d.v || [])[i]; ligne(it.texte, v == null ? "—" : v ? "Vrai" : "Faux", v === it.reponse, it.reponse ? "Vrai" : "Faux"); }); break;
       case "qcm": p.questions.forEach((q, i) => { const v = (d.v || [])[i]; ligne(q.q, v == null ? "—" : q.choix[v], v === q.r, q.choix[q.r]); }); break;
       case "saisie": p.items.forEach((it, i) => { const v = " " + norm((d.v || [])[i]) + " "; ligne(it.texte, vu((d.v || [])[i]), it.motscles.every(gr => gr.some(m => v.includes(norm(m)))), it.reponse); }); break;
+      case "controle": { const C = CTRL[p.mode](p), v = C.champs.map((_, i) => parseFloat(String((d.v || [])[i] || "").replace(",", ".")));
+        const [x, y, txt] = v.some(isNaN) ? [0, 1, ""] : C.calc(v); C.champs.forEach((lab, i) => ligne(lab, vu((d.v || [])[i]) + " " + C.unite, null, ""));
+        ligne("Contrôle de cohérence", txt || "—", !v.some(isNaN) && Math.abs(x - y) <= C.tol + 1e-9, "écart accepté : " + C.tol + " " + C.unite); break; }
       case "nombre": p.items.forEach((it, i) => { const s = (d.v || [])[i]; const n = parseFloat(String(s || "").replace(",", ".").replace(/[\s+]/g, ""));
         ligne(it.texte, vu(s) + (s ? " " + (it.unite || "") : ""), Math.abs(n - it.valeur) <= (it.tolerance ?? 0.005), String(it.valeur).replace(".", ",") + " " + (it.unite || "")); }); break;
       case "redaction": ligne(p.question, vu((d.t || "").trim()), null, ""); break;

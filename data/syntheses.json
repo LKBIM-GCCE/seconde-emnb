@@ -466,5 +466,159 @@
    "Le plan de l'état existant",
    "Toujours une capture d'écran"
   ]
+ },
+ "seq04-s1": {
+  "fiche": false,
+  "centre": "Le relevé architectural",
+  "branches": [
+   {
+    "titre": "À quoi sert un relevé ?",
+    "etiquettes": [
+     "À redessiner l'existant sans y retourner"
+    ]
+   },
+   {
+    "titre": "Quel outil pour une grande longueur ou une hauteur ?",
+    "etiquettes": [
+     "Le télémètre laser"
+    ]
+   },
+   {
+    "titre": "Quel outil pour une petite longueur ?",
+    "etiquettes": [
+     "Le mètre ruban, bien tendu"
+    ]
+   },
+   {
+    "titre": "Dans quel ordre travaille-t-on ?",
+    "etiquettes": [
+     "Croquis d'abord, mesures ensuite"
+    ]
+   },
+   {
+    "titre": "Comment contrôler les cotes d'un mur ?",
+    "etiquettes": [
+     "Somme des cotes partielles = cote totale"
+    ]
+   }
+  ],
+  "intrus": [
+   "Une photo suffit",
+   "Viser une vitre avec le laser"
+  ]
+ },
+ "seq04-s2": {
+  "fiche": false,
+  "centre": "Relever une pièce",
+  "branches": [
+   {
+    "titre": "Que met-on sur la fiche A3 ?",
+    "etiquettes": [
+     "Cartouche, nord, croquis, tableau des mesures"
+    ]
+   },
+   {
+    "titre": "Comment se répartir le travail ?",
+    "etiquettes": [
+     "Un mesureur annonce, un noteur répète et écrit"
+    ]
+   },
+   {
+    "titre": "Comment noter une cote ?",
+    "etiquettes": [
+     "En mètres, 2 décimales : 4,20"
+    ]
+   },
+   {
+    "titre": "Comment vérifier que la pièce est rectangulaire ?",
+    "etiquettes": [
+     "Diagonale ≈ √(L² + l²)"
+    ]
+   },
+   {
+    "titre": "Comment vérifier une mesure ?",
+    "etiquettes": [
+     "La double mesure : les deux élèves mesurent"
+    ]
+   }
+  ],
+  "intrus": [
+   "Au stylo, sans rature",
+   "En centimètres sans unité"
+  ]
+ },
+ "seq04-s3": {
+  "fiche": false,
+  "centre": "Relever un couloir et un escalier",
+  "branches": [
+   {
+    "titre": "Comment s'appelle la partie verticale d'une marche ?",
+    "etiquettes": [
+     "La contremarche"
+    ]
+   },
+   {
+    "titre": "Comment contrôler la hauteur d'un escalier ?",
+    "etiquettes": [
+     "Nombre de contremarches × hauteur de marche"
+    ]
+   },
+   {
+    "titre": "Comment relever un long mur avec des portes ?",
+    "etiquettes": [
+     "Cotes partielles enchaînées + cote totale"
+    ]
+   },
+   {
+    "titre": "Pourquoi échanger les relevés ?",
+    "etiquettes": [
+     "Pour repérer les cotes qui manquent"
+    ]
+   },
+   {
+    "titre": "Que faire si une mesure semble fausse ?",
+    "etiquettes": [
+     "Remesurer ensemble, ne jamais inventer"
+    ]
+   }
+  ],
+  "intrus": [
+   "Le palier est une marche",
+   "On devine les cotes manquantes"
+  ]
+ },
+ "seq04-s4": {
+  "fiche": false,
+  "centre": "Relever une façade",
+  "branches": [
+   {
+    "titre": "Comment obtenir une hauteur inaccessible ?",
+    "etiquettes": [
+     "Télémètre ou comptage des rangs"
+    ]
+   },
+   {
+    "titre": "Que contient le relevé de façade ?",
+    "etiquettes": [
+     "Croquis coté + mesures + fiche des ouvrages"
+    ]
+   },
+   {
+    "titre": "Que note-t-on pour chaque ouvrage ?",
+    "etiquettes": [
+     "Son matériau et son état"
+    ]
+   },
+   {
+    "titre": "Comment le binôme travaille-t-il ?",
+    "etiquettes": [
+     "Rôles répartis, mesures relues, entraide"
+    ]
+   }
+  ],
+  "intrus": [
+   "Monter sur une chaise",
+   "Mesurer seul sans contrôle"
+  ]
  }
 }

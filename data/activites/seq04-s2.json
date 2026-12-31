@@ -1,0 +1,305 @@
+{
+ "id": "seq04-s2",
+ "sequence": "seq04",
+ "seance": "s2",
+ "titre": "S'entraîner : relever la salle 13.12",
+ "intro": "En binôme, vous relevez la salle 13.12 : croquis à main levée sur la fiche A3, mesures, contrôles de cohérence, puis saisie des mesures sur le site. Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. On est en découverte : on attend un relevé lisible et cohérent, pas un relevé parfait. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
+ "etapes": [
+  "Lancement",
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "blocs": [
+  {
+   "id": "rappel",
+   "type": "exercice",
+   "etape": 1,
+   "cc": "CC3.2.1",
+   "titre": "Rappel de la séance 1",
+   "duree": "10 min",
+   "verbe": "Se rappeler",
+   "consigne": "Répondez seul, sans le cours.",
+   "parties": [
+    {
+     "type": "qcm",
+     "questions": [
+      {
+       "q": "Dans quel ordre travaille-t-on ?",
+       "choix": [
+        "Mesures, puis croquis",
+        "Croquis, puis mesures",
+        "Photo, puis plan",
+        "Plan à l'échelle tout de suite"
+       ],
+       "r": 1,
+       "explication": "On dessine d'abord le croquis, puis on y reporte les mesures."
+      },
+      {
+       "q": "Quel outil pour la hauteur sous plafond ?",
+       "choix": [
+        "Mètre ruban",
+        "Télémètre laser",
+        "Règle de 30 cm",
+        "Niveau à bulle"
+       ],
+       "r": 1,
+       "explication": "Le télémètre mesure facilement les grandes longueurs et les hauteurs."
+      },
+      {
+       "q": "0,60 + 0,90 + 1,20 + 0,90 + 0,60 = ?",
+       "choix": [
+        "4,00 m",
+        "4,20 m",
+        "3,90 m",
+        "4,10 m"
+       ],
+       "r": 1,
+       "explication": "La somme des cotes partielles donne la cote totale : 4,20 m."
+      },
+      {
+       "q": "Comment écrit-on 3 m et 5 cm ?",
+       "choix": [
+        "3,5",
+        "3,05",
+        "3,50",
+        "35"
+       ],
+       "r": 1,
+       "explication": "5 cm = 0,05 m, donc 3,05 m."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cours",
+   "type": "cours",
+   "etape": 2,
+   "titre": "Cours — La méthode du relevé pas à pas",
+   "duree": "10 min",
+   "fichier": "seq04-s2-cours.html"
+  },
+  {
+   "id": "croquis",
+   "type": "exercice",
+   "etape": 3,
+   "cc": "CC3.1.2",
+   "titre": "Partie 1 — Réaliser le croquis à main levée",
+   "duree": "20 min",
+   "verbe": "Représenter",
+   "consigne": "Sur la fiche A3, dessinez la salle 13.12 à main levée, sans mesurer : murs (nommés A, B, C, D), porte avec son sens d'ouverture, fenêtres, poteaux éventuels, flèche du nord. Respectez à peu près les proportions.",
+   "attendu": [
+    "Le croquis est lisible, au crayon, avec les murs nommés.",
+    "Portes, fenêtres et nord sont dessinés.",
+    "Les proportions sont à peu près respectées."
+   ],
+   "parties": [
+    {
+     "type": "qcm",
+     "questions": [
+      {
+       "q": "Comment montre-t-on le sens d'ouverture d'une porte sur un croquis ?",
+       "choix": [
+        "Avec une flèche dans la pièce",
+        "Avec un arc de cercle",
+        "Avec un rectangle plein",
+        "On ne le montre pas"
+       ],
+       "r": 1,
+       "explication": "L'arc de cercle montre le battant de la porte et son sens d'ouverture."
+      },
+      {
+       "q": "Qu'est-ce que la hauteur d'allège ?",
+       "choix": [
+        "La hauteur de la fenêtre",
+        "La hauteur du sol au bas de la fenêtre",
+        "La hauteur sous plafond",
+        "L'épaisseur du mur"
+       ],
+       "r": 1,
+       "explication": "L'allège est la partie de mur sous la fenêtre : on note sa hauteur depuis le sol."
+      }
+     ]
+    },
+    {
+     "type": "retenir",
+     "titre": "Organiser le binôme",
+     "cases": [
+      [
+       "Mesureur pour les murs A et B",
+       "prénom"
+      ],
+      [
+       "Noteur pour les murs A et B",
+       "prénom"
+      ],
+      [
+       "Le nord est du côté…",
+       "ex : fenêtres"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mesures",
+   "type": "exercice",
+   "etape": 3,
+   "cc": "CC3.2.1",
+   "titre": "Partie 2 — Mesurer et coter",
+   "duree": "20 min",
+   "verbe": "Mesurer",
+   "consigne": "Mesurez et reportez sur le croquis les cotes de chaque mur : cotes partielles (trumeaux, ouvertures) et cote totale. Puis contrôlez le mur des fenêtres : la somme de vos cotes partielles doit donner la cote totale.",
+   "attendu": [
+    "Toutes les cotes sont sur le croquis, en mètres.",
+    "Le contrôle de la somme est cohérent."
+   ],
+   "parties": [
+    {
+     "type": "controle",
+     "mode": "somme",
+     "titre": "Contrôler le mur des fenêtres",
+     "parties": [
+      "Trumeau 1 (du coin à la 1re fenêtre)",
+      "Fenêtre 1",
+      "Trumeau 2",
+      "Fenêtre 2",
+      "Trumeau 3 (jusqu'au coin)"
+     ],
+     "total": "Cote totale du mur (mesurée d'un seul coup)",
+     "tol": 0.03,
+     "aide": "S'il y a plus ou moins d'ouvertures, adaptez : mettez 0 dans les cases en trop."
+    },
+    {
+     "type": "nombre",
+     "titre": "Convertir avant de noter",
+     "items": [
+      {
+       "texte": "Une fenêtre mesure 135 cm : en mètres",
+       "valeur": 1.35,
+       "tolerance": 0.006,
+       "unite": "m"
+      },
+      {
+       "texte": "Un trumeau mesure 0,8 m : en centimètres",
+       "valeur": 80,
+       "tolerance": 0,
+       "unite": "cm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "controles",
+   "type": "exercice",
+   "etape": 3,
+   "cc": "CC3.2.1",
+   "titre": "Partie 3 — Contrôler le relevé",
+   "duree": "15 min",
+   "verbe": "Vérifier",
+   "consigne": "Faites les deux autres contrôles : la diagonale de la salle, puis la double mesure (chaque élève du binôme mesure la même longueur, sans regarder la mesure de l'autre).",
+   "attendu": [
+    "La diagonale est cohérente avec la longueur et la largeur.",
+    "Les deux mesures du binôme sont proches."
+   ],
+   "parties": [
+    {
+     "type": "controle",
+     "mode": "diagonale",
+     "titre": "Contrôle de la diagonale",
+     "champs": [
+      "Longueur de la salle",
+      "Largeur de la salle",
+      "Diagonale mesurée au télémètre"
+     ],
+     "tol": 0.06,
+     "aide": "Si l'écart est grand, la salle n'est peut-être pas rectangulaire… ou une mesure est fausse : remesurez."
+    },
+    {
+     "type": "controle",
+     "mode": "ecart",
+     "titre": "Double mesure du binôme",
+     "champs": [
+      "Longueur mesurée par l'élève 1",
+      "Longueur mesurée par l'élève 2"
+     ],
+     "tol": 0.02
+    }
+   ]
+  },
+  {
+   "id": "saisie",
+   "type": "exercice",
+   "etape": 3,
+   "cc": "CC3.2.2",
+   "titre": "Partie 4 — Saisir et transmettre le relevé",
+   "duree": "20 min",
+   "verbe": "Transmettre",
+   "consigne": "Recopiez vos mesures dans le tableau du site, prenez en photo votre fiche A3, puis faites valider par votre professeur.",
+   "attendu": [
+    "Le tableau est complet, avec les unités.",
+    "La photo du croquis est lisible."
+   ],
+   "parties": [
+    {
+     "type": "tableau",
+     "titre": "1. Tableau des mesures de la salle 13.12",
+     "colonnes": [
+      "Élément",
+      "Mesure (m)",
+      "Outil utilisé"
+     ],
+     "lignes": [
+      "Mur A — cote totale",
+      "Mur B — cote totale",
+      "Mur C — cote totale",
+      "Mur D — cote totale",
+      "Hauteur sous plafond",
+      "Largeur de la porte",
+      "Hauteur d'allège des fenêtres"
+     ],
+     "min": 7
+    },
+    {
+     "type": "photo",
+     "titre": "2. Joindre la photo de votre croquis A3",
+     "consigne": "Photographiez votre fiche A3 bien à plat, en entier, et joignez l'image ici."
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "titre": "Faire valider l'activité complète par votre professeur",
+     "texte": "Montrez votre travail (croquis et mesures) à votre professeur. S'il le valide, il tape son code : vous pourrez alors valider cette dernière partie."
+    }
+   ]
+  }
+ ],
+ "td": {
+  "etape": 3,
+  "activite": "Relever la salle 13.12",
+  "situation": "L'agence va transformer la salle 13.12 en salle informatique. Votre binôme doit fournir à l'architecte un relevé complet et contrôlé de la salle.",
+  "problematique": "Comment réaliser un relevé que quelqu'un d'autre pourra redessiner sans venir sur place ?",
+  "objectif": "À la fin de cette activité, vous serez capable de réaliser le croquis coté d'une pièce, de contrôler vos mesures et de les saisir proprement.",
+  "ressources": [
+   [
+    "Fiche de relevé A3",
+    "papier"
+   ],
+   [
+    "Mètre ruban, télémètre, planchette",
+    "matériel"
+   ],
+   [
+    "Cours — La méthode pas à pas (étape 2)",
+    "en ligne"
+   ]
+  ],
+  "indicateurs": {
+   "CC3.1.2": "Le croquis à main levée est lisible et respecte à peu près les proportions.",
+   "CC3.2.1": "Les mesures sont prises avec le bon outil, notées avec leur unité et contrôlées.",
+   "CC3.2.2": "Les mesures sont saisies correctement dans le tableau."
+  }
+ }
+}

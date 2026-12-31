@@ -1,0 +1,85 @@
+{
+ "titre": "Grille de Notation : Évaluation — Relever une façade du lycée",
+ "mode": "points",
+ "intro": "Voici ce que votre professeur va regarder. On attend un relevé lisible et cohérent, pas un relevé parfait. Chaque critère rapporte un nombre entier de points : la note est sur 20.",
+ "groupes": [
+  {
+   "code": "CC3.2.1",
+   "nom": "Effectuer les mesures et leur contrôle",
+   "points": 12,
+   "criteres": [
+    [
+     "Croquis coté",
+     "Le croquis de la façade est lisible, à peu près proportionné, et les cotes y sont reportées clairement.",
+     3,
+     "croquis",
+     true
+    ],
+    [
+     "Mesures complètes",
+     "Longueur totale, cotes partielles, ouvertures, allèges et hauteur totale sont relevées.",
+     3,
+     "mesures",
+     true
+    ],
+    [
+     "Mesures justes",
+     "Les mesures sont proches de celles du professeur (écart de quelques centimètres accepté) et ont leur unité.",
+     3,
+     "justes",
+     true
+    ],
+    [
+     "Contrôles",
+     "Le contrôle de la somme est fait et cohérent ; les hauteurs inaccessibles sont obtenues par une bonne méthode.",
+     2,
+     "controles",
+     false
+    ],
+    [
+     "Identification des ouvrages",
+     "Au moins 4 ouvrages identifiés avec leur matériau et leur état.",
+     1,
+     "ouvrages",
+     true
+    ]
+   ]
+  },
+  {
+   "code": "CC1.1.2",
+   "nom": "Mettre ses compétences au service du collectif de travail",
+   "points": 8,
+   "criteres": [
+    [
+     "Répartition des rôles",
+     "Le binôme se répartit les rôles (mesureur, noteur) et les échange.",
+     2,
+     "roles",
+     true
+    ],
+    [
+     "Communication",
+     "Les mesures sont annoncées et répétées à voix haute ; les désaccords se règlent en remesurant.",
+     2,
+     "communication",
+     true
+    ],
+    [
+     "Entraide et matériel",
+     "Le binôme s'entraide, partage et prend soin du matériel.",
+     2,
+     "entraide",
+     true
+    ],
+    [
+     "Sécurité et délai",
+     "Les consignes de sécurité sont respectées et le relevé est rendu dans le temps imparti.",
+     2,
+     "securite",
+     true
+    ]
+   ]
+  }
+ ],
+ "note": "Le bilan en ligne n'est pas votre note : la note vient de cette grille, de votre relevé et de l'observation de votre binôme."
+}

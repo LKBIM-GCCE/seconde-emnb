@@ -1044,11 +1044,259 @@
    "numero": "SEQ04",
    "titre": "Le relevé architectural",
    "problematique": "Comment relever un espace existant pour pouvoir le redessiner sans y retourner ?",
-   "periode": "Décembre",
+   "periode": "Décembre – Janvier",
    "duree": "8 h",
-   "contexte": "En équipe, vous relevez une partie du bâtiment 13 du lycée : croquis à main levée, mesures contrôlées, données saisies et vérifiées.",
-   "statut": "a_venir",
-   "seances": [],
+   "contexte": "L'agence Atelier Équerre doit transformer des espaces du bâtiment 13 du lycée, mais il n'existe aucun plan fiable. En binôme, avec un mètre ruban, un télémètre laser, une planchette et des feuilles A3, vous relevez l'existant : la salle 13.12, le couloir, un escalier, puis une façade. On est en découverte : on attend un relevé lisible et cohérent, pas un relevé parfait.",
+   "statut": "en_ligne",
+   "seances": [
+    {
+     "id": "s1",
+     "titre": "Comprendre et découvrir le relevé",
+     "duree": "110 min",
+     "competences": [
+      "CC3.1.1",
+      "CC4.2.1",
+      "CC3.2.1"
+     ],
+     "evaluation": "Formative par compétences (sans note) : bilan CC3.1.1, CC4.2.1, CC3.2.1",
+     "objectifs": [
+      "Expliquer à quoi sert un relevé et qui le réalise",
+      "Choisir le bon outil de mesure (mètre ruban, télémètre laser)",
+      "Lire et contrôler un croquis coté (somme des cotes, diagonale)",
+      "Prendre ses premières mesures et comparer deux outils"
+     ],
+     "ressources": [],
+     "prerequis": [
+      "SEQ02 : lire un plan, une cote, une échelle",
+      "Convertir des mètres en centimètres"
+     ],
+     "deroule": [
+      {
+       "temps": "15 min",
+       "etape": "1. Lancement - Redessiner la salle sans y retourner",
+       "eleves": [
+        "Répondre aux questions sur le relevé",
+        "Lister en groupe ce qu'il faut connaître de la salle"
+       ]
+      },
+      {
+       "temps": "15 min",
+       "etape": "2. Cours - Le relevé : pourquoi, qui, avec quoi, comment",
+       "eleves": [
+        "Lire le cours : matériel, méthode en 5 étapes, cotes partielles et cote totale"
+       ]
+      },
+      {
+       "temps": "65 min",
+       "etape": "3. Activité complète - Parties 1 à 4",
+       "eleves": [
+        "Partie 1 : associer chaque besoin au bon outil",
+        "Partie 2 : choisir et utiliser le bon outil (sécurité du laser)",
+        "Partie 3 : lire un croquis coté, trouver la cote manquante, calculer la diagonale",
+        "Partie 4 : mesurer dans la salle au mètre et au télémètre, contrôler l'écart",
+        "Faire valider l'activité complète par le professeur (code)"
+       ]
+      },
+      {
+       "temps": "10 min",
+       "etape": "4. Synthèse élèves",
+       "eleves": [
+        "Construire la carte mentale de la séance, mise en commun, carte corrigée"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "5. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC3.1.1, CC4.2.1, CC3.2.1 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "titre": "S'entraîner : relever la salle 13.12",
+     "duree": "110 min",
+     "competences": [
+      "CC3.1.2",
+      "CC3.2.1",
+      "CC3.2.2"
+     ],
+     "evaluation": "Formative par compétences (sans note) : bilan CC3.1.2, CC3.2.1, CC3.2.2",
+     "objectifs": [
+      "Réaliser le croquis à main levée d'une pièce",
+      "Mesurer et coter les murs, ouvertures et hauteurs",
+      "Contrôler le relevé (somme, diagonale, double mesure)",
+      "Saisir les mesures dans un tableau"
+     ],
+     "ressources": [],
+     "prerequis": [
+      "SEQ04 S1 : matériel, méthode en 5 étapes, cotes partielles et totale"
+     ],
+     "deroule": [
+      {
+       "temps": "10 min",
+       "etape": "1. Lancement - Rappel de la séance 1",
+       "eleves": [
+        "Répondre au rappel sans le cours"
+       ]
+      },
+      {
+       "temps": "10 min",
+       "etape": "2. Cours - La méthode du relevé pas à pas",
+       "eleves": [
+        "Lire le cours : fiche A3, rôles du binôme, conventions, 3 contrôles"
+       ]
+      },
+      {
+       "temps": "75 min",
+       "etape": "3. Activité complète - Parties 1 à 4",
+       "eleves": [
+        "Partie 1 : croquis à main levée de la salle 13.12",
+        "Partie 2 : mesurer et coter, contrôle de la somme",
+        "Partie 3 : contrôle de la diagonale et double mesure",
+        "Partie 4 : saisir le tableau, joindre la photo du croquis",
+        "Faire valider l'activité complète par le professeur (code)"
+       ]
+      },
+      {
+       "temps": "10 min",
+       "etape": "4. Synthèse élèves",
+       "eleves": [
+        "Construire la carte mentale de la séance, mise en commun, carte corrigée"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "5. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC3.1.2, CC3.2.1, CC3.2.2 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "titre": "S'entraîner : le couloir et l'escalier",
+     "duree": "110 min",
+     "competences": [
+      "CC3.2.1",
+      "CC3.3.1",
+      "CC1.1.2"
+     ],
+     "evaluation": "Formative par compétences (sans note) : bilan CC3.2.1, CC3.3.1, CC1.1.2",
+     "objectifs": [
+      "Nommer les éléments d'un escalier",
+      "Relever un couloir et une volée d'escalier",
+      "Contrôler la cohérence (somme des cotes, nombre × hauteur de marche)",
+      "Vérifier le relevé d'un autre binôme et travailler en équipe"
+     ],
+     "ressources": [],
+     "prerequis": [
+      "SEQ04 S2 : croquis coté et contrôles d'une pièce"
+     ],
+     "deroule": [
+      {
+       "temps": "10 min",
+       "etape": "1. Lancement - Les erreurs fréquentes du relevé",
+       "eleves": [
+        "Repérer les erreurs qui empêchent de redessiner"
+       ]
+      },
+      {
+       "temps": "10 min",
+       "etape": "2. Cours - Relever un couloir et un escalier",
+       "eleves": [
+        "Lire le cours : vocabulaire de l'escalier, contrôle nombre × hauteur"
+       ]
+      },
+      {
+       "temps": "75 min",
+       "etape": "3. Activité complète - Parties 1 à 4",
+       "eleves": [
+        "Partie 1 : vocabulaire de l'escalier et calcul de contrôle",
+        "Partie 2 : relever le couloir (groupe A) et l'escalier (groupe B), puis inverser ; contrôles de cohérence",
+        "Partie 3 : échanger les relevés, redessiner celui d'un autre binôme",
+        "Partie 4 : situations de travail en équipe",
+        "Faire valider l'activité complète par le professeur (code)"
+       ]
+      },
+      {
+       "temps": "10 min",
+       "etape": "4. Synthèse élèves",
+       "eleves": [
+        "Construire la carte mentale de la séance, mise en commun, carte corrigée"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "5. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC3.2.1, CC3.3.1, CC1.1.2 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "titre": "Évaluation : relever une façade du lycée",
+     "duree": "110 min",
+     "competences": [
+      "CC3.2.1",
+      "CC1.1.2"
+     ],
+     "evaluation": "Sommative : bilan par compétences sur le site (sans note) ; note du professeur /20 : CC3.2.1 (12 pts) · CC1.1.2 (8 pts)",
+     "objectifs": [
+      "Réaliser le relevé coté d'une façade en binôme",
+      "Contrôler la cohérence des mesures",
+      "Identifier les ouvrages de la façade (matériau, état)",
+      "S'organiser et s'entraider en binôme"
+     ],
+     "ressources": [],
+     "prerequis": [
+      "SEQ04 S1 à S3 : matériel, croquis coté, contrôles, travail en binôme"
+     ],
+     "deroule": [
+      {
+       "temps": "10 min",
+       "etape": "1. Lancement - Votre mission et ce qu'on attend de vous",
+       "eleves": [
+        "Lire la mission, la grille et les consignes de sécurité"
+       ]
+      },
+      {
+       "temps": "85 min",
+       "etape": "2. Activité complète - Parties 1 à 5 (en binôme)",
+       "eleves": [
+        "Partie 1 : préparer le relevé (rôles, matériel, hauteurs inaccessibles)",
+        "Partie 2 : croquis coté de la façade (photo jointe)",
+        "Partie 3 : saisir les mesures, contrôle de la somme",
+        "Partie 4 : fiche d'identification des ouvrages",
+        "Partie 5 : expliquer l'organisation du binôme",
+        "Le professeur observe le travail en binôme (CC1.1.2)"
+       ]
+      },
+      {
+       "temps": "10 min",
+       "etape": "3. Synthèse élèves",
+       "eleves": [
+        "Construire la carte mentale de la séance, mise en commun, carte corrigée"
+       ]
+      },
+      {
+       "temps": "5 min",
+       "etape": "4. Bilan - Mes compétences",
+       "eleves": [
+        "Afficher son bilan : niveau de maîtrise de CC3.2.1, CC1.1.2 (sans note)",
+        "Télécharger le dossier PDF et le garder pour le professeur"
+       ]
+      }
+     ]
+    }
+   ],
    "ressources_sequence": []
   },
   {

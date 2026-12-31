@@ -1,0 +1,326 @@
+{
+ "id": "seq04-s3",
+ "sequence": "seq04",
+ "seance": "s3",
+ "titre": "S'entraîner : le couloir et l'escalier",
+ "intro": "Vous relevez le couloir devant la salle 13.12 et une volée d'escalier, puis vous échangez vos relevés avec un autre binôme : peut-il redessiner sans y aller ? Suivez les étapes dans l'ordre. Chaque réponse est corrigée tout de suite (✓ ou ✗), sans note. On est en découverte : on attend un relevé lisible et cohérent, pas un relevé parfait. À la fin, votre bilan indique votre niveau de maîtrise de chaque compétence : téléchargez-le et transmettez-le à votre professeur.",
+ "etapes": [
+  "Lancement",
+  "Cours",
+  "Activité complète",
+  "Synthèse"
+ ],
+ "blocs": [
+  {
+   "id": "erreurs",
+   "type": "exercice",
+   "etape": 1,
+   "cc": "CC3.3.1",
+   "titre": "Les erreurs fréquentes du relevé",
+   "duree": "10 min",
+   "verbe": "Repérer",
+   "consigne": "Après le relevé de la salle, repérez les erreurs qui empêchent de redessiner.",
+   "parties": [
+    {
+     "type": "vraifaux",
+     "items": [
+      {
+       "texte": "Une cote sans unité (ex : « 420 ») est compréhensible par tout le monde.",
+       "reponse": false,
+       "explication": "420 cm ? 420 mm ? Toujours en mètres : 4,20."
+      },
+      {
+       "texte": "Si la somme des cotes partielles ne donne pas la cote totale, il faut remesurer.",
+       "reponse": true,
+       "explication": "Une des mesures est fausse ou une cote manque."
+      },
+      {
+       "texte": "Il suffit de noter la longueur des murs : les ouvertures se devinent.",
+       "reponse": false,
+       "explication": "Sans la position et la largeur des ouvertures, on ne peut pas redessiner la pièce."
+      },
+      {
+       "texte": "Relire chaque mesure à voix haute évite les erreurs de recopie (4,52 noté 4,25).",
+       "reponse": true,
+       "explication": "Le mesureur annonce, le noteur répète : c'est le contrôle le plus simple."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cours",
+   "type": "cours",
+   "etape": 2,
+   "titre": "Cours — Relever un couloir et un escalier",
+   "duree": "10 min",
+   "fichier": "seq04-s3-cours.html"
+  },
+  {
+   "id": "vocab",
+   "type": "exercice",
+   "etape": 3,
+   "cc": "CC3.2.1",
+   "titre": "Partie 1 — Le vocabulaire de l'escalier",
+   "duree": "15 min",
+   "verbe": "Identifier",
+   "consigne": "Associez chaque numéro du schéma à son nom, puis faites les calculs de contrôle d'un escalier d'exemple.",
+   "attendu": [
+    "Le vocabulaire de l'escalier est connu.",
+    "Le contrôle nombre × hauteur est juste."
+   ],
+   "parties": [
+    {
+     "type": "texte",
+     "html": "<figure class=\"schema-cours\"><svg viewBox=\"0 0 640 230\" role=\"img\" aria-label=\"Coupe d'un escalier avec des étiquettes numérotées 1 à 5\">\n<g font-family=\"var(--titre)\" font-size=\"15\" font-weight=\"800\"><path d=\"M60 210 H170 V180 H230 V150 H290 V120 H350 V90 H580\" fill=\"none\" stroke=\"var(--encre)\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n<g fill=\"var(--carte)\"><circle cx=\"200\" cy=\"168\" r=\"13\" fill=\"var(--plan-fonce)\"/><circle cx=\"242\" cy=\"165\" r=\"13\" fill=\"var(--plan-fonce)\"/><circle cx=\"200\" cy=\"200\" r=\"0\"/><circle cx=\"470\" cy=\"76\" r=\"13\" fill=\"var(--plan-fonce)\"/><circle cx=\"150\" cy=\"195\" r=\"13\" fill=\"var(--plan-fonce)\"/><circle cx=\"270\" cy=\"200\" r=\"13\" fill=\"var(--plan-fonce)\"/></g>\n<g fill=\"#fff\" text-anchor=\"middle\"><text x=\"200\" y=\"173\">1</text><text x=\"242\" y=\"170\">2</text><text x=\"470\" y=\"81\">3</text><text x=\"150\" y=\"200\">4</text><text x=\"270\" y=\"205\">5</text></g>\n<path d=\"M170 192 L350 100\" stroke=\"var(--plan)\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/></g></svg><figcaption>1 : surface sur laquelle on pose le pied · 2 : partie verticale entre deux marches · 3 : plateforme en haut · 4 : hauteur entre deux marches · 5 : la suite de marches (pointillés).</figcaption></figure>"
+    },
+    {
+     "type": "associer",
+     "vide": "— numéro —",
+     "choix": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "items": [
+      {
+       "texte": "Marche",
+       "reponse": "1"
+      },
+      {
+       "texte": "Contremarche",
+       "reponse": "2"
+      },
+      {
+       "texte": "Palier",
+       "reponse": "3"
+      },
+      {
+       "texte": "Hauteur de marche",
+       "reponse": "4"
+      },
+      {
+       "texte": "Volée",
+       "reponse": "5"
+      }
+     ]
+    },
+    {
+     "type": "nombre",
+     "titre": "Escalier d'exemple : 17 contremarches de 17,5 cm, giron 28 cm",
+     "items": [
+      {
+       "texte": "Hauteur totale H (en cm)",
+       "valeur": 297.5,
+       "tolerance": 0.6,
+       "unite": "cm",
+       "explication": "17 × 17,5 = 297,5 cm."
+      },
+      {
+       "texte": "Hauteur totale H (en m, 2 décimales)",
+       "valeur": 2.98,
+       "tolerance": 0.006,
+       "unite": "m",
+       "explication": "297,5 cm ≈ 2,98 m."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "releve",
+   "type": "exercice",
+   "etape": 3,
+   "cc": "CC3.3.1",
+   "titre": "Partie 2 — Relever le couloir et l'escalier",
+   "duree": "25 min",
+   "verbe": "Mesurer",
+   "consigne": "Groupe A : le couloir devant la salle 13.12. Groupe B : une volée d'escalier. Puis on inverse. Faites un croquis coté sur la fiche A3, puis les contrôles de cohérence ci-dessous.",
+   "attendu": [
+    "Le croquis du couloir et celui de l'escalier sont cotés.",
+    "Les deux contrôles sont cohérents."
+   ],
+   "parties": [
+    {
+     "type": "controle",
+     "mode": "somme",
+     "titre": "Couloir : contrôler un mur avec ses portes",
+     "parties": [
+      "Du coin à la 1re porte",
+      "1re porte",
+      "Trumeau",
+      "2e porte",
+      "Jusqu'au bout du mur"
+     ],
+     "total": "Longueur totale du mur (télémètre)",
+     "tol": 0.05,
+     "aide": "Adaptez au nombre de portes : 0 dans les cases en trop."
+    },
+    {
+     "type": "controle",
+     "mode": "produit",
+     "titre": "Escalier : contrôler la hauteur",
+     "champs": [
+      "Nombre de contremarches (compté 2 fois)",
+      "Hauteur d'une marche (cm)",
+      "Hauteur totale mesurée au télémètre (cm)"
+     ],
+     "tol": 4
+    },
+    {
+     "type": "tableau",
+     "titre": "Mesures de l'escalier",
+     "colonnes": [
+      "Élément",
+      "Mesure",
+      "Unité"
+     ],
+     "lignes": [
+      "Nombre de contremarches",
+      "Hauteur de marche",
+      "Giron",
+      "Emmarchement (largeur)"
+     ],
+     "min": 4
+    }
+   ]
+  },
+  {
+   "id": "echange",
+   "type": "exercice",
+   "etape": 3,
+   "cc": "CC1.1.2",
+   "titre": "Partie 3 — Échanger les relevés",
+   "duree": "20 min",
+   "verbe": "Vérifier",
+   "consigne": "Échangez votre fiche A3 avec un autre binôme. Sans aller sur place, essayez de redessiner son couloir ou son escalier au propre. Notez ce qui manque, puis rendez-lui la fiche avec vos conseils.",
+   "attendu": [
+    "Les cotes manquantes de l'autre binôme sont repérées.",
+    "Un conseil utile et poli lui est donné."
+   ],
+   "parties": [
+    {
+     "type": "retenir",
+     "titre": "Ce que j'ai repéré sur le relevé de l'autre binôme",
+     "cases": [
+      [
+       "Cote ou information manquante",
+       "ex : largeur de la 2e porte"
+      ],
+      [
+       "Ce qui était très clair",
+       "ex : l'escalier, bien coté"
+      ],
+      [
+       "Mon conseil",
+       "ex : noter l'unité partout"
+      ]
+     ]
+    },
+    {
+     "type": "photo",
+     "titre": "Joindre la photo de votre plan redessiné",
+     "consigne": "Photographiez le plan que vous avez redessiné à partir du relevé de l'autre binôme."
+    }
+   ]
+  },
+  {
+   "id": "equipe",
+   "type": "exercice",
+   "etape": 3,
+   "cc": "CC1.1.2",
+   "titre": "Partie 4 — Travailler en équipe sur un relevé",
+   "duree": "15 min",
+   "verbe": "Choisir",
+   "consigne": "Choisissez la meilleure réaction dans chaque situation de travail en binôme.",
+   "attendu": [
+    "Les bonnes pratiques du travail en équipe sont connues."
+   ],
+   "parties": [
+    {
+     "type": "qcm",
+     "questions": [
+      {
+       "q": "Votre binôme annonce « 4,52 » et vous avez noté 4,25.",
+       "choix": [
+        "Je garde ma valeur",
+        "Je répète la mesure à voix haute pour vérifier",
+        "Je fais la moyenne",
+        "J'efface tout"
+       ],
+       "r": 1,
+       "explication": "Le noteur répète la mesure : l'erreur est corrigée tout de suite."
+      },
+      {
+       "q": "Votre binôme ne fait rien et regarde son téléphone.",
+       "choix": [
+        "Je fais tout seul",
+        "Je lui propose un rôle : il mesure, je note",
+        "Je préviens immédiatement les parents",
+        "Je fais semblant de travailler aussi"
+       ],
+       "r": 1,
+       "explication": "Répartir les rôles, c'est mettre chacun au service du collectif."
+      },
+      {
+       "q": "Un autre binôme n'a plus de télémètre qui fonctionne.",
+       "choix": [
+        "Je refuse de prêter le mien",
+        "Je propose de le partager entre deux mesures",
+        "Je le garde caché",
+        "Je leur dis de rentrer"
+       ],
+       "r": 1,
+       "explication": "Partager le matériel fait avancer toute l'équipe."
+      },
+      {
+       "q": "Vous n'arrivez pas à mesurer la hauteur de l'escalier.",
+       "choix": [
+        "J'invente une valeur",
+        "Je demande de l'aide au professeur ou à un camarade",
+        "Je laisse la case vide sans rien dire",
+        "J'abandonne l'escalier"
+       ],
+       "r": 1,
+       "explication": "Demander de l'aide plutôt qu'inventer : une fausse mesure fausse tout le relevé."
+      }
+     ]
+    },
+    {
+     "type": "tampon",
+     "code": "ZXF1ZXJyZQ==",
+     "titre": "Faire valider l'activité complète par votre professeur",
+     "texte": "Montrez votre travail (croquis et mesures) à votre professeur. S'il le valide, il tape son code : vous pourrez alors valider cette dernière partie."
+    }
+   ]
+  }
+ ],
+ "td": {
+  "etape": 3,
+  "activite": "Relever un couloir et un escalier",
+  "situation": "Le lycée prévoit de rendre le couloir et l'escalier du bâtiment 13 accessibles. L'architecte a besoin d'un relevé coté du couloir et d'une volée d'escalier.",
+  "problematique": "Comment relever des hauteurs et un ouvrage complexe, et vérifier que son relevé est complet ?",
+  "objectif": "À la fin de cette activité, vous serez capable de relever un couloir et un escalier, de contrôler la cohérence de vos mesures et de vérifier le relevé d'un autre binôme.",
+  "ressources": [
+   [
+    "Fiche de relevé A3",
+    "papier"
+   ],
+   [
+    "Mètre ruban, télémètre, planchette",
+    "matériel"
+   ],
+   [
+    "Cours — Couloir et escalier (étape 2)",
+    "en ligne"
+   ]
+  ],
+  "indicateurs": {
+   "CC3.2.1": "Les mesures sont prises avec le bon outil, notées avec leur unité et contrôlées.",
+   "CC3.3.1": "Les incohérences sont repérées (somme, diagonale, escalier) et corrigées.",
+   "CC1.1.2": "Le binôme se répartit les rôles, relit les mesures à voix haute et s'entraide."
+  }
+ }
+}
